@@ -56,8 +56,8 @@ PICKS = {
     'ysolde': {'avatar': ('-', 0), 'map': ('-', 5), 'mapstill': ('-', 0), 'battle': ('-', 0), 'idle': ('-', (7, 3)), 'cast': ('-', 5)},
 }
 DROP = {('maela', 'map'): {0}}   # frames drawn without the banner
-GREY = {'aurelian', 'cassian', 'hrodmar', 'skaldi', 'ylva', 'vosk', 'maela', 'velaun', 'abaddor', 'orumesh'}   # grey armour, white fur and pale skin on grey sheets: no shadow guessing
-FIXED_CELLS = {('vosk', 'map'), ('maela', 'map'), ('vosk', 'cast'), ('maela', 'cast'), ('ahzrel', 'idle'), ('vharkul', 'map'), ('ylva', 'map'), ('hrodmar', 'map')}
+GREY = {'aurelian', 'cassian', 'dagon', 'halveth', 'ysolde', 'hrodmar', 'skaldi', 'ylva', 'vosk', 'maela', 'velaun', 'abaddor', 'orumesh'}   # grey armour, white fur and pale skin on grey sheets: no shadow guessing
+FIXED_CELLS = {('dagon', 'idle'), ('dagon', 'cast'), ('halveth', 'idle'), ('halveth', 'cast'), ('ysolde', 'idle'), ('ysolde', 'cast'), ('vosk', 'map'), ('maela', 'map'), ('vosk', 'cast'), ('maela', 'cast'), ('ahzrel', 'idle'), ('vharkul', 'map'), ('ylva', 'map'), ('hrodmar', 'map')}
 NO_MASK = {'velaun'}   # white hull: the painted pennant is too small to separate, the game adds its own
 ROWS = {cid: {p: r for p, (_, r) in parts.items()} for cid, parts in PICKS.items()}
 

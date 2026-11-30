@@ -58,7 +58,7 @@ GRIDS = {
     ('desecrator', 'shoot'): {'fixed': True, 'rows': 4}, ('desecrator_u', 'shoot'): {'fixed': True},
     ('desecrator_u', 'attack'): {'nrows': 4},
     ('harpooner_u', 'shoot'): {'boxes': [(4, 15, 202, 205), (208, 15, 406, 205), (412, 15, 610, 205), (616, 15, 814, 205), (820, 15, 1018, 205), (30, 220, 225, 410), (225, 220, 425, 410), (425, 220, 650, 410), (650, 220, 1010, 410), (4, 420, 202, 610), (208, 420, 406, 610), (412, 420, 610, 610), (616, 420, 814, 610), (820, 420, 1018, 610), (4, 620, 202, 810), (208, 620, 406, 810), (412, 620, 610, 810), (616, 620, 814, 810), (820, 620, 1018, 810), (4, 820, 202, 1010), (208, 820, 406, 1010), (412, 820, 610, 1010), (616, 820, 814, 1010), (820, 820, 1018, 1010)]}, ('drowned_u', 'move'): {'fixed': True}, ('drowned_u', 'attack'): {'fixed': True},
-    ('corsair', 'shoot'): {'nrows': 4}, ('corsair_u', 'shoot'): {'nrows': 3}, ('fury', 'move'): {'nrows': 4, 'cols': [6, 7, 7, 7]},
+    ('fury', 'attack'): {'fixed': True}, ('corsair', 'shoot'): {'nrows': 4}, ('corsair_u', 'shoot'): {'nrows': 3}, ('fury', 'move'): {'nrows': 4, 'cols': [6, 7, 7, 7]},
     ('painengine_u', 'move'): {'nrows': 4}, ('painengine_u', 'attack'): {'nrows': 4},
     ('initiate_u', 'move'): {'nrows': 4, 'cols': [5, 5, 5, 7]}, ('initiate_u', 'attack'): {'nrows': 4},
     ('purger', 'move'): {'nrows': 3, 'cols': 7}, ('paladin', 'attack'): {'nrows': 4}, ('paladin_u', 'move'): {'nrows': 4},
@@ -241,7 +241,7 @@ def main():
             src = os.path.join(d, f'{pre}_{kind}.jpg')
             if o.get('lines'): src = erase_grid_lines(src)
             if fac in AUTO and not o: o = GRIDS.get((uid, kind), {})
-            grey = fac in ('concord_snow', 'palefang', 'silver')   # grey armour, snow camouflage and white wolves on a grey sheet: no shadow guessing
+            grey = fac in ('concord_snow', 'palefang', 'silver') or (uid in ('fury', 'fury_u') and kind == 'move') or (uid, kind) == ('fury', 'attack')   # grey armour, snow camouflage and white wolves on a grey sheet: no shadow guessing
             if o.get('fixed') or o.get('boxes'): fr = fixed_grid_frames(src, 5, o.get('rows', 5), inset=o.get('inset', 2), noshadow=grey, boxes=o.get('boxes'))
             else: fr = grid_frames(src, o.get('cols', 5), o.get('nrows', 5), even=o.get('even', False), grey_figure=grey)
             if (uid, kind) in GROUND_STRIP: fr = [drop_ground(f) for f in fr]
