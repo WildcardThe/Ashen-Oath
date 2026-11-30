@@ -23,9 +23,10 @@ PLOTS2 = {
                 'hall': (225, 478, 240, 0.6), 'tavern': (540, 472, 250, 0.6), 'dw3': (885, 462, 235, 0.6), 'dw4': (1195, 488, 270, 0.6),
                 'dw2': (162, 648, 225, 0.1), 'market': (520, 676, 275, 0.1), 'depot': (880, 688, 285, 0.1), 'dw1': (1220, 655, 225, 0.1)},
     # user's corrections: everything 12.5% bigger, the fort also moved up
-    'hollow': {'guild': (212, 288, 208, 1.0), 'fort': (650, 270, 472, 1.0), 'dw5': (1125, 292, 242, 1.0),
-               'hall': (180, 450, 332, 0.6), 'tavern': (507, 432, 253, 0.6), 'dw3': (815, 438, 276, 0.6), 'dw4': (1160, 465, 338, 0.6),
-               'dw2': (170, 668, 332, 0.1), 'market': (497, 680, 332, 0.1), 'depot': (840, 670, 332, 0.1), 'dw1': (1188, 670, 343, 0.1)},
+    # new volcanic terrace landscape (assets/source/hollow_forge2): plots read off it; round plots take the round buildings
+    'hollow': {'guild': (330, 298, 175, 1.0), 'fort': (700, 298, 490, 1.0), 'dw5': (1130, 312, 225, 1.0),
+               'hall': (215, 512, 305, 0.6), 'tavern': (565, 488, 240, 0.6), 'dw3': (870, 498, 195, 0.6), 'dw4': (1190, 502, 350, 0.6),
+               'dw2': (152, 708, 300, 0.1), 'market': (515, 712, 340, 0.1), 'dw1': (880, 692, 290, 0.1), 'depot': (1205, 712, 320, 0.1)},
 }
 _STD = {'guild': (215, 292, 205, 1.0), 'fort': (660, 290, 455, 1.0), 'dw5': (1122, 298, 240, 1.0),
         'hall': (182, 455, 325, 0.6), 'tavern': (505, 438, 250, 0.6), 'dw3': (813, 448, 276, 0.6), 'dw4': (1155, 470, 338, 0.6),
@@ -35,13 +36,27 @@ PLOTS2['rustbound']['fort'] = (660, 262, 455, 1.0)          # fort further up
 PLOTS2['deathless']['dw2'] = (150, 651, 325, 0.1)           # tier 2 slightly left
 PLOTS2['palefang'] = {**PLOTS2['deathless'], 'dw2': (168, 651, 325, 0.1), 'fort': (668, 222, 420, 1.0), 'dw5': (1122, 276, 240, 1.0),
                       'hall': (185, 438, 325, 0.6), 'market': (497, 664, 300, 0.1), 'dw3': (805, 470, 250, 0.55)}   # no dw3 plot: the battery stands in the surf
-PLOTS2_SCALE = {'concord': {'mg1': 1.2, 'mg2': 1.2, 'mg3': 1.2, 'mg4': 1.2, 'mg5': 1.2,
+PLOTS2['brood'] = {'guild': (355, 362, 225, 1.0), 'fort': (710, 366, 490, 1.0), 'dw5': (1132, 360, 250, 1.0),
+                   'hall': (215, 530, 370, 0.6), 'tavern': (536, 530, 258, 0.6), 'dw3': (858, 530, 240, 0.6), 'dw4': (1168, 530, 350, 0.6),
+                   'dw2': (185, 715, 325, 0.1), 'market': (513, 715, 280, 0.1), 'depot': (878, 715, 258, 0.1), 'dw1': (1200, 715, 310, 0.1)}
+PLOTS2['thorn'] = {'guild': (492, 290, 120, 1.0), 'fort': (790, 300, 430, 1.0), 'dw5': (1135, 335, 250, 1.0),
+                   'hall': (290, 405, 330, 0.6), 'tavern': (585, 465, 235, 0.6), 'dw3': (862, 508, 170, 0.6), 'dw4': (1095, 515, 330, 0.6),
+                   'dw2': (262, 655, 340, 0.1), 'market': (585, 680, 270, 0.1), 'depot': (925, 700, 290, 0.1), 'dw1': (1220, 638, 210, 0.1)}
+PLOTS2['silver'] = {'guild': (420, 305, 125, 1.0), 'fort': (735, 350, 500, 1.0), 'dw5': (1140, 340, 260, 1.0),
+                    'hall': (265, 500, 330, 0.6), 'tavern': (578, 520, 270, 0.6), 'dw3': (870, 510, 215, 0.6), 'dw4': (1140, 530, 315, 0.6),
+                    'dw2': (228, 705, 285, 0.1), 'market': (540, 720, 300, 0.1), 'depot': (915, 725, 300, 0.1), 'dw1': (1170, 720, 290, 0.1)}
+PLOTS2_SCALE = {'brood': {'tavern': 1.13, 'market': 1.13, 'fort': 1.13, 'citadel': 1.13, 'castle': 1.13, 'dw5': 1.13, 'dw5u': 1.13, 'dw3': 1.13, 'dw3u': 1.13, 'depot': 1.13}, 'thorn': {'mg1': 1.13, 'mg2': 1.13, 'mg3': 1.13, 'mg4': 1.13, 'mg5': 1.13, 'market': 1.13, 'dw5': 1.13, 'dw5u': 1.13, 'dw3': 1.13, 'dw3u': 1.13, 'depot': 1.13, 'dw1': 1.13, 'dw1u': 1.13, 'dw4': 0.85, 'dw4u': 0.85}, 'silver': {'hall3': 1.13, 'tavern': 1.13, 'dw3u': 1.13, 'mg3': 1.13, 'citadel': 1.13, 'dw2': 1.13, 'dw3': 1.13, 'dw5': 1.13},
+                'concord': {'mg1': 1.2, 'mg2': 1.2, 'mg3': 1.2, 'mg4': 1.2, 'mg5': 1.2,
                             'dw2': 1.18, 'dw2u': 1.18, 'market': 1.18, 'depot': 1.18, 'dw1': 1.28, 'dw1u': 1.28, 'hall1': 1.2},
-                'hollow': {'hall3': 0.8, 'hall2': 0.9, 'dw3u': 0.85},
+                'hollow': {'mg1': 1.1, 'mg2': 1.1, 'mg3': 1.1, 'mg4': 1.1, 'mg5': 1.1, 'fort': 1.2, 'citadel': 1.2, 'castle': 1.2, 'dw5': 1.4, 'dw5u': 1.4, 'hall1': 1.4, 'hall2': 1.4, 'hall3': 1.4, 'tavern': 1.45, 'dw3': 1.5, 'dw3u': 1.5, 'dw4': 1.18, 'dw4u': 1.18, 'dw2': 1.4, 'dw2u': 1.26, 'market': 1.1, 'dw1': 1.36, 'dw1u': 1.36, 'depot': 1.1},
                 'rustbound': {'all': 0.85 * 1.175, 'hall3': 0.8, 'hall2': 0.9, 'dw4u': 0.85, 'dw4': 0.9, 'fort': 1.05, 'citadel': 1.05, 'castle': 1.05, 'dw5': 1.15, 'dw5u': 1.15},
                 'scrapjaw': {'all': 0.88 * 1.175, 'mg1': 1.1, 'mg2': 1.1, 'mg3': 1.1, 'mg4': 0.99, 'mg5': 0.99, 'tavern': 1.1},
                 'palefang': {'all': 0.85 * 1.175},
                 'deathless': {'all': 0.84 * 1.175, 'mg1': 1.1, 'mg2': 1.1, 'mg3': 1.1, 'mg4': 0.99, 'mg5': 0.935, 'hall1': 1.1, 'hall2': 1.1, 'hall3': 1.1, 'dw5': 1.1, 'dw5u': 0.99}}
+# per-building lift in landscape (1376) pixels, up is positive
+PLOTS2_DY = {'brood': {'mg1': 42, 'mg2': 42, 'mg3': 42, 'mg4': 42, 'mg5': 42, 'hall1': 48, 'hall2': 48, 'hall3': 48, 'tavern': 28, 'dw2': 54, 'dw2u': 54, 'market': 55, 'dw5': 39, 'dw5u': 39, 'dw3': 30, 'dw3u': 30, 'dw4': (-26, 16), 'dw4u': (-26, 16), 'depot': 28, 'dw1': 34, 'dw1u': 34}, 'thorn': {'mg1': (0, 7), 'mg2': (0, 7), 'mg3': (0, 7), 'mg4': (0, 7), 'mg5': (0, 12), 'fort': 37, 'citadel': 37, 'castle': 37, 'hall1': (-22, 59), 'hall2': 81, 'hall3': 81, 'tavern': 47, 'dw2': 61, 'dw2u': 61, 'market': 57, 'dw5': 46, 'dw5u': 46, 'dw3': 38, 'dw3u': 38, 'dw4': (-43, 21), 'dw4u': (-27, 30), 'depot': (-4, 71), 'dw1': (0, 35), 'dw1u': (0, 33)}, 'silver': {'mg5': (-23, 0), 'hall3': 26, 'tavern': (-36, 74), 'dw2u': (-18, 21), 'dw5u': (21, 18), 'dw4u': 33, 'depot': 45, 'dw1u': (18, 26), 'hall2': (-21, 34), 'dw2': (-25, 35), 'dw3': 38, 'dw4': 38, 'dw1': 51},
+             'hollow': {'mg1': 20, 'mg2': 20, 'mg3': 20, 'mg4': 20, 'hall2': 20, 'hall3': 20, 'dw3u': 20, 'dw5u': 20, 'dw5': 45,
+                        'dw4u': 20, 'dw4': 45, 'dw1': 20, 'depot': 62}}
 from rust_town import KEYS as RUST_KEYS
 TOWNS = {
     'rustbound': {'src': 'rust_town', 'haze': (150, 150, 112), 'warm': (1.0, 0.98, 0.9), 'checker': True,
@@ -56,8 +71,11 @@ TOWNS = {
             'dw2': (400, 730, 290, 0.05), 'market': (1170, 730, 300, 0.05),
         },
     },
+    'thorn': {'src': 'thorn_town', 'mirror': ['dw2', 'dw2u', 'hall1', 'hall2', 'hall3', 'tavern'], 'grey_gaps': True, 'haze': (90, 70, 120), 'warm': (0.97, 0.97, 1.04), 'spots': {}},
+    'silver': {'src': 'silver_town', 'mirror': ['hall2', 'dw3', 'dw4', 'dw2', 'dw5', 'mg5', 'hall3', 'tavern', 'dw2u', 'market', 'dw3u', 'dw5u', 'dw4u', 'depot', 'dw1u'], 'haze': (150, 160, 175), 'warm': (0.98, 1.0, 1.03), 'spots': {}},
+    'brood': {'src': 'brood_town', 'mirror': ['depot', 'tavern'], 'grey_gaps': True, 'haze': (150, 110, 70), 'warm': (1.02, 0.99, 0.94), 'spots': {}},
     'hollow': {
-        'src': 'hollow_forge', 'haze': (120, 60, 50), 'warm': (1.03, 0.97, 0.92),
+        'src': 'hollow_forge2', 'grey_gaps': True, 'unblend': {'mg5': 0.42, 'market': 0.5}, 'haze': (120, 60, 50), 'warm': (1.03, 0.97, 0.92),
         'spots': {
             'fort': (690, 310, 330, 1.0), 'guild': (290, 330, 150, 0.95), 'dw5': (1080, 330, 240, 0.95),
             'hall': (450, 445, 260, 0.7), 'dw4': (960, 445, 230, 0.7), 'depot': (165, 475, 220, 0.6),
@@ -152,6 +170,33 @@ def grade(rgba, depth, haze, warm):
     return out
 
 
+def clear_grey_gaps(rgba, srgb, med):
+    """flat sheet-grey left enclosed between towers, chimneys, chains and awnings -> transparent"""
+    from scipy import ndimage
+    c = srgb.astype(np.float32); d = np.sqrt(((c - med) ** 2).sum(2)); sat = c.max(2) - c.min(2)
+    sd = ndimage.generic_filter(c.mean(2), np.std, size=5) if False else np.abs(ndimage.gaussian_filter(c.mean(2), 1.5) - c.mean(2))
+    g = (d < 16) & (sat < 14) & (sd < 4)
+    g = ndimage.binary_opening(g, iterations=2)
+    lab, n = ndimage.label(g)
+    if n:
+        sz = ndimage.sum(g, lab, range(1, n + 1)); g = np.isin(lab, [i + 1 for i, z in enumerate(sz) if z > 150])
+    g = ndimage.binary_dilation(g, iterations=1)
+    out = rgba.copy(); out[..., 3] = np.where(g, 0, out[..., 3]); return out
+
+
+def unblend_grey(rgba, srgb, med, frac, lo=8, hi=46):
+    """top part of a picture (glowing haze, awnings): pixels painted half over the sheet grey become half transparent,
+    their colour recovered as if the grey were not there"""
+    a = rgba[..., 3] > 10; ys = np.nonzero(a.any(1))[0]; ycut = int(ys.min() + (ys.max() - ys.min()) * frac)
+    c = srgb.astype(np.float32); d = np.sqrt(((c - med) ** 2).sum(2))
+    al = np.clip((d - lo) / (hi - lo), 0, 1); al[ycut:] = 1
+    out = rgba.astype(np.float32)
+    fg = (c - (1 - al[..., None]) * med) / np.maximum(al[..., None], 0.05)
+    out[..., :3] = np.where((al < 1)[..., None], np.clip(fg, 0, 255), out[..., :3])
+    out[..., 3] = np.minimum(out[..., 3] / 255, al) * 255
+    return out.astype(np.uint8)
+
+
 def main():
     fac = sys.argv[1]; T = dict(TOWNS[fac])
     SRC = os.path.join(ROOT, 'assets', 'source', T.get('src', fac)); OUT = os.path.join(ROOT, 'assets', 'town', fac)
@@ -181,6 +226,7 @@ def main():
         src = T.get('names', {}).get(src, src)
         if not os.path.exists(os.path.join(SRC, src + '.jpg')): src = T['fallback'][src]
         srgb = np.asarray(Image.open(os.path.join(SRC, src + '.jpg')).convert('RGB'))
+        if key in T.get('mirror', ()): srgb = srgb[:, ::-1].copy()
         if T.get('checker'):
             from checker_cut import cut as ccut
             rgba = feather_ground(fill_holes(ccut(os.path.join(SRC, src + '.jpg')), srgb))
@@ -188,6 +234,8 @@ def main():
             rgba, _ = cut(srgb, island=False, solid_dark=True)
             border = np.concatenate([srgb[:4].reshape(-1, 3), srgb[-4:].reshape(-1, 3), srgb[:, :4].reshape(-1, 3), srgb[:, -4:].reshape(-1, 3)])
             rgba = feather_ground(fill_holes(clear_pockets(rgba, srgb), srgb, np.median(border, 0).astype(np.float32)))
+            if T.get('grey_gaps'): rgba = clear_grey_gaps(rgba, srgb, np.median(border, 0))
+            if key in T.get('unblend', {}): rgba = unblend_grey(rgba, srgb, np.median(border, 0).astype(np.float32), T['unblend'][key])
         r, gx0, gx1 = ground_row(rgba)
         ys, xs = np.nonzero(rgba[..., 3] > 10)
         y0, y1, x0, x1 = ys.min(), ys.max() + 1, xs.min(), xs.max() + 1
@@ -212,6 +260,8 @@ def main():
             cx, gy, w, depth = T['spots'][spot]
             k = w * K * f * T.get('scale', {}).get(key, 1) * T.get('scale', {}).get('all', 1) / (gx1 - gx0)
             X = round(cx * K - ((gx0 + gx1) / 2 - x0) * k); Y = round(gy * K - (r - y0) * k)
+            dd = PLOTS2_DY.get(fac, {}).get(key, 0); ddx, ddy = dd if isinstance(dd, tuple) else (0, dd)
+            X += round(ddx * K); Y -= round(ddy * K)
             gyv = round(gy * K); r = r - y0
         glow, nhot = glow_layer(crop)
         im = Image.fromarray(grade(crop, depth, T['haze'], T['warm']), 'RGBA')

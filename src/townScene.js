@@ -220,8 +220,8 @@ export const ART_LAYOUT = {
   },
 };
 // Towns whose buildings were cut from the backdrop painting itself: drawn exactly as painted, without grading or shadows.
-ART_LAYOUT.palefang = ART_LAYOUT.scrapjaw = ART_LAYOUT.deathless = ART_LAYOUT.concord = ART_LAYOUT.hollow = ART_LAYOUT.rustbound;   // pre-placed too (tools/faction_town.py)
-const NATIVE_ART = { concord: true, hollow: true, rustbound: true, scrapjaw: true, deathless: true, palefang: true };
+ART_LAYOUT.thorn = ART_LAYOUT.silver = ART_LAYOUT.brood = ART_LAYOUT.palefang = ART_LAYOUT.scrapjaw = ART_LAYOUT.deathless = ART_LAYOUT.concord = ART_LAYOUT.hollow = ART_LAYOUT.rustbound;   // pre-placed too (tools/faction_town.py)
+const NATIVE_ART = { concord: true, hollow: true, rustbound: true, scrapjaw: true, deathless: true, palefang: true, thorn: true, silver: true, brood: true };
 // Version of each spot that appears in the layout mockup; its fitted scale is the reference.
 const REF_ART = { dw1: 'dw1u', dw2: 'dw2u', dw3: 'dw3u', dw4: 'dw4', dw5: 'dw5', fort: 'castle', hall: 'hall2', guild: 'mg5', market: 'market', tavern: 'tavern', depot: 'depot' };
 // Earlier levels are a touch smaller so a building visibly grows when upgraded.
@@ -249,7 +249,7 @@ export function artFor(town, spot) {
 // art: { base: Image, imgs: { key: Image }, meta: { key: { oh } } }
 // Glow layers keep the buildings' own fire colours, except where a town's light is cold: Pale Fang lamps pulse
 // in the moonlight blue of its night sky. The recoloured copy keeps the glow's brightness pattern.
-const GLOW_TINT = { palefang: 'rgb(150,205,255)' };
+const GLOW_TINT = { palefang: 'rgb(150,205,255)', silver: 'rgb(170,215,255)' };
 const tintCache = new WeakMap();
 function glowTinted(gl, fac) {
   if (!gl || !GLOW_TINT[fac]) return gl;

@@ -295,6 +295,9 @@ export const HERO_LOOK = {
   scrapjaw: { kind: 'heavy', main: '#7a4a2a', trim: '#d8a830', opt: { eye: '#ff5a3a' } },
   deathless: { kind: 'heavy', main: '#3a4440', trim: '#c9a24a', opt: { eye: '#5aff9a' } },
   palefang: { kind: 'heavy', main: '#3a3e44', trim: '#d8d8d0', opt: { eye: '#8ad0ff' } },
+  thorn: { kind: 'heavy', main: '#2a2234', trim: '#b8b0c8', opt: { eye: '#c080ff' } },
+  silver: { kind: 'heavy', main: '#9aa0a8', trim: '#3a5a8a', opt: { eye: '#9ad8ff' } },
+  brood: { kind: 'heavy', main: '#8a6a34', trim: '#7a3a9a', opt: { eye: '#c070ff' } },
 };
 
 // Frame-animated looks (look.anim: { walk, shoot, face }): returns the frame layout for a pose, or null.
@@ -527,7 +530,7 @@ const BACKDROPS = {
 // horizon (HORIZON_AT of its height) is laid on the battlefield's top edge and it is scaled to the full width,
 // so only the skyline and a little sky show; until it has loaded the painted-by-code backdrop below stands in.
 const HORIZON_AT = 0.65, horizonCache = {};
-const TERRAIN_BIOME = { 0: 'snow', 1: 'scrap', 2: 'shale', 3: 'glass', 4: 'rust', 5: 'shale', 6: 'ash', 7: 'rust' };
+const TERRAIN_BIOME = { 0: 'snow', 1: 'scrap', 2: 'shale', 3: 'glass', 4: 'rust', 5: 'shale', 6: 'ash', 7: 'rust', 8: 'thorn', 9: 'silver', 10: 'brood' };
 export function horizonName(terrain, siegeFaction) { return siegeFaction ? 'siege_' + siegeFaction : (TERRAIN_BIOME[terrain] || 'rust'); }
 export function loadHorizon(name) {
   if (!horizonCache[name]) horizonCache[name] = new Promise(res => { const im = new Image(); im.onload = () => { horizonCache[name].img = im; res(im); }; im.onerror = () => res(null); im.src = `assets/ui/horizon/${name}.webp`; });
@@ -731,7 +734,7 @@ function blit(g, name, cx, bottom, scale) {
 // shale coast, black glass desert, ash plains, rust flats. Each biome has one mountain (plus composed
 // ridges mtn1-4), trees, rocks, a log and a lake; per tile.b: 0 ranges, 1 scattered obstacles, 2 pools,
 // 3 crags and rubble, 4 forest.
-const BIOME = { 0: 'snow', 1: 'scrap', 2: 'shale', 3: 'glass', 5: 'shale', 6: 'ash', 7: 'rust' };
+const BIOME = { 0: 'snow', 1: 'scrap', 2: 'shale', 3: 'glass', 5: 'shale', 6: 'ash', 7: 'rust', 8: 'thorn', 9: 'silver', 10: 'brood' };
 export const biomeOf = T => BIOME[T.g] || BIOME[T.t] || 'rust';
 const biomeSets = {};
 function OBSTfor(b) {

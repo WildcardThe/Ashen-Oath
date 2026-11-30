@@ -73,7 +73,7 @@ function message(text, pid) {
 
 // ---------- new game ----------
 const rnd0 = Math.random;
-export const HOME_GROUND = { concord: 0, hollow: 6, rustbound: 7, scrapjaw: 1, deathless: 3, palefang: 2 };
+export const HOME_GROUND = { concord: 0, hollow: 6, rustbound: 7, scrapjaw: 1, deathless: 3, palefang: 2, thorn: 8, silver: 9, brood: 10 };
 // cfg.players: [{ faction, human, team, commander, bonus }] (row order = colour order); older calls pass a faction
 export function newGame(cfg) {
   let { faction, seed = (Math.random() * 1e9) | 0, template = 'duel', size = 'M', aiLevel = 1, monsters = 1, treasure = 1, terrain = 'mixed', startRes = 1, weekEvents = true } = cfg;

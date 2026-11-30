@@ -16,7 +16,7 @@ from scipy import ndimage
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'assets', 'source', 'siege')
 OUT = os.path.join(ROOT, 'assets', 'siege')
-FACTIONS = ['concord', 'hollow', 'rustbound', 'scrapjaw', 'deathless', 'palefang']
+FACTIONS = ['concord', 'hollow', 'rustbound', 'scrapjaw', 'deathless', 'palefang', 'thorn', 'silver', 'brood']
 BLOCKS = ['wall', 'wall_d', 'wall_x', 'gate', 'gate_d', 'gate_x', 'tower', 'tower_x', 'keep', 'keep_x', 'moat']
 RW, RH, ABOVE = 600, 1000, 700      # rectified width, top-face length, room kept above the far edge
 
@@ -79,7 +79,7 @@ def _grid(cols, rows, ys=None):
 K = 1.72
 def _row(xs, y0, y1, ox=0, oy=0): return [(int((a - ox) * K), int((y0 - oy) * K), int((b - ox) * K), int((y1 - oy) * K)) for a, b in xs]
 FIRE = {
-    'concord': _grid(5, 2), 'deathless': _grid(5, 2),
+    'concord': _grid(5, 2), 'deathless': _grid(5, 2), 'thorn': _grid(5, 2), 'silver': _grid(5, 2), 'brood': _grid(5, 2),
     'hollow': _grid(5, 2),
     'rustbound': _row([(20, 185), (205, 370), (375, 600), (590, 800)], 40, 180) + _row([(15, 185), (185, 340), (335, 490), (490, 640), (640, 795)], 205, 425),
     'scrapjaw': _row([(15, 165), (170, 325), (335, 535), (540, 795)], 0, 195) + _row([(10, 165), (165, 320), (320, 475), (475, 630), (630, 795)], 215, 435),

@@ -13,7 +13,7 @@ FILES = {
     'logo': 'Broken_crown_pierced_by_sword',
     'm_new': 'Crossed_swords_over_cracked_planet', 'm_load': 'Holographic_star_map', 'm_options': 'Cogwheel_with_skull', 'm_credits': 'Parchment_scrolls', 'm_quit': 'Skull_resting_on_broken_helmet',
     'rank0': 'Eagle_badge_on_dark_shield', 'rank1': 'Armoured_super-soldier_winged', 'rank2': 'Armoured_helmet_military_badge', 'rank3': 'Skull_badge_with_crossed_swords', 'rank4': 'Golden_demigod_badge',
-    'f_concord': '-', 'f_hollow': '-', 'f_rustbound': 'Heraldic_crest_with_mechanical', 'f_scrapjaw': '-', 'f_deathless': '-', 'f_palefang': '-',
+    'f_concord': '-', 'f_hollow': '-', 'f_rustbound': 'Heraldic_crest_with_mechanical', 'f_scrapjaw': '-', 'f_deathless': '-', 'f_palefang': '-', 'f_thorn': '-', 'f_silver': '-', 'f_brood': '-',
     'human': 'Armoured_hand_clenching_fist', 'ai': 'Brass_servo-skull', 'ally': 'Armoured_gauntlets_shaking_hands', 'enemy': 'Two_crossed_swords_with_skull',
     'random': 'Two_bone_dice', 'b_gold': 'Crystals_and_coins', 'b_art': 'Open_reliquary_chest', 'b_res': 'Crate_of_mixed_materials', 'reroll': 'Brass_dial_with_glowing',
 }
@@ -39,12 +39,12 @@ if __name__ == '__main__':
             hits = [f for f in fs if f.startswith(pre)]
             if len(hits) != 1: raise SystemExit(f'{k}: {len(hits)} match {pre!r}')
             shutil.copy(os.path.join(sys.argv[1], hits[0]), os.path.join(SRC, k + '.jpg'))
-    for k in WIDE:
+    for k in (WIDE if '--wide' in sys.argv else ()):   # backgrounds are set by hand now; re-encode only on request
         im = Image.open(os.path.join(SRC, k + '.jpg')).convert('RGB')
         if k == 'setup_bg':   # the first rank frame is painted lit: repaint it like the others (the game lights the chosen one)
             im.paste(im.crop((962, 520, 1036, 598)), (884, 520))
         im.save(os.path.join(UI, k + '.webp'), quality=88)
-    lg = cut(os.path.join(SRC, 'logo.jpg')); lg.thumbnail((900, 500)); lg.save(os.path.join(UI, 'logo.webp'), quality=90)
+    if '--wide' in sys.argv: lg = cut(os.path.join(SRC, 'logo.jpg')); lg.thumbnail((900, 500)); lg.save(os.path.join(UI, 'logo.webp'), quality=90)
     ids = [k for k in FILES if k not in WIDE and k != 'logo']
     C, COLS = 256, 8; rows = (len(ids) + COLS - 1) // COLS
     sheet = Image.new('RGBA', (C * COLS, C * rows))

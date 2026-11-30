@@ -11,7 +11,7 @@ from rust_town import glow_layer
 from commanders import banner_mask
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'assets', 'sprites'); MAN = os.path.join(ROOT, 'assets', 'sprites.json')
-WIDTH = {'scrapjaw': 440, 'deathless': 430, 'concord': 440, 'hollow': 440, 'palefang': 440}
+WIDTH = {'scrapjaw': 440, 'deathless': 430, 'concord': 440, 'hollow': 440, 'palefang': 440, 'thorn': 430, 'silver': 440, 'brood': 440}
 NO_BANNER = {'concord'}   # painted banners only (no blank white one): the game adds its own flag
 SRCDIR = {'concord': 'concord_snow', 'hollow': 'hollow_forge'}
 

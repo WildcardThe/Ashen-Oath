@@ -12,15 +12,15 @@ from scipy import ndimage
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from terrain_pack import cut_piece, seamless, SRC, OUT, MAN
 
-BIOMES = {'snow': 'concord', 'scrap': 'scrapjaw', 'shale': 'palefang', 'glass': 'deathless', 'ash': 'hollow', 'rust': 'rustbound'}
+BIOMES = {'snow': 'concord', 'scrap': 'scrapjaw', 'shale': 'palefang', 'glass': 'deathless', 'ash': 'hollow', 'rust': 'rustbound', 'thorn': 'thorn', 'silver': 'silver', 'brood': 'brood'}
 # ground texture per terrain type file (see TERRAIN_TEX in src/data.js)
 TEXTURES = {'ground_scrub': 'concord_tex', 'ground_broken': 'scrapjaw_tex', 'ground_marsh': 'palefang_tex',
-            'ground_bone': 'deathless_tex2', 'ground_ash': 'hollow_tex', 'ground_dust': 'rustbound_tex'}
+            'ground_bone': 'deathless_tex2', 'ground_ash': 'hollow_tex', 'ground_dust': 'rustbound_tex', 'ground_thorn': 'thorn_tex', 'ground_silver': 'silver_tex', 'ground_brood': 'brood_tex'}
 # intended width on the map in tiles; pieces are stored at 150 px per tile
 TILES = {'mountain': 2.4, 'trees': 1.5, 'tree': 1.1, 'rocks': 1.35, 'log': 1.4, 'lake': 2.2}
 PPT = 150
 # river flow direction in the source: degrees to rotate so the water runs left to right
-RIVER_ROT = {'concord': -43, 'hollow': 90, 'rustbound': 0, 'scrapjaw': 0, 'deathless': 0, 'palefang': 0}
+RIVER_ROT = {'concord': -43, 'hollow': 90, 'rustbound': 0, 'scrapjaw': 0, 'deathless': 0, 'palefang': 0, 'thorn': 0, 'silver': 90, 'brood': 0}
 
 manifest = json.load(open(MAN))
 

@@ -40,7 +40,13 @@ for _t, _id in enumerate(['thrall', 'fangreaver', 'harpooner', 'striker', 'drown
     _r = _id == 'harpooner'
     for _sfx, _pre in (('', f'u{_t}'), ('_u', f'u{_t}u')):
         UNITS[_id + _sfx] = ('palefang', _pre, 'shoot' if _r else 'attack', 9 if _r else 13)
-AUTO = {'concord_snow', 'hollow_forge', 'palefang'}
+for _fac, _ids, _rng in (('brood', ['covminer', 'hybrid', 'broodstalker', 'quake', 'behemoth'], (1, 4)),
+                         ('thorn', ['corsair', 'fury', 'skyreaver', 'skiff', 'painengine'], (1, 4)),
+                         ('silver', ['initiate', 'purger', 'paladin', 'psyfire', 'colossus'], (2, 4))):
+    for _t, _id in enumerate(_ids, 1):
+        for _sfx, _pre in (('', f'u{_t}'), ('_u', f'u{_t}u')):
+            UNITS[_id + _sfx] = (_fac, _pre, 'shoot' if _t in _rng else 'attack', 9 if _t in _rng else 13)
+AUTO = {'concord_snow', 'hollow_forge', 'palefang', 'brood', 'thorn', 'silver'}
 # sheet layouts read by eye (rows; figures per row; 'fixed' = equal cells, keeps flames that cross cells)
 GRIDS = {
     ('levy_u', 'shoot'): {'nrows': 5, 'cols': [6, 5, 5, 5, 5]}, ('warden_u', 'move'): {'nrows': 4},
@@ -52,6 +58,10 @@ GRIDS = {
     ('desecrator', 'shoot'): {'fixed': True, 'rows': 4}, ('desecrator_u', 'shoot'): {'fixed': True},
     ('desecrator_u', 'attack'): {'nrows': 4},
     ('harpooner_u', 'shoot'): {'boxes': [(4, 15, 202, 205), (208, 15, 406, 205), (412, 15, 610, 205), (616, 15, 814, 205), (820, 15, 1018, 205), (30, 220, 225, 410), (225, 220, 425, 410), (425, 220, 650, 410), (650, 220, 1010, 410), (4, 420, 202, 610), (208, 420, 406, 610), (412, 420, 610, 610), (616, 420, 814, 610), (820, 420, 1018, 610), (4, 620, 202, 810), (208, 620, 406, 810), (412, 620, 610, 810), (616, 620, 814, 810), (820, 620, 1018, 810), (4, 820, 202, 1010), (208, 820, 406, 1010), (412, 820, 610, 1010), (616, 820, 814, 1010), (820, 820, 1018, 1010)]}, ('drowned_u', 'move'): {'fixed': True}, ('drowned_u', 'attack'): {'fixed': True},
+    ('corsair', 'shoot'): {'nrows': 4}, ('corsair_u', 'shoot'): {'nrows': 3}, ('fury', 'move'): {'nrows': 4, 'cols': [6, 7, 7, 7]},
+    ('painengine_u', 'move'): {'nrows': 4}, ('painengine_u', 'attack'): {'nrows': 4},
+    ('initiate_u', 'move'): {'nrows': 4, 'cols': [5, 5, 5, 7]}, ('initiate_u', 'attack'): {'nrows': 4},
+    ('purger', 'move'): {'nrows': 3, 'cols': 7}, ('paladin', 'attack'): {'nrows': 4}, ('paladin_u', 'move'): {'nrows': 4},
     ('striker', 'move'): {'fixed': True}, ('striker_u', 'move'): {'fixed': True},
 }
 # units that shoot and also have their own melee sheet (u<t>_attack.jpg)
@@ -59,7 +69,7 @@ DUAL = {'turncoat', 'turncoat_u', 'desecrator', 'desecrator_u'}
 # sheets that need help: rows found by even split, or a sheet with only 4 rows
 SHEET_OPTS = {('blastgob_u', 'move'): {'nrows': 4}, ('blastgob_u', 'shoot'): {'nrows': 4},
               ('junkgod_u', 'move'): {'nrows': 4}, ('scarab_u', 'move'): {'nrows': 4},
-              ('shard', 'attack'): {'lines': True, 'fixed': True, 'inset': 3}, ('rokkit', 'move'): {'fixed': True}}
+              ('shard', 'attack'): {'lines': True, 'fixed': True, 'inset': 3}, ('colossus_u', 'attack'): {'lines': True, 'fixed': True, 'inset': 3}, ('rokkit', 'move'): {'fixed': True}}
 
 
 def erase_grid_lines(path):
@@ -231,7 +241,7 @@ def main():
             src = os.path.join(d, f'{pre}_{kind}.jpg')
             if o.get('lines'): src = erase_grid_lines(src)
             if fac in AUTO and not o: o = GRIDS.get((uid, kind), {})
-            grey = fac in ('concord_snow', 'palefang')   # grey armour, snow camouflage and white wolves on a grey sheet: no shadow guessing
+            grey = fac in ('concord_snow', 'palefang', 'silver')   # grey armour, snow camouflage and white wolves on a grey sheet: no shadow guessing
             if o.get('fixed') or o.get('boxes'): fr = fixed_grid_frames(src, 5, o.get('rows', 5), inset=o.get('inset', 2), noshadow=grey, boxes=o.get('boxes'))
             else: fr = grid_frames(src, o.get('cols', 5), o.get('nrows', 5), even=o.get('even', False), grey_figure=grey)
             if (uid, kind) in GROUND_STRIP: fr = [drop_ground(f) for f in fr]

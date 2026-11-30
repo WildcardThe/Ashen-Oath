@@ -30,9 +30,12 @@ export const TERRAIN = [
   { name: 'Pools', cost: Infinity, pass: false, base: '#2a4a5a' },
   { name: 'Ash Plains', cost: 100, pass: true, base: '#3e3934' },
   { name: 'Rust Flats', cost: 100, pass: true, base: '#94603e' },
+  { name: 'Thornwild Dusk', cost: 125, pass: true, base: '#2e2838' },
+  { name: 'Silver Highlands', cost: 100, pass: true, base: '#9a9ca0' },
+  { name: 'Brood Quarries', cost: 125, pass: true, base: '#a8803e' },
 ];
 // Painted ground texture per terrain type (assets/terrain/*.webp), one per faction homeland; pools sit on shale.
-export const TERRAIN_TEX = ['ground_scrub', 'ground_broken', 'ground_marsh', 'ground_bone', 'ground_rock', 'ground_marsh', 'ground_ash', 'ground_dust'];
+export const TERRAIN_TEX = ['ground_scrub', 'ground_broken', 'ground_marsh', 'ground_bone', 'ground_rock', 'ground_marsh', 'ground_ash', 'ground_dust', 'ground_thorn', 'ground_silver', 'ground_brood'];
 
 export const ROAD_COST = 65;
 export const DAY_MP = 1500;
@@ -157,6 +160,42 @@ const PF_UNITS = [
 ];
 for (const [id, tier, name, uname, st, ust, cost, ucost, growth, ab, uab, big, scale, desc, udesc] of PF_UNITS)
   NEW_UNITS.push([id, 'palefang', tier, name, uname, st, ust, cost, ucost, growth, ab, uab, big, scale, desc, udesc]);
+const NF_UNITS = [
+  // ---- The Fourfold Covenant ----
+  ['covminer', 'brood', 1, 'Cult Miners', 'Uprising Miners', [7, 4, 3, 1, 3, 5, 12], [8, 5, 4, 2, 3, 5, 16], { auramite: 65 }, { auramite: 85 }, 16, [], [], false, 1.25,
+    'Colony miners with pale skin and ridged skulls, firing heavy laser cutters from the hip.', 'Miners in flak vests and red cult sashes, armed with drum-fed autoguns.'],
+  ['hybrid', 'brood', 2, 'Brood Hybrids', 'Clawed Hybrids', [22, 8, 5, 3, 6, 6, 0], [26, 10, 6, 3, 7, 7, 0], { auramite: 260 }, { auramite: 350 }, 9, [], ['doubleStrike'], false, 1.3,
+    'Half-human, half-alien workers with a third clawed arm and a heavy rock saw.', 'More alien than human now, plated in purple chitin with two claws and a power pick. They strike twice.'],
+  ['broodstalker', 'brood', 3, 'Brood Stalkers', 'Elder Stalkers', [36, 13, 7, 6, 10, 9, 0], [42, 16, 8, 7, 11, 11, 0], { auramite: 560 }, { auramite: 740 }, 5, ['flyer'], ['flyer', 'noRetal'], false, 1.35,
+    'Four-armed alien predators that tunnel under the battlefield and burst up among the enemy.', 'Older, darker stalkers crowned with bone, whose talons leave no chance to strike back.'],
+  ['quake', 'brood', 4, 'Seismic Crawlers', 'Quake Crawlers', [100, 14, 12, 12, 20, 4, 8], [118, 15, 13, 14, 24, 4, 10], { auramite: 1500, plasteel: 1 }, { auramite: 1950, plasteel: 2 }, 2, [], [], true, 1.45,
+    'Tracked mining crawlers with a rock drill and a seismic cannon that shakes the ground apart.', 'Armoured crawlers overgrown with alien flesh, firing two seismic cannons.'],
+  ['behemoth', 'brood', 5, 'Brood Behemoth', 'Elder Behemoth', [300, 22, 18, 30, 42, 5, 0], [350, 26, 20, 34, 48, 6, 0], { auramite: 4400, blackstone: 1 }, { auramite: 5600, blackstone: 2 }, 1, ['lifeDrain'], ['lifeDrain', 'doubleStrike'], true, 1.5,
+    'A six-limbed horror from the deepest shafts, whose crushing claws feed its endless hunger.', 'An ancient behemoth spined with chitin and ore crystals. It strikes twice and heals as it kills.'],
+  // ---- The Thorned Court ----
+  ['corsair', 'thorn', 1, 'Shadow Corsairs', 'Veil Corsairs', [6, 5, 2, 2, 3, 6, 12], [7, 6, 3, 2, 4, 8, 16], { auramite: 75 }, { auramite: 95 }, 14, [], [], false, 1.25,
+    'Elf-like raiders in glossy black armour, firing streams of poisoned crystal shards.', 'Corsairs in silver masks and dark cloaks with venom-fed shard rifles.'],
+  ['fury', 'thorn', 2, 'Arena Furies', 'Bloodhook Furies', [20, 9, 4, 3, 6, 8, 0], [24, 11, 5, 4, 7, 9, 0], { auramite: 280 }, { auramite: 370 }, 9, [], ['noRetal'], false, 1.3,
+    'Arena fighters with hooked blades and barbed nets who flip and slash faster than the eye.', 'Furies with twin hooked blades and razor whips. No enemy is quick enough to strike back.'],
+  ['skyreaver', 'thorn', 3, 'Skyreavers', 'Hellwing Reavers', [32, 12, 6, 6, 10, 10, 0], [38, 14, 7, 7, 11, 12, 0], { auramite: 560 }, { auramite: 740 }, 6, ['flyer'], ['flyer', 'noRetal'], false, 1.4,
+    'Riders on bladed jet-skimmers who swoop in with spiked lances.', 'Reavers on razor-winged skimmers trailing chains of hooks, gone before anyone can strike back.'],
+  ['skiff', 'thorn', 4, 'Lance Skiffs', 'Barbed Skiffs', [90, 15, 10, 13, 21, 8, 8], [105, 16, 11, 15, 25, 9, 10], { auramite: 1500, wraithbone: 1 }, { auramite: 1950, wraithbone: 2 }, 3, ['flyer'], ['flyer'], true, 1.45,
+    'Open-decked anti-grav skiffs whose dark lances pierce any armour.', 'Barbed skiffs hung with captive cages, firing two dark lances.'],
+  ['painengine', 'thorn', 5, 'Pain Engine', 'Agony Colossus', [260, 22, 15, 28, 40, 7, 0], [290, 26, 16, 32, 46, 8, 0], { auramite: 4200, psycrystal: 1 }, { auramite: 5400, psycrystal: 2 }, 1, ['flyer', 'lifeDrain'], ['flyer', 'lifeDrain', 'doubleStrike'], true, 1.5,
+    'A floating construct of flesh and blades that heals itself on the pain it causes.', 'A crowned engine of agony with a lashing tail. It strikes twice and drinks the pain it deals.'],
+  // ---- The Silver Wardens ----
+  ['initiate', 'silver', 1, 'Warden Initiates', 'Sworn Wardens', [12, 5, 6, 2, 3, 4, 0], [14, 6, 8, 2, 4, 5, 0], { auramite: 110 }, { auramite: 140 }, 10, [], [], false, 1.3,
+    'Young knights in polished silver armour with halberds that glow with psychic light.', 'Sworn knights whose halberds crackle with psychic power, a gun built into the wrist.'],
+  ['purger', 'silver', 2, 'Purging Brothers', 'Cleansing Brothers', [28, 9, 8, 3, 6, 4, 10], [32, 10, 9, 4, 7, 4, 12], { auramite: 360 }, { auramite: 480 }, 7, [], [], false, 1.3,
+    'Silver knights with twin-barrelled wrist guns firing blessed rounds.', 'Brothers carrying flamers that burn with pale blue psychic fire.'],
+  ['paladin', 'silver', 3, 'Ironclad Paladins', 'Exalted Paladins', [60, 13, 15, 8, 12, 5, 0], [70, 15, 17, 9, 13, 5, 0], { auramite: 800 }, { auramite: 1050 }, 4, ['flyer'], ['flyer', 'shieldwall'], false, 1.4,
+    'Knights in massive armour with lightning hammers, teleporting straight into battle.', 'Gilded paladins with glowing swords and great shields who answer every blow.'],
+  ['psyfire', 'silver', 4, 'Psyfire Engines', 'Sanctified Engines', [130, 16, 15, 16, 24, 4, 8], [150, 17, 16, 18, 28, 4, 10], { auramite: 1800, adamantium: 1 }, { auramite: 2300, adamantium: 2 }, 2, [], [], true, 1.45,
+    'Silver battle tanks engraved with sacred script, firing bolts of psychic fire.', 'Sanctified tanks with twin psychic cannons wrapped in blue coils.'],
+  ['colossus', 'silver', 5, 'Warden Colossus', 'Sanctum Colossus', [340, 24, 24, 30, 44, 5, 0], [390, 28, 28, 34, 50, 6, 0], { auramite: 5200, psycrystal: 1 }, { auramite: 6600, psycrystal: 2 }, 1, ['shieldwall'], ['shieldwall', 'doubleStrike'], true, 1.5,
+    'A towering armoured war-machine with a knight sealed in its chest and a glowing blue sword.', 'A gilded colossus with a halo crest and a greatsword. It strikes twice and answers every blow.'],
+];
+for (const u of NF_UNITS) NEW_UNITS.push(u);
 for (const [id, faction, tier, name, uname, st, ust, cost, ucost, growth, ab, uab, big, scale, desc, udesc] of NEW_UNITS) {
   const make = (k, nm, [hp, atk, def, min, max, spd, shots], c, a, d, extra) => {
     const pose = shots ? 'shoot' : 'attack';
@@ -346,10 +385,55 @@ export const FACTIONS = {
     lore: 'Exiled for a sin no record names, they wander the dark between the stars in black-hulled ships, silent before a battle and leaving nothing behind after it.',
     style: 'Savage close-quarters killers. Raider thralls, chain-axe reavers, harpoon gunners, teleporting boarding elites and a drowned war-walker.',
   },
+  thorn: {
+    name: 'The Thorned Court', adj: 'Thorned Court',
+    units: ['corsair', 'fury', 'skyreaver', 'skiff', 'painengine'],
+    rares: ['wraithbone', 'psycrystal'],
+    dwell: ['Corsair Barracks', 'Arena of Blades', 'Skyreaver Roost', 'Skiff Docks', 'Flesh Atelier'],
+    dwellU: ['Veil Corsair Barracks', 'Bloodhook Arena', 'Hellwing Roost', 'Barbed Skiff Docks', 'Cathedral of Agony'],
+    heroes: ['Lady Veshara Nightbloom', 'Master Surgeon Halveth Skorn'],
+    townNames: ["Vel'Sharra", 'The Thorn Spire', 'Nightbloom Court'],
+    lore: 'Cruel, beautiful raiders from a twilight city of black spires. A curse drinks their souls, and only the pain of others holds it back.',
+    style: 'Fast, fragile and vicious. Poisoned shard rifles, arena furies, sky-reavers, lance skiffs and a floating engine of pain.',
+  },
+  silver: {
+    name: 'The Silver Wardens', adj: 'Silver Warden',
+    units: ['initiate', 'purger', 'paladin', 'psyfire', 'colossus'],
+    rares: ['psycrystal', 'adamantium'],
+    dwell: ['Initiate Cloister', 'Purgation Chapel', 'Paladin Hall', 'Engine Sanctum', 'Colossus Shrine'],
+    dwellU: ['Cloister of the Sworn', 'Cleansing Chapel', 'Hall of the Exalted', 'Sanctified Forge', 'Sanctum of the Colossus'],
+    heroes: ['Grand Warden Aurelian Voss', 'Seer-Brother Cassian Morn'],
+    townNames: ['Bastion Argent', 'Sanctum of the Silent Oath', 'Vigil Prime'],
+    lore: 'A secret brotherhood of silver-armoured psychic knights on a dead grey moon, sworn to hunt and banish daemons.',
+    style: 'Few, expensive and very strong. Psychic knights, teleporting paladins, psyfire tanks and a giant armoured colossus.',
+  },
+  brood: {
+    name: 'The Fourfold Covenant', adj: 'Covenant',
+    units: ['covminer', 'hybrid', 'broodstalker', 'quake', 'behemoth'],
+    rares: ['blackstone', 'plasteel'],
+    dwell: ["Miners' Barracks", 'Brood Nest', 'Deep Tunnels', 'Heavy Machine Garage', 'Brood Pit'],
+    dwellU: ['Uprising Barracks', 'Clawed Brood Nest', 'Hive Tunnels', 'Seismic Works', 'Abyssal Brood Pit'],
+    heroes: ['Primus Dagon Kell', 'The Pale Magus Ysolde Vane'],
+    townNames: ['Deepshaft Nine', 'Covenant Hollow', 'Mine of the Father'],
+    lore: 'A mining colony secretly breeding with an alien brood. Four generations later its children are born with ridged skulls and a third arm, and they are waiting to rise.',
+    style: 'Many, sneaky and surprising. Mining tools turned to weapons, clawed hybrids, tunnelling stalkers, seismic crawlers and a beast from the deep.',
+  },
 };
 
 // Commander roster: class steers stat growth; specialty and starting skill make each one distinct.
 export const HERO_DEFS = {
+  'Lady Veshara Nightbloom': { cls: 'might', look: 'veshara', spec: { type: 'unit', unit: 'fury' }, skill: 'offense', spell: 'haste',
+    bio: 'Veshara rose to rule the Court by poisoning three rivals at one banquet and smiling at the fourth until he fled. She leads every raid herself, because she likes to watch.' },
+  'Master Surgeon Halveth Skorn': { cls: 'magic', look: 'halveth', spec: { type: 'spell', spell: 'mend' }, skill: 'water', spell: 'mend',
+    bio: 'Halveth can rebuild a broken body into something stronger, faster or simply more interesting. Half the Court owes him its life; the other half fears what he would do with theirs.' },
+  'Grand Warden Aurelian Voss': { cls: 'might', look: 'aurelian', spec: { type: 'unit', unit: 'paladin' }, skill: 'armorer', spell: 'banish',
+    bio: 'Aurelian has faced four daemon princes and banished every one. He does not speak of it. His brothers say he has not smiled in a hundred years, but that he hums the battle hymns under his breath.' },
+  'Seer-Brother Cassian Morn': { cls: 'magic', look: 'cassian', spec: { type: 'spell', spell: 'banish' }, skill: 'air', spell: 'arc',
+    bio: 'Cassian sees the warp the way others see the weather. His brothers trust his visions completely, and take care never to ask what he sees about them.' },
+  'Primus Dagon Kell': { cls: 'might', look: 'dagon', spec: { type: 'unit', unit: 'hybrid' }, skill: 'leadership', spell: 'fury',
+    bio: 'Dagon was born in the deep shafts and has never seen the sun clearly. He plans the uprising like a mining operation: every tunnel mapped, every charge placed, every guard counted.' },
+  'The Pale Magus Ysolde Vane': { cls: 'magic', look: 'ysolde', spec: { type: 'spell', spell: 'mindwipe' }, skill: 'water', spell: 'mindwipe',
+    bio: "Ysolde speaks softly and everyone listens; those who do not are found later at the bottom of a shaft, smiling. Her third eye sees the Brood Father's will." },
   'Castellan Varro Hesk': { cls: 'might', spec: { type: 'unit', unit: 'warden' }, skill: 'leadership', spell: 'stoneskin' },
   'Lord-Warden Ismene Dray': { cls: 'might', spec: { type: 'skill', skill: 'armorer' }, skill: 'armorer', spell: 'stoneskin' },
   'Chaplain Oskar Venn': { cls: 'magic', spec: { type: 'spell', spell: 'mend' }, skill: 'water', spell: 'mend' },

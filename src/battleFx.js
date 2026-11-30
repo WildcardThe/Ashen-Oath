@@ -10,6 +10,9 @@ const STYLE = {
   scuttler: { melee: 'bite' }, raider: { ranged: 'bullet', melee: 'blunt' }, stalker: { melee: 'claw' }, hulk: { melee: 'smash' }, servitor: { melee: 'smash' }, brute: { melee: 'smash' }, wraith: { melee: 'claw' }, drake: { melee: 'fire' }, mawspawn: { melee: 'claw' }, kite: { melee: 'claw' }, basilisk: { melee: 'bite' },
   scrapling: { melee: 'slash' }, blastgob: { ranged: 'bullet', melee: 'blunt' }, choppa: { melee: 'slash' }, rokkit: { ranged: 'cannon', melee: 'smash' }, junkgod: { melee: 'smash' },
   thrall: { melee: 'slash' }, fangreaver: { melee: 'slash' }, harpooner: { ranged: 'cannon', melee: 'blunt' }, striker: { melee: 'smash' }, drowned: { melee: 'smash' },
+  covminer: { ranged: 'las', melee: 'blunt' }, hybrid: { melee: 'slash' }, broodstalker: { melee: 'claw' }, quake: { ranged: 'cannon', melee: 'smash' }, behemoth: { melee: 'smash' },
+  corsair: { ranged: 'las', melee: 'slash' }, fury: { melee: 'slash' }, skyreaver: { melee: 'slash' }, skiff: { ranged: 'las', melee: 'smash' }, painengine: { melee: 'claw' },
+  initiate: { melee: 'slash' }, purger: { ranged: 'bullet', melee: 'blunt' }, paladin: { melee: 'smash' }, psyfire: { ranged: 'las', melee: 'smash' }, colossus: { melee: 'slash' },
   husk: { melee: 'claw' }, dwarrior: { ranged: 'las', melee: 'blunt' }, scarab: { melee: 'bite' }, ark: { ranged: 'las', melee: 'smash' }, shard: { melee: 'smash' },
 };
 export function styleOf(type, ranged) {

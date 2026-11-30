@@ -176,6 +176,8 @@ function tick() {
 // Switch music with a crossfade. Names: menu, concord, hollow, battle, siege.
 // Recorded loops (assets/audio/<name>.mp3) replace the synthesised theme of the same name when present.
 const FILE_TRACKS = new Set(['adventure', 'menu', 'concord', 'hollow', 'rustbound', 'scrapjaw', 'deathless', 'palefang']);
+// factions whose own theme has not been recorded yet borrow a close one
+const MUSIC_ALIAS = { thorn: 'deathless', silver: 'concord', brood: 'scrapjaw' };
 const FILE_GAIN = 0.55, buffers = {};
 function loadTrack(name) {
   if (!buffers[name]) buffers[name] = fetch(`assets/audio/${name}.mp3`).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
@@ -193,6 +195,7 @@ function trimSilence(buf) {
   return out;
 }
 A.music = (name, force = false) => {
+  name = MUSIC_ALIAS[name] || name;
   wanted = name;
   if (!ctx || (!force && current && current.name === name)) return;
   const t = ctx.currentTime;

@@ -75,7 +75,7 @@ async function loadAssets() {
     c.getContext('2d').drawImage(atl[m.atlas], m.x, m.y, m.w, m.h, 0, 0, m.w, m.h); spr[n] = c;
   }
   const ground = await loadImage('assets/ground.png');
-  const texNames = [...new Set([...D.TERRAIN_TEX, ...['snow', 'scrap', 'shale', 'glass', 'ash', 'rust'].map(b => 'road_' + b)])];
+  const texNames = [...new Set([...D.TERRAIN_TEX, ...['snow', 'scrap', 'shale', 'glass', 'ash', 'rust', 'thorn', 'silver', 'brood'].map(b => 'road_' + b)])];
   const tex = {};
   await Promise.all(texNames.map(async n => { tex[n] = await loadImage(`assets/terrain/${n}.webp`); }));
   let riverStrip = null;
@@ -793,7 +793,7 @@ const statIcon = k => canvasURL('st:' + k, 40, 40, g => {
   if (k === 'grow') { g.fillStyle = gold; g.font = 'bold 30px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('#', 20, 21); g.strokeText('#', 20, 21); }
   if (k === 'know') { poly([[4, 10], [20, 6], [20, 34], [4, 37]], '#7a3a2a'); poly([[36, 10], [20, 6], [20, 34], [36, 37]], '#8a4a32'); poly([[7, 12], [18, 9], [18, 31], [7, 34]], '#efe4c8'); poly([[33, 12], [22, 9], [22, 31], [33, 34]], '#efe4c8'); }
 });
-const TOWN_SPRITE = { concord: true, hollow: true, rustbound: true, scrapjaw: true, deathless: true, palefang: true };
+const TOWN_SPRITE = { concord: true, hollow: true, rustbound: true, scrapjaw: true, deathless: true, palefang: true, thorn: true, silver: true, brood: true };
 const townThumb = t => (TOWN_SPRITE[t.faction] ? `assets/sprites/town_${t.faction}.png`
   : canvasURL('tt:' + t.faction, 120, 100, g => A.drawTown(g, 60, 58, 42, t.faction, '#8d8478', 0)));
 const selTown = () => (G.s && ui.selTownId != null ? G.s.objects[ui.selTownId] : null);
@@ -924,7 +924,7 @@ async function openExchange(a, b) {
 
 // ---------------- town screen (HoMM-style panorama) ----------------
 const townArt = {};
-const TOWN_ART_FACTIONS = ['concord', 'hollow', 'rustbound', 'scrapjaw', 'deathless', 'palefang'];
+const TOWN_ART_FACTIONS = ['concord', 'hollow', 'rustbound', 'scrapjaw', 'deathless', 'palefang', 'thorn', 'silver', 'brood'];
 // Picture of one building for cards and windows: cut from the loaded town art (buildings live in an atlas).
 const townArtLoaded = {}, bpicCache = {};
 function buildingPic(faction, id) {

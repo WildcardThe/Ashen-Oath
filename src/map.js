@@ -86,7 +86,7 @@ export function ringTemplate(n) {
   for (let i = 0; i < n; i++) {
     const a = a0 + i * 2 * Math.PI / n, b = a + Math.PI / n;
     zones.push({ id: 'p' + i, type: 'start', owner: i, pos: [0.5 + R * Math.cos(a), 0.5 + R * Math.sin(a)], w: 1.0, ground: 0 });
-    zones.push({ id: 't' + i, type: 'treasure', pos: [0.5 + RT * Math.cos(b), 0.5 + RT * Math.sin(b)], w: 0.85, ground: [1, 2, 3, 6, 7][i % 5], rares: RARE_PAIRS[i % 4] });
+    zones.push({ id: 't' + i, type: 'treasure', pos: [0.5 + RT * Math.cos(b), 0.5 + RT * Math.sin(b)], w: 0.85, ground: [1, 2, 3, 6, 7, 8, 9, 10][i % 8], rares: RARE_PAIRS[i % 4] });
   }
   zones.push({ id: 'c', type: 'center', pos: [0.5, 0.5], w: n <= 3 ? 0.9 : 0.8, ground: 3 });
   for (let i = 0; i < n; i++) {
