@@ -1788,4 +1788,11 @@ applyVolumes();
 const unlockAudio = () => { Audio.unlock(); applyVolumes(); };
 document.addEventListener('pointerdown', unlockAudio, true);
 document.addEventListener('keydown', unlockAudio, true);
-document.addEventListener('click', e => { if (e.target.closest && e.target.closest('button')) Audio.sfx('click'); }, true);
+// buttons sound by what they do: confirm (OK, Begin, Recruit, Build...), cancel (Close, Back, ✕), a plain click for the rest
+document.addEventListener('click', e => {
+  const bt = e.target.closest && e.target.closest('button'); if (!bt || bt.disabled) return;
+  const t = (bt.textContent || '').trim().toLowerCase(), act = bt.dataset.act || '';
+  const cancel = /^(close|cancel|back|no|✕|×|leave town|retreat)$/.test(t) || bt.classList.contains('tv-x') || /close|back|cancel/.test(act);
+  const confirm = !cancel && (bt.classList.contains('primary') || bt.classList.contains('cb-ok') || /^(ok|✔|✓|begin|begin turn|recruit|recruit all|build|buy|learn|yes|end turn|save|load|start|trade)\b/.test(t) || /^(recruit|build|buy|recruitall)$/.test(act));
+  Audio.sfx(cancel ? 'cancel' : confirm ? 'confirm' : 'click');
+}, true);

@@ -175,9 +175,8 @@ function tick() {
 }
 // Switch music with a crossfade. Names: menu, concord, hollow, battle, siege.
 // Recorded loops (assets/audio/<name>.mp3) replace the synthesised theme of the same name when present.
-const FILE_TRACKS = new Set(['adventure', 'menu', 'concord', 'hollow', 'rustbound', 'scrapjaw', 'deathless', 'palefang']);
-// factions whose own theme has not been recorded yet borrow a close one
-const MUSIC_ALIAS = { thorn: 'deathless', silver: 'concord', brood: 'scrapjaw' };
+const FILE_TRACKS = new Set(['adventure', 'menu', 'concord', 'hollow', 'rustbound', 'scrapjaw', 'deathless', 'palefang', 'thorn', 'silver', 'brood']);
+const MUSIC_ALIAS = {};
 const FILE_GAIN = 0.55, buffers = {};
 function loadTrack(name) {
   if (!buffers[name]) buffers[name] = fetch(`assets/audio/${name}.mp3`).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
@@ -248,10 +247,26 @@ const FX = {
 };
 const last = {};
 // Play an effect by name; repeats of the same effect within 40 ms are merged so volleys do not clip.
+// recorded takes (assets/audio/sfx/<name>_<n>.mp3): one picked at random each time, the synth sound until they load
+const SAMPLE_TAKES = { click: 5, confirm: 6, cancel: 3 }, samples = {};
+function loadSamples(name) {
+  if (!samples[name]) samples[name] = Promise.all(Array.from({ length: SAMPLE_TAKES[name] }, (_, i) => fetch(`assets/audio/sfx/${name}_${i}.mp3`)
+    .then(r => (r.ok ? r.arrayBuffer() : null)).then(b => b && ctx.decodeAudioData(b)).catch(() => null))).then(l => (samples[name].list = l.filter(Boolean)));
+  return samples[name];
+}
 A.sfx = (name, delayMs = 0) => {
-  if (!ctx || !FX[name] || sfxVol <= 0) return;
+  if (!ctx || sfxVol <= 0) return;
   const now = performance.now(); if (last[name] && now - last[name] < 40) return; last[name] = now;
-  FX[name](ctx.currentTime + 0.01 + delayMs / 1000);
+  if (SAMPLE_TAKES[name]) {
+    const p = loadSamples(name), list = p.list;
+    if (list && list.length) {
+      const src = ctx.createBufferSource(); src.buffer = list[Math.floor(Math.random() * list.length)];
+      src.playbackRate.value = 0.96 + Math.random() * 0.08;
+      const gn = ctx.createGain(); gn.gain.value = 0.8; src.connect(gn); gn.connect(sfxBus); src.start(ctx.currentTime + 0.005 + delayMs / 1000);
+      return;
+    }
+  }
+  if (FX[name]) FX[name](ctx.currentTime + 0.01 + delayMs / 1000);
 };
 A.has = name => !!FX[name];
 // current output level (RMS), for checks

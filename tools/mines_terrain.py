@@ -10,7 +10,7 @@ from terrain_pack import cut_piece
 from faction_town import glow_layer
 SRC = 'assets/source/mines2'; OUT = 'assets/sprites'; MAN = 'assets/sprites.json'
 RES = ['auramite', 'adamantium', 'ceramite', 'plasteel', 'blackstone', 'wraithbone', 'psycrystal']
-BIO = ['snow', 'ash', 'rust', 'scrap', 'glass', 'shale']
+BIO = ['snow', 'ash', 'rust', 'scrap', 'glass', 'shale', 'thorn', 'silver', 'brood']
 man = json.load(open(MAN))
 ims = []
 for r in RES:
