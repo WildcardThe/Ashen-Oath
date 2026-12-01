@@ -19472,5 +19472,353 @@
   "kind": "mask",
   "w": 430,
   "h": 378
+ },
+ "void_asteroid": {
+  "kind": "decor",
+  "w": 195,
+  "h": 171,
+  "tiles": 1.3
+ },
+ "void_asteroid2": {
+  "kind": "decor",
+  "w": 240,
+  "h": 229,
+  "tiles": 1.6
+ },
+ "void_hulk": {
+  "kind": "decor",
+  "w": 330,
+  "h": 291,
+  "tiles": 2.2
+ },
+ "void_rift": {
+  "kind": "decor",
+  "w": 225,
+  "h": 217,
+  "tiles": 1.5
+ },
+ "void_cargo": {
+  "kind": "decor",
+  "w": 150,
+  "h": 127,
+  "tiles": 1.0
+ },
+ "void_beacon": {
+  "kind": "decor",
+  "w": 165,
+  "h": 381,
+  "tiles": 1.1
+ },
+ "vessel_still": {
+  "kind": "anim",
+  "w": 281,
+  "h": 170,
+  "n": 1,
+  "fw": 281,
+  "fh": 170,
+  "ax": 0.5566,
+  "ay": 1,
+  "body": 0.9941,
+  "body0": 0.9941,
+  "banner": true,
+  "ext": "webp"
+ },
+ "vessel_still_mask": {
+  "kind": "mask",
+  "w": 281,
+  "h": 170
+ },
+ "vessel_move_right": {
+  "kind": "anim",
+  "w": 9300,
+  "h": 170,
+  "n": 25,
+  "fw": 372,
+  "fh": 170,
+  "ax": 0.5454,
+  "ay": 1,
+  "body": 0.8199,
+  "body0": 0.8323,
+  "banner": false,
+  "ext": "webp"
+ },
+ "vessel_move_right_mask": {
+  "kind": "mask",
+  "w": 9300,
+  "h": 170
+ },
+ "vessel_move_up": {
+  "kind": "anim",
+  "w": 1568,
+  "h": 170,
+  "n": 8,
+  "fw": 196,
+  "fh": 170,
+  "ax": 0.4668,
+  "ay": 1,
+  "body": 0.8961,
+  "body0": 0.8974,
+  "banner": false,
+  "ext": "webp"
+ },
+ "vessel_move_up_mask": {
+  "kind": "mask",
+  "w": 1568,
+  "h": 170
+ },
+ "vessel_move_down": {
+  "kind": "anim",
+  "w": 1680,
+  "h": 170,
+  "n": 8,
+  "fw": 210,
+  "fh": 170,
+  "ax": 0.4938,
+  "ay": 1,
+  "body": 0.9483,
+  "body0": 0.9549,
+  "banner": true,
+  "ext": "webp"
+ },
+ "vessel_move_down_mask": {
+  "kind": "mask",
+  "w": 1680,
+  "h": 170
+ },
+ "vessel_board": {
+  "kind": "anim",
+  "w": 1950,
+  "h": 150,
+  "n": 10,
+  "fw": 195,
+  "fh": 150,
+  "ax": 0.5145,
+  "ay": 1,
+  "body": 0.7148,
+  "body0": 0.3177,
+  "ext": "webp"
+ },
+ "void_dock": {
+  "kind": "decor",
+  "w": 300,
+  "h": 311,
+  "tiles": 2.0
+ },
+ "deck_turret": {
+  "kind": "decor",
+  "w": 150,
+  "h": 108,
+  "tiles": 1.0
+ },
+ "deck_crates": {
+  "kind": "decor",
+  "w": 150,
+  "h": 108,
+  "tiles": 1.0
+ },
+ "deck_spire": {
+  "kind": "decor",
+  "w": 180,
+  "h": 117,
+  "tiles": 1.2
+ },
+ "tz_under_mountain": {
+  "kind": "decor",
+  "tiles": 2.0,
+  "w": 300,
+  "h": 430,
+  "atlas": "atlas_tz_3",
+  "aext": "webp",
+  "x": 362,
+  "y": 0
+ },
+ "tz_under_mtn1": {
+  "kind": "decor",
+  "tiles": 2.6,
+  "w": 390,
+  "h": 384,
+  "atlas": "atlas_tz_3",
+  "aext": "webp",
+  "x": 664,
+  "y": 0
+ },
+ "tz_under_mtn2": {
+  "kind": "decor",
+  "tiles": 2.4,
+  "w": 360,
+  "h": 516,
+  "atlas": "atlas_tz_3",
+  "aext": "webp",
+  "x": 0,
+  "y": 0
+ },
+ "tz_under_mtn3": {
+  "kind": "decor",
+  "tiles": 1.5,
+  "w": 225,
+  "h": 262,
+  "atlas": "atlas_tz_3",
+  "aext": "webp",
+  "x": 1056,
+  "y": 0
+ },
+ "tz_under_mtn4": {
+  "kind": "decor",
+  "tiles": 1.7,
+  "w": 255,
+  "h": 251,
+  "atlas": "atlas_tz_3",
+  "aext": "webp",
+  "x": 1283,
+  "y": 0
+ },
+ "tz_under_rocks": {
+  "kind": "decor",
+  "tiles": 1.0,
+  "w": 150,
+  "h": 243,
+  "atlas": "atlas_tz_3",
+  "aext": "webp",
+  "x": 1540,
+  "y": 0
+ },
+ "tz_under_log": {
+  "kind": "decor",
+  "tiles": 1.3,
+  "w": 195,
+  "h": 187,
+  "atlas": "atlas_tz_3",
+  "aext": "webp",
+  "x": 204,
+  "y": 518
+ },
+ "tz_under_tree": {
+  "kind": "decor",
+  "tiles": 1.1,
+  "w": 165,
+  "h": 237,
+  "atlas": "atlas_tz_3",
+  "aext": "webp",
+  "x": 1692,
+  "y": 0
+ },
+ "tz_under_trees": {
+  "kind": "decor",
+  "tiles": 1.35,
+  "w": 202,
+  "h": 199,
+  "atlas": "atlas_tz_3",
+  "aext": "webp",
+  "x": 0,
+  "y": 518
+ },
+ "st_watcheye_under": {
+  "kind": "site",
+  "w": 300,
+  "h": 619
+ },
+ "st_voidfont_under": {
+  "kind": "site",
+  "w": 300,
+  "h": 221
+ },
+ "st_riftspring_under": {
+  "kind": "site",
+  "w": 300,
+  "h": 221
+ },
+ "st_mawpit_under": {
+  "kind": "site",
+  "w": 300,
+  "h": 170
+ },
+ "st_hive_under": {
+  "kind": "site",
+  "w": 300,
+  "h": 170
+ },
+ "st_crypt_under": {
+  "kind": "site",
+  "w": 300,
+  "h": 170
+ },
+ "mine_auramite_under": {
+  "kind": "site",
+  "w": 300,
+  "h": 251
+ },
+ "mine_psycrystal_under": {
+  "kind": "site",
+  "w": 300,
+  "h": 251
+ },
+ "mine_adamantium_under": {
+  "kind": "site",
+  "w": 300,
+  "h": 260
+ },
+ "site_gate_surface": {
+  "kind": "site",
+  "w": 300,
+  "h": 419
+ },
+ "st_undergate_under": {
+  "kind": "site",
+  "w": 300,
+  "h": 432
+ },
+ "chest_under": {
+  "kind": "site",
+  "w": 160,
+  "h": 125
+ },
+ "under_bones": {
+  "kind": "decor",
+  "tiles": 3.0,
+  "w": 450,
+  "h": 235
+ },
+ "under_shard": {
+  "kind": "decor",
+  "tiles": 1.7,
+  "w": 255,
+  "h": 393
+ },
+ "under_spire_big": {
+  "kind": "decor",
+  "tiles": 1.8,
+  "w": 270,
+  "h": 387
+ },
+ "under_obst_crystal": {
+  "kind": "decor",
+  "tiles": 1.0,
+  "w": 150,
+  "h": 148
+ },
+ "under_obst_stone": {
+  "kind": "decor",
+  "tiles": 1.0,
+  "w": 150,
+  "h": 243
+ },
+ "under_obst_rib": {
+  "kind": "decor",
+  "tiles": 1.1,
+  "w": 165,
+  "h": 159
+ },
+ "gate_flash": {
+  "kind": "anim",
+  "w": 1760,
+  "h": 150,
+  "n": 10,
+  "fw": 176,
+  "fh": 150,
+  "ax": 0.435,
+  "ay": 1,
+  "body": 0.6101,
+  "body0": 0.3797,
+  "ext": "webp"
  }
 }

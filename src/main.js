@@ -7,7 +7,7 @@ import { renderTownScene, renderTownArt, regionHit, SCENE_NAMES } from './townSc
 import * as I from './icons.js';
 import * as T from './terminal.js';
 import { buildSetup, menuIcon, menuIconsReady } from './setup.js';
-import { TEMPLATES, MAP_SIZES, SIZE_NAMES, generateMap, roadSide } from './map.js';
+import { TEMPLATES, MAP_SIZES, SIZE_NAMES, generateMap, roadSide, templateFor } from './map.js';
 import Audio from './audio.js';
 
 const { G, io } = Gm;
@@ -236,7 +236,7 @@ function slotRowHtml(id, m, mode) {
   const d = m.day - 1;
   const when = `Month ${Math.floor(d / 28) + 1}, week ${Math.floor(d % 28 / 7) + 1}, day ${d % 7 + 1}`;
   return `<div class="slot-row"><img class="avatar" src="assets/sprites/commander_${{ concord: 1, hollow: 2, rustbound: 3 }[m.faction] || 1}.png" alt="">
-    <div><b>${label} · ${m.mp ? esc((m.players || []).join(', ')) : esc(D.FACTIONS[m.faction]?.name || m.faction)}</b><small>${when} · ${esc(TEMPLATES[m.template]?.name || '')} ${m.size}×${m.size} · ${m.towns} town${m.towns === 1 ? '' : 's'}, ${m.heroes} commander${m.heroes === 1 ? '' : 's'} · saved ${DATE_FMT(m.ts)}</small></div>
+    <div><b>${label} · ${m.mp ? esc((m.players || []).join(', ')) : esc(D.FACTIONS[m.faction]?.name || m.faction)}</b><small>${when} · ${esc((TEMPLATES[m.template] || (m.template && !['duel','crossroads'].includes(m.template) ? templateFor(m.template, 2) : null))?.name || '')} ${m.size}×${m.size} · ${m.towns} town${m.towns === 1 ? '' : 's'}, ${m.heroes} commander${m.heroes === 1 ? '' : 's'} · saved ${DATE_FMT(m.ts)}</small></div>
     <div class="slot-btns">${mode === 'save' ? (!/^auto/.test(id) ? `<button class="btn sm primary" data-save="${id}">Overwrite</button>` : '') : `<button class="btn sm primary" data-load="${id}">Load</button>`}
     ${!/^auto/.test(id) || mode === 'load' ? `<button class="btn sm" data-del="${id}" title="Delete this save">Delete</button>` : ''}</div></div>`;
 }
@@ -359,7 +359,9 @@ function setupMenu() {
 function enterGame() {
   showScreen('game');
   ui.lastViewer = VP();
-  ui.terrain = A.paintTerrain(G.s, TS, new Set(Object.values(G.s.objects).map(o => o.y * G.s.W + o.x)));
+  resetTerrain();
+  ui.level = 0; ui.mmCache = null;
+  $('#lvl-btn').hidden = (G.s.levels || 1) < 2; setLevel(0);
   ui.fog = document.createElement('canvas'); ui.fog.width = G.s.W; ui.fog.height = G.s.H; ui.fogDirty = true;
   ui.path = null; ui.target = null; ui.busy = false;
   const h = Gm.heroesOf(VP())[0];
@@ -369,16 +371,60 @@ function enterGame() {
   toast(`Day ${G.s.day}. Your commanders await orders.`);
 }
 
+// ---------------- terrain chunks ----------------
+// The painted ground is made in square chunks when they first come into view and the least recently
+// used ones are dropped, so even the largest maps never need one giant canvas.
+const CHUNK = 24, CPAD = 2;
+function resetTerrain() {
+  ui.chunks = new Map(); ui.chunkTick = 0;
+  ui.occupied = new Set(Object.values(G.s.objects).map(o => o.y * G.s.W + o.x));
+}
+function terrainChunk(cx, cy) {
+  const key = cx + ',' + cy; let c = ui.chunks.get(key);
+  if (!c) {
+    const s = G.s, x = Math.max(0, cx * CHUNK - CPAD), y = Math.max(0, cy * CHUNK - CPAD);
+    const x1 = Math.min(s.W, (cx + 1) * CHUNK + CPAD), y1 = Math.min(s.H, (cy + 1) * CHUNK + CPAD);
+    const R = { x: x * TS, y: y * TS, w: (x1 - x) * TS, h: (y1 - y) * TS };
+    c = { cv: A.paintTerrain(s, TS, ui.occupied, R), R };
+    ui.chunks.set(key, c);
+    if (ui.chunks.size > 28) {   // drop the least recently used
+      let old = null; for (const [k, v] of ui.chunks) if (!old || v.used < old[1].used) old = [k, v];
+      ui.chunks.delete(old[0]);
+    }
+  }
+  c.used = ++ui.chunkTick;
+  return c;
+}
+function drawTerrain(g, w, h) {
+  const s = G.s, ccx0 = Math.max(0, Math.floor(ui.cam.x / TS / CHUNK)), ccy0 = Math.max(0, Math.floor(ui.cam.y / TS / CHUNK));
+  const ccx1 = Math.min(Math.ceil(s.W / CHUNK) - 1, Math.floor((ui.cam.x + w) / TS / CHUNK)), ccy1 = Math.min(Math.ceil(s.H / CHUNK) - 1, Math.floor((ui.cam.y + h) / TS / CHUNK));
+  for (let cy = ccy0; cy <= ccy1; cy++) for (let cx = ccx0; cx <= ccx1; cx++) {
+    const c = terrainChunk(cx, cy), sx = cx * CHUNK * TS - c.R.x, sy = cy * CHUNK * TS - c.R.y;
+    const cw = Math.min(CHUNK * TS, c.R.x + c.R.w - cx * CHUNK * TS), chh = Math.min(CHUNK * TS, c.R.y + c.R.h - cy * CHUNK * TS);
+    g.drawImage(c.cv, sx, sy, cw, chh, cx * CHUNK * TS, cy * CHUNK * TS, cw, chh);
+  }
+}
+
 // ---------------- camera & map ----------------
 const view = () => $('#map');
+// levels: the Undervoid is stored below the surface in the same grid; the view shows one level at a time
+const LH = () => G.s.LH || G.s.H;
+const levelOf = y => Math.min((G.s.levels || 1) - 1, Math.floor(y / LH()));
+function setLevel(l) {
+  if (!G.s || (G.s.levels || 1) < 2) { ui.level = 0; return; }
+  if (l !== ui.level) { ui.cam.y += (l - (ui.level || 0)) * LH() * TS; ui.level = l; ui.mmCache = null; clampCam(); }
+  const b = $('#lvl-btn'); b.classList.toggle('under', l === 1);
+  b.title = l === 1 ? 'Back up to the surface (U)' : 'Down into the Undervoid (U)';
+}
 function centerOn(o) {
   if (!o) return;
+  setLevel(levelOf(o.y));
   const cv = view(); ui.cam.x = o.x * TS + TS / 2 - cv.clientWidth / 2; ui.cam.y = o.y * TS + TS / 2 - cv.clientHeight / 2; clampCam();
 }
 function clampCam() {
-  const cv = view(), mw = G.s.W * TS, mh = G.s.H * TS, vw = cv.clientWidth, vh = cv.clientHeight;
+  const cv = view(), mw = G.s.W * TS, mh = LH() * TS, top = (ui.level || 0) * mh, vw = cv.clientWidth, vh = cv.clientHeight;
   ui.cam.x = mw <= vw ? (mw - vw) / 2 : Math.max(0, Math.min(mw - vw, ui.cam.x));
-  ui.cam.y = mh <= vh ? (mh - vh) / 2 : Math.max(0, Math.min(mh - vh, ui.cam.y));
+  ui.cam.y = top + (mh <= vh ? (mh - vh) / 2 : Math.max(0, Math.min(mh - vh, ui.cam.y - top)));
 }
 function follow(h) {
   const cv = view(), x = h.x * TS - ui.cam.x, y = h.y * TS - ui.cam.y, m = TS * 2.5;
@@ -409,14 +455,14 @@ function frame(t) {
     if (ui.keys.has('arrowdown') || ui.keys.has('s')) { ui.cam.y += sp; moved = true; }
     if (moved) clampCam();
   }
-  if (ui.fogDirty) updateFog();
+  if (ui.fogDirty) { updateFog(); ui.fogStamp = (ui.fogStamp || 0) + 1; }
   const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
   g.fillStyle = '#080706'; g.fillRect(0, 0, w, h);
   g.save(); g.translate(-Math.round(ui.cam.x), -Math.round(ui.cam.y));
-  g.drawImage(ui.terrain, 0, 0);
+  drawTerrain(g, w, h);
   const s = G.s;
   const x0 = Math.max(0, Math.floor(ui.cam.x / TS) - 2), x1 = Math.min(s.W - 1, Math.ceil((ui.cam.x + w) / TS) + 2);
-  const y0 = Math.max(0, Math.floor(ui.cam.y / TS) - 1), y1 = Math.min(s.H - 1, Math.ceil((ui.cam.y + h) / TS) + 4);
+  const lt = (ui.level || 0) * LH(), y0 = Math.max(lt, Math.floor(ui.cam.y / TS) - 1), y1 = Math.min(lt + LH() - 1, Math.ceil((ui.cam.y + h) / TS) + 4);
   const items = [];
   for (const o of Object.values(s.objects)) if (o.x >= x0 && o.x <= x1 && o.y >= y0 && o.y <= y1 && explored(o.x, o.y)) items.push(o);
   for (const hh of Object.values(s.heroes)) if (hh.x >= x0 && hh.x <= x1 && hh.y >= y0 && hh.y <= y1 && explored(hh.x, hh.y)) items.push({ type: 'hero', h: hh, x: hh.x, y: hh.y });
@@ -428,6 +474,7 @@ function frame(t) {
   for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
     const T = s.tiles[y * s.W + x];
     if (T.t === 4 && explored(x, y)) items.push({ type: 'obst', T, x, y, near: laneNear(x, y, small) });
+    if (T.ast && explored(x, y)) items.push({ type: 'ast', T, x, y });
   }
   for (const sc of s.scenery || []) if (sc.x >= x0 - 2 && sc.x <= x1 + 2 && sc.y >= y0 && sc.y <= y1 && explored(sc.x, sc.y)) items.push({ type: 'scenery', sc, x: sc.x, y: sc.y });
   items.sort((a, b) => a.y - b.y || (a.type === 'hero') - (b.type === 'hero'));
@@ -443,6 +490,8 @@ function frame(t) {
     if ((T.t === 5 || T.river) && explored(x, y)) A.drawLiquidShimmer(g, x, y, TS, t, T.v, T.t === 5 ? 'acid' : 'river');
   }
   for (const it of items) drawItem(g, it, t);
+  if (ui.gateFx) { const f = (t - ui.gateFx.t0) / 700; if (f < 1) A.drawGateFx(g, ui.gateFx.x * TS + TS / 2, ui.gateFx.y * TS + TS / 2, TS, f); else ui.gateFx = null; }
+  if (ui.boardFx) { const f = (t - ui.boardFx.t0) / 700; if (f < 1) A.drawBoardFx(g, ui.boardFx.x * TS + TS / 2, ui.boardFx.y * TS + TS / 2, TS, f); else ui.boardFx = null; }
   // commanders stay visible behind tall mountains and buildings: a faint ghost is drawn over whatever covers them
   g.save(); g.globalAlpha = 0.5;
   for (const it of items) if (it.type === 'hero') drawItem(g, it, t);
@@ -490,6 +539,12 @@ function drawItem(g, it, t) {
   switch (it.type) {
     case 'town': A.drawTown(g, cx, cy, TS, it.faction, ownerColor(it), t, it.built?.castle ? 3 : it.built?.citadel ? 2 : it.built?.fort ? 1 : 0); break;
     case 'obst': A.drawObstacleTile(g, it.T, it.x, it.y, TS, t, it.near); break;
+    case 'ast': A.drawVoidObject(g, ['void_asteroid', 'void_asteroid2', 'void_hulk'][(it.T.ast - 1) % 3], cx, cy, TS, t, it.x * 3 + it.y); break;
+    case 'vessel': A.drawVessel(g, cx, cy, TS, null, t, it.x % 2 ? 'r' : 'l', false); break;
+    case 'dock': A.drawVoidObject(g, 'void_dock', cx, cy, TS, t, 0, it.owner == null ? D.NEUTRAL_COLOR : G.s.players[it.owner].color); break;
+    case 'rift': A.drawVoidObject(g, 'void_rift', cx, cy, TS, t); break;
+    case 'cargo': A.drawVoidObject(g, 'void_cargo', cx, cy, TS, t, it.id); break;
+    case 'beacon': A.drawVoidObject(g, 'void_beacon', cx, cy, TS, t, it.id); break;
     case 'scenery': A.drawScenery(g, it.sc, TS); break;
     case 'mine': A.drawMine(g, cx, cy, TS, it.res, ownerColor(it), t, faceRoad(it), null, G.s.tiles[it.y * G.s.W + it.x]); break;
     case 'pile': A.drawPile(g, cx, cy, TS, it.res); break;
@@ -505,7 +560,10 @@ function drawItem(g, it, t) {
       }
       break;
     }
-    case 'chest': I.drawChestMarker(g, cx, cy + TS * 0.44, TS * 1.0, t, isHover(it)); break;
+    case 'chest':
+      if (A.biomeOf(G.s.tiles[it.y * G.s.W + it.x]) === 'under' && A.spriteImage('chest_under')) { const im = A.spriteImage('chest_under'), w = TS * 1.05, hh = im.height * w / im.width; g.drawImage(im, cx - w / 2, cy + TS * 0.48 - hh, w, hh); }
+      else I.drawChestMarker(g, cx, cy + TS * 0.44, TS * 1.0, t, isHover(it));
+      break;
     case 'relic': I.drawArtifactMarker(g, it.relic, cx, cy + TS * 0.44, TS * 1.05, t, isHover(it)); break;
     case 'tower': A.drawTower(g, cx, cy, TS, t, faceRoad(it)); I.drawTowerMarker(g, cx + TS * 0.38, cy - TS * 0.15, TS * 0.62, (it.visited || []).includes(0), t, isHover(it)); break;
     case 'monster': {
@@ -518,6 +576,7 @@ function drawItem(g, it, t) {
       const h = it.h; const p = s.players[h.owner];
       const town = Gm.objAt(h.x, h.y);
       if (town && town.type === 'town') { A.drawHero(g, cx + TS * 0.2, cy + TS * 0.2, TS * 0.8, h.faction, p.color, t, 1, lookOf(h.name)); }
+      else if (h.boat) A.drawVessel(g, cx, cy, TS, p.color, t, h.vdir || 'r', t - (h._mt || 0) < 450);
       else A.drawHero(g, cx, cy, TS, h.faction, p.color, t, h.facing || (h.owner === VP() ? 1 : -1), lookOf(h.name), t - (h._mt || 0) < 450);
       break;
     }
@@ -566,22 +625,29 @@ function drawMinimap() {
   const size = cv.clientWidth; if (!size) return;
   if (cv.width !== Math.round(size * dpr)) { cv.width = Math.round(size * dpr); cv.height = Math.round(size * dpr); }
   const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const k = size / s.W;
-  g.fillStyle = '#080706'; g.fillRect(0, 0, size, size);
-  for (let y = 0; y < s.H; y++) for (let x = 0; x < s.W; x++) {
-    if (!explored(x, y)) continue;
-    const T = s.tiles[y * s.W + x];
-    g.fillStyle = T.road ? '#a4a6aa' : D.TERRAIN[T.t].base; g.fillRect(x * k, y * k, k + 0.5, k + 0.5);
+  const k = size / s.W, lt = (ui.level || 0) * LH(), lb = lt + LH();
+  // the ground is drawn once per level into a small picture and redrawn when the fog changes
+  if (!ui.mmCache || ui.mmCache.fog !== ui.fogStamp) {
+    const c = document.createElement('canvas'); c.width = s.W; c.height = LH(); const cg = c.getContext('2d'), img = cg.createImageData(s.W, LH());
+    const hex = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+    const pal = D.TERRAIN.map(t => hex(t.base)), road = hex('#a4a6aa');
+    for (let y = lt; y < lb; y++) for (let x = 0; x < s.W; x++) {
+      const i = ((y - lt) * s.W + x) * 4; if (!explored(x, y)) { img.data[i + 3] = 255; img.data[i] = 8; img.data[i + 1] = 7; img.data[i + 2] = 6; continue; }
+      const T = s.tiles[y * s.W + x], c3 = T.road ? road : pal[T.t]; img.data[i] = c3[0]; img.data[i + 1] = c3[1]; img.data[i + 2] = c3[2]; img.data[i + 3] = 255;
+    }
+    cg.putImageData(img, 0, 0); ui.mmCache = { cv: c, fog: ui.fogStamp };
   }
+  g.imageSmoothingEnabled = false; g.drawImage(ui.mmCache.cv, 0, 0, size, LH() * k);
+  g.translate(0, -lt * k);
   for (const o of Object.values(s.objects)) {
-    if (!explored(o.x, o.y)) continue;
+    if (o.y < lt || o.y >= lb || !explored(o.x, o.y)) continue;
     if (o.type === 'town' || o.type === 'mine') {
       g.fillStyle = o.owner == null ? D.NEUTRAL_COLOR : s.players[o.owner].color;
       const r = o.type === 'town' ? 2.2 : 1.3; g.fillRect((o.x - r / 2 + 0.5) * k - 1, (o.y - r / 2 + 0.5) * k - 1, r * k + 1, r * k + 1);
     }
   }
   for (const h of Object.values(s.heroes)) {
-    if (!explored(h.x, h.y)) continue;
+    if (h.y < lt || h.y >= lb || !explored(h.x, h.y)) continue;
     g.fillStyle = h.id === ui.selId ? '#ffffff' : s.players[h.owner].color;
     g.beginPath(); g.arc((h.x + 0.5) * k, (h.y + 0.5) * k, Math.max(2, k * 0.7), 0, Math.PI * 2); g.fill();
   }
@@ -594,7 +660,7 @@ function drawMinimap() {
 function tileFromEvent(e) {
   const r = view().getBoundingClientRect();
   const x = Math.floor((e.clientX - r.left + ui.cam.x) / TS), y = Math.floor((e.clientY - r.top + ui.cam.y) / TS);
-  if (x < 0 || y < 0 || x >= G.s.W || y >= G.s.H) return null;
+  if (x < 0 || y < 0 || x >= G.s.W || y >= G.s.H || levelOf(y) !== (ui.level || 0)) return null;
   return { x, y, sx: e.clientX - r.left, sy: e.clientY - r.top };
 }
 
@@ -625,6 +691,11 @@ function describeTile(x, y) {
         if (o.kind === 'penal') lines.push(o.freed ? 'Empty' : 'A prisoner waits inside');
         break;
       }
+      case 'vessel': lines.push('<b>Void vessel</b> · step aboard from the shore to sail the void (ends the day\'s march)'); break;
+      case 'dock': lines.push(`<b>Void Dock</b> · builds a void vessel for ${Gm.VESSEL_COST.auramite} auramite and ${Gm.VESSEL_COST.adamantium} adamantium`); break;
+      case 'rift': lines.push('<b>Warp rift</b> · hurls a vessel out beside another rift'); break;
+      case 'cargo': lines.push(`<b>Drifting cargo</b> · ${o.amount} ${D.RES_INFO[o.res].name}`); break;
+      case 'beacon': lines.push('<b>Navigation beacon</b> · lights up the void around it'); break;
       case 'monster': {
         const sel = selHero();
         lines.push(`<b>${D.qtyWord(o.count)} ${D.UNITS[o.unit].name}</b>${D.UNITS[o.unit].elite ? ' · <span class="warn">elite</span>' : ''}${sel ? ` · ${threat(sel, o)}` : ''}`);
@@ -683,7 +754,7 @@ function setupMapInput() {
   });
   $('#minimap').addEventListener('pointerdown', e => {
     const r = e.currentTarget.getBoundingClientRect(); const k = r.width / G.s.W;
-    centerOn({ x: Math.floor((e.clientX - r.left) / k), y: Math.floor((e.clientY - r.top) / k) });
+    centerOn({ x: Math.floor((e.clientX - r.left) / k), y: (ui.level || 0) * LH() + Math.min(LH() - 1, Math.floor((e.clientY - r.top) / k)) });
   });
   document.addEventListener('keydown', e => {
     if (!G.s || $('#game').hidden || modalOpen() || e.target.matches('input')) return;
@@ -698,7 +769,9 @@ function setupMapInput() {
     if (k === 'k') showKingdom();
     if (k === 'z' && selHero()) { const h = selHero(); h.sleep = !h.sleep; toast(`${h.name} ${h.sleep ? 'rests until woken (Z)' : 'is ready for orders'}.`); updateSide(); }
     if (k === 'b' && selHero()) openSpellbook(selHero());
+    if (k === 'u' && (G.s.levels || 1) > 1) setLevel(1 - (ui.level || 0));
   });
+  $('#lvl-btn').addEventListener('click', () => { if (G.s && (G.s.levels || 1) > 1) { setLevel(1 - (ui.level || 0)); Audio.sfx('click'); } });
   document.addEventListener('keyup', e => ui.keys.delete(e.key.toLowerCase()));
   window.addEventListener('blur', () => ui.keys.clear());
 }
@@ -1560,6 +1633,8 @@ io.message = (text, pid) => {
   toast(text);
 };
 io.fogChanged = () => { ui.fogDirty = true; };
+io.gateFx = async h => { ui.gateFx = { x: h.x, y: h.y, t0: performance.now() }; if (h.owner === VP() || explored(h.x, h.y)) { Audio.sfx('confirm'); await sleep(350); } ui.fogDirty = true; };
+io.boardFx = async h => { ui.boardFx = { x: h.x, y: h.y, t0: performance.now() }; Audio.sfx('confirm'); ui.fogDirty = true; };
 io.step = async h => {
   Object.defineProperty(h, '_mt', { value: performance.now(), writable: true, configurable: true, enumerable: false });
   const ms = WALK_MS[opt('walkSpeed')];

@@ -76,7 +76,7 @@ const rnd0 = Math.random;
 export const HOME_GROUND = { concord: 0, hollow: 6, rustbound: 7, scrapjaw: 1, deathless: 3, palefang: 2, thorn: 8, silver: 9, brood: 10 };
 // cfg.players: [{ faction, human, team, commander, bonus }] (row order = colour order); older calls pass a faction
 export function newGame(cfg) {
-  let { faction, seed = (Math.random() * 1e9) | 0, template = 'duel', size = 'M', aiLevel = 1, monsters = 1, treasure = 1, terrain = 'mixed', startRes = 1, weekEvents = true } = cfg;
+  let { faction, seed = (Math.random() * 1e9) | 0, template = 'duel', size = 'M', aiLevel = 1, monsters = 1, treasure = 1, terrain = 'mixed', startRes = 1, weekEvents = true, space = false, levels = 1 } = cfg;
   const pick1 = a => a[Math.floor(rnd0() * a.length)], FKEYS = Object.keys(FACTIONS);
   let cfgP = cfg.players;
   if (!cfgP) {   // the rival is one of the other factions
@@ -85,7 +85,7 @@ export function newGame(cfg) {
   }
   cfgP = cfgP.map((q, i) => ({ ...q, faction: FACTIONS[q.faction] ? q.faction : pick1(FKEYS), team: q.team ?? i }));
   // each homeland is the native ground of its faction
-  const m = generateMap(seed, { template, size, players: cfgP.length, monsters, treasure, terrain, homeGround: cfgP.map(q => HOME_GROUND[q.faction]) });
+  const m = generateMap(seed, { template, size, players: cfgP.length, monsters, treasure, terrain, space, levels, homeGround: cfgP.map(q => HOME_GROUND[q.faction]) });
   const AL = AI_LEVELS[aiLevel] || AI_LEVELS[1];
   // each lord's commander pool: its own faction's commanders first, then the others (as a tavern offers any)
   const mk = (id, q) => ({
@@ -94,7 +94,7 @@ export function newGame(cfg) {
     explored: new Array(m.W * m.H).fill(0), pool: [...shuffle(FACTIONS[q.faction].heroes.slice()), ...shuffle(Object.values(FACTIONS).filter(F => F !== FACTIONS[q.faction]).flatMap(F => F.heroes))], retreated: [], alive: true,
   });
   G.s = {
-    version: 4, template, seed, W: m.W, H: m.H, tiles: m.tiles, scenery: m.scenery, rivers: m.rivers || [], objects: {}, nextId: 1, heroes: {}, day: 1, current: 0, over: null,
+    version: 4, template, seed, W: m.W, H: m.H, LH: m.LH || m.H, levels: m.levels || 1, tiles: m.tiles, scenery: m.scenery, rivers: m.rivers || [], objects: {}, nextId: 1, heroes: {}, day: 1, current: 0, over: null,
     aiLevel, weekEvents, players: cfgP.map((q, i) => mk(i, q)),
   };
   objIndex.clear(); guardSet.clear();
@@ -198,9 +198,10 @@ export function reveal(pid, x, y, r) {
   const s = G.s, team = s.players[pid].team;
   // allies share what they uncover; players on other sides must discover each other themselves
   const maps = s.players.filter(q => q.id === pid || (team != null && q.team === team)).map(q => q.explored);
+  const LH = s.LH || s.H, top = Math.floor(y / LH) * LH;   // sight never crosses into the other level
   for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
     const nx = x + dx, ny = y + dy;
-    if (nx < 0 || ny < 0 || nx >= s.W || ny >= s.H) continue;
+    if (nx < 0 || ny < top || nx >= s.W || ny >= Math.min(s.H, top + LH)) continue;
     if (dx * dx + dy * dy <= r * r + r) for (const ex of maps) ex[ny * s.W + nx] = 1;
   }
   io.fogChanged?.();
@@ -356,10 +357,12 @@ export const roughCut = h => (h ? Math.max(skillValue(h, 'pathfinding'), hstat(h
 // pools alike (Jump-Pack Ascension). Footprints of towns and structures stay closed.
 const flying = h => h && h.flyDay === G.s.day, wading = h => h && h.walkDay === G.s.day;
 export function passableFor(h, T) {
+  if (h && h.boat) return T.t === 11 && !T.blk && !T.ast;   // aboard a void vessel: open space only
   if (passable(T)) return true;
   if (T.blk) return false;
   return (T.t === 5 && (wading(h) || flying(h))) || (T.t === 4 && flying(h));
 }
+export const VESSEL_COST = { auramite: 1000, adamantium: 10 };
 export function stepCost(fromI, toI, h = null) {
   const s = G.s, tf = s.tiles[fromI], tt = s.tiles[toI];
   const diag = (fromI % s.W) !== (toI % s.W) && Math.floor(fromI / s.W) !== Math.floor(toI / s.W);
@@ -369,7 +372,15 @@ export function stepCost(fromI, toI, h = null) {
   return Math.round(base * (diag ? 1.414 : 1));
 }
 
-export function computePaths(hero, explored = null) {
+// plan: route planning for the AI. Besides walking it may board a moored vessel and sail on, land on any
+// coast, and step through linked gates; each costs the rest of a day, so the route's cost carries a penalty.
+const DAY_PENALTY = 1500;
+function gateExit(o) {
+  if (!o || o.type !== 'site' || (o.kind !== 'undergate' && o.kind !== 'riftgate')) return null;
+  const twin = Object.values(G.s.objects).find(q => q !== o && q.type === 'site' && q.kind === o.kind && q.pair === o.pair);
+  return twin ? freeTileNear(twin.x, twin.y) : null;
+}
+export function computePaths(hero, explored = null, plan = false) {
   const s = G.s, N = s.W * s.H;
   const dist = new Float64Array(N).fill(Infinity), prev = new Int32Array(N).fill(-1), done = new Uint8Array(N);
   const start = hero.y * s.W + hero.x;
@@ -380,18 +391,32 @@ export function computePaths(hero, explored = null) {
   while (hp.size) {
     const u = hp.pop();
     if (done[u]) continue; done[u] = 1;
-    if (u !== start && (objIndex.has(u) || heroIdx.has(u))) continue;
+    const ou = u !== start && objIndex.get(u), oU = ou && s.objects[ou];
+    if (plan && oU && s.tiles[u].t !== 11) {   // planning: through a gate
+      const ex = gateExit(oU);
+      if (ex) { const v = ex.y * s.W + ex.x, nd = dist[u] + 200; if (nd < dist[v]) { dist[v] = nd; prev[v] = u; hp.push(v, nd); } continue; }
+    }
+    const sailing = plan ? s.tiles[u].t === 11 : hero.boat;
+    if (u !== start && heroIdx.has(u)) continue;
+    if (u !== start && objIndex.has(u) && !(plan && oU && oU.type === 'vessel')) continue;
+    if (u !== start && hero.boat && s.tiles[u].t !== 11 && !plan) continue;   // landing ends the voyage
     const guardedU = u !== start && isGuarded(u);
     const ux = u % s.W, uy = (u / s.W) | 0;
     for (const [dx, dy] of DIRS8) {
       const x = ux + dx, y = uy + dy;
       if (x < 0 || y < 0 || x >= s.W || y >= s.H) continue;
       const v = y * s.W + x;
-      if (!passableFor(hero, s.tiles[v])) continue;
+      const ov = objIndex.get(v), Tv = s.tiles[v];
+      let ok = sailing ? (Tv.t === 11 && !Tv.blk && !Tv.ast) : passableFor(hero.boat ? null : hero, Tv);
+      let extra = 0;
+      // board a moored vessel from the shore, or land from the vessel onto open ground
+      if (!ok && !sailing && Tv.t === 11 && ov && s.objects[ov].type === 'vessel') { ok = true; if (plan) extra = DAY_PENALTY; }
+      if (!ok && sailing && passable(Tv) && !ov && !heroIdx.has(v)) { ok = true; if (plan) extra = DAY_PENALTY; }
+      if (sailing && ok && Tv.t === 11 && ov && s.objects[ov].type === 'vessel') ok = false;   // no sailing through another vessel
+      if (!ok) continue;
       if (explored && !explored[v]) continue;
-      const ov = objIndex.get(v);
       if (guardedU && !(ov && s.objects[ov].type === 'monster')) continue;
-      const nd = dist[u] + stepCost(u, v, hero);
+      const nd = dist[u] + stepCost(u, v, hero) + extra;
       if (nd < dist[v]) { dist[v] = nd; prev[v] = u; hp.push(v, nd); }
     }
   }
@@ -419,7 +444,14 @@ export async function moveHero(h, path) {
     const c = stepCost(from, i, h);
     if (h.mp < c) return 'nomp';
     const o = objAt(st.x, st.y), other = heroAt(st.x, st.y);
+    setVesselDir(h, st.x - h.x, st.y - h.y);
     if (o || other) { h.mp -= c; await interact(h, st.x, st.y); return 'interact'; }
+    if (h.boat && s.tiles[i].t !== 11) {   // stepping ashore: the vessel stays moored where it was, the day's march ends
+      addObj({ type: 'vessel', x: h.x, y: h.y }); h.boat = false;
+      h.x = st.x; h.y = st.y; h.mp = 0; h.safe = false;
+      reveal(h.owner, h.x, h.y, heroSight(h)); await io.boardFx?.(h); await io.step?.(h);
+      return 'done';
+    }
     if (st.x !== h.x) h.facing = st.x > h.x ? 1 : -1;
     h.x = st.x; h.y = st.y; h.mp -= c; h.safe = false;
     reveal(h.owner, h.x, h.y, heroSight(h));
@@ -432,7 +464,15 @@ export async function moveHero(h, path) {
   return 'done';
 }
 
+// vessel heading for the map picture: right / left / up (away) / down (toward)
+function setVesselDir(h, dx, dy) { h.vdir = dx > 0 ? 'r' : dx < 0 ? 'l' : dy < 0 ? 'u' : 'd'; }
+// a commander leaving the map position by other means (town portal) leaves the vessel moored where it floats
+export function leaveVessel(h) {
+  if (!h.boat) return; h.boat = false;
+  if (G.s.tiles[h.y * G.s.W + h.x].t === 11 && !objAt(h.x, h.y)) addObj({ type: 'vessel', x: h.x, y: h.y });
+}
 function enterOwnTown(h, t) {
+  leaveVessel(h);
   h.x = t.x; h.y = t.y;
   const n = learnFromGuild(h, t);
   if (n && isHuman(h.owner)) message(`${h.name} learns ${n} new spell${n > 1 ? 's' : ''} at the Mage Guild.`, h.owner);
@@ -537,6 +577,51 @@ export async function interact(h, x, y) {
       break;
     case 'site':
       await visitSite(h, o);
+      break;
+    case 'vessel':   // board: the commander goes aboard and the day's march ends
+      if (h.boat) break;
+      removeObj(o); h.x = o.x; h.y = o.y; h.boat = true; h.mp = 0; h.safe = false;
+      reveal(h.owner, h.x, h.y, heroSight(h)); await io.boardFx?.(h);
+      message(`${h.name} boards the void vessel.`, h.owner);
+      break;
+    case 'dock': {   // the visitor raises their banner over the dock, and may build a vessel when none is moored beside it
+      if (o.owner !== h.owner) { o.owner = h.owner; message(`${h.name} raises your banner over the Void Dock.`, h.owner); }
+      const near = Object.values(s.objects).some(q => q.type === 'vessel' && Math.max(Math.abs(q.x - o.x), Math.abs(q.y - o.y)) <= 2);
+      const spot = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]].map(([dx, dy]) => [o.x + dx, o.y + dy])
+        .find(([x, y]) => x >= 0 && y >= 0 && x < s.W && y < s.H && s.tiles[y * s.W + x].t === 11 && !s.tiles[y * s.W + x].ast && !objAt(x, y) && !heroAt(x, y));
+      if (near) { message('A void vessel is already moored at this dock.', h.owner); break; }
+      if (!spot) { message('There is no open space beside the dock to launch a vessel.', h.owner); break; }
+      if (!human) {   // the AI launches one when it can spare the cost
+        if (p.res.auramite >= VESSEL_COST.auramite + 3000 && p.res.adamantium >= VESSEL_COST.adamantium + 5) {
+          p.res.auramite -= VESSEL_COST.auramite; p.res.adamantium -= VESSEL_COST.adamantium; addObj({ type: 'vessel', x: spot[0], y: spot[1] });
+        }
+        break;
+      }
+      if (p.res.auramite < VESSEL_COST.auramite || p.res.adamantium < VESSEL_COST.adamantium) { message(`A void vessel costs ${VESSEL_COST.auramite} auramite and ${VESSEL_COST.adamantium} adamantium.`, h.owner); break; }
+      if (await io.choose?.('Void Dock', `Build a void vessel for ${VESSEL_COST.auramite} auramite and ${VESSEL_COST.adamantium} adamantium?`, [{ label: 'Not now', value: false }, { label: 'Build', value: true, primary: true }])) {
+        p.res.auramite -= VESSEL_COST.auramite; p.res.adamantium -= VESSEL_COST.adamantium;
+        addObj({ type: 'vessel', x: spot[0], y: spot[1] }); message('A void vessel is launched and moored beside the dock.', h.owner);
+      }
+      break;
+    }
+    case 'rift': {   // the warp rift throws the vessel out beside another rift
+      const others = Object.values(s.objects).filter(q => q.type === 'rift' && q !== o);
+      const tgt = others[Math.floor(Math.random() * others.length)]; if (!tgt) break;
+      const spot = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]].map(([dx, dy]) => [tgt.x + dx, tgt.y + dy])
+        .find(([x, y]) => s.tiles[y * s.W + x]?.t === 11 && !s.tiles[y * s.W + x].ast && !objAt(x, y) && !heroAt(x, y));
+      if (!spot) break;
+      h.x = spot[0]; h.y = spot[1]; h.mp = 0; reveal(h.owner, h.x, h.y, heroSight(h));
+      message(`${h.name}'s vessel is torn through the warp rift and thrown out far away.`, h.owner);
+      break;
+    }
+    case 'cargo':
+      p.res[o.res] += o.amount; removeObj(o);
+      message(`${h.name} hauls in drifting cargo: ${o.amount} ${RES_INFO[o.res].name}.`, h.owner);
+      break;
+    case 'beacon':
+      if (!(o.visited || []).includes(h.owner)) { (o.visited = o.visited || []).push(h.owner); }
+      reveal(h.owner, o.x, o.y, 14);
+      message('The navigation beacon lights up the void around it.', h.owner);
       break;
     case 'tower':
       o.visited = o.visited || []; if (!o.visited.includes(h.owner)) o.visited.push(h.owner);
@@ -883,6 +968,17 @@ async function visitSite0(h, o) {
       h.x = spot.x; h.y = spot.y; reveal(h.owner, h.x, h.y, heroSight(h));
       say(`${h.name} steps through the Teleportarium Gate.`);
       await io.step?.(h);
+      return;
+    }
+    case 'undergate': {   // down into the Undervoid, or back up to the surface
+      const twin = Object.values(s.objects).find(q => q !== o && q.type === 'site' && q.kind === 'undergate' && q.pair === o.pair);
+      const spot = twin && freeTileNear(twin.x, twin.y);
+      if (!spot) { say('The rift churns, but the far side is blocked.'); return; }
+      const down = twin.y >= (s.LH || s.H);
+      await io.gateFx?.(h);
+      h.x = spot.x; h.y = spot.y; reveal(h.owner, h.x, h.y, heroSight(h));
+      say(`${h.name} steps through the Rift Gate ${down ? 'down into the Undervoid' : 'back up to the surface'}.`);
+      await io.gateFx?.(h); await io.step?.(h);
       return;
     }
     case 'keystation': {

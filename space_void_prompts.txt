@@ -1,0 +1,147 @@
+ASHEN OATH — PROMPTS: THE VOID (SPACE INSTEAD OF SEA), THE VOID VESSEL, VOID BATTLES
+====================================================================================
+
+How it will work (like the boat in HoMM3)
+ - Some maps get areas of open space between the land masses. Commanders cannot walk on it.
+ - At a Void Dock on the shore a commander buys (or boards) a Void Vessel. While aboard, the commander moves over space and
+   cannot walk on land; stepping off onto the shore leaves the vessel waiting there for the next commander to use.
+ - Fights that happen in space are fought on the vessel's deck, against the starfield.
+ - A setup-screen option will switch space on or off for a map.
+
+Name each picture with the code in [brackets] (for example void_ground.jpg). Make 2 versions of anything that comes out
+wrong. The vessel is our own design (gothic cathedral-battleship with red solar sails): no existing emblems or names.
+
+
+PART 1 — SPACE ON THE ADVENTURE MAP
+-----------------------------------
+Seen from above like the land textures; the game tiles them and blends them where land meets space.
+
+[void_ground]   — the space texture (seamless)
+Seamless tileable texture for the adventure map of a grimdark sci-fi fantasy strategy game, seen straight from above (top-down,
+flat, no perspective, no horizon, no planets in the middle), painted digital art in the style of classic fantasy strategy game
+terrain, 1024 x 1024, even lighting, the pattern must repeat seamlessly on all four edges, no text. Deep black-blue space with
+many small sharp stars of different sizes, faint wisps of dark violet and teal nebula drifting through it, a little cosmic dust,
+no bright large objects, calm and dark so map objects read clearly on top of it.
+
+[void_ground2]   — variant (same, a little richer)
+The same seamless top-down space texture with slightly denser stars and one faint reddish nebula band crossing it diagonally,
+same darkness and colours so the two can be mixed, 1024 x 1024, seamless on all four edges, no text.
+
+[void_rim]   — where land ends and space begins (seamless strip, ground on top, space below)
+Seamless horizontal strip for a strategy game map, 1024 x 256, seen from a high three-quarter angle: the broken edge of a
+floating landmass seen from above, ragged rock and earth crumbling off into black starry space, small rock fragments drifting
+away just below the edge, the top 40 percent is plain dark ground, the bottom 40 percent is plain black space with stars, the
+pattern repeats seamlessly on the left and right edges, painted digital art, no text.
+
+Space objects (single objects on plain flat medium grey #808080, high three-quarter view from the front-left about 45 degrees
+above, soft light from the upper left, no ground patch under them — they float, a faint glow instead of a shadow, 1024 x 1024,
+painted grimdark digital art, no text):
+
+[void_asteroid]   — obstacle
+A cluster of three jagged dark grey asteroids of different sizes floating together, pitted and cratered, a few ice crystals
+glinting in the cracks.
+
+[void_asteroid2]   — obstacle, large
+A large lumpy rust-brown asteroid with a crashed derelict gantry and broken pipes sticking out of it.
+
+[void_hulk]   — obstacle / wreck
+The broken drifting wreck of an old gothic warship, snapped in half, dark ornate hull plates, spires and buttresses, debris
+floating around it, no lights.
+
+[void_rift]   — like the whirlpool: a hazard that teleports the vessel
+A swirling warp rift in space: a spiral of violet and sickly green light with a black eye in the middle, crackling energy
+around its rim.
+
+[void_cargo]   — floating treasure (like flotsam)
+A few floating sealed cargo containers and supply crates tied together with cables, small blinking beacon light.
+
+[void_beacon]   — optional: a buoy that gives sight (like a lighthouse)
+A tall ornate navigation beacon tower floating in space, gothic spire shape, a bright pale-blue lamp at the top.
+
+[void_dock]   — the Void Dock, built on the shore (where vessels are bought); stands on ground, so this one HAS a ground patch
+A gothic orbital docking pier on a small patch of rocky ground: a stone and iron platform with a tall arched gantry, cranes,
+mooring clamps reaching out over the edge, signal lamps and a small chapel-office at its base. Single object for the adventure
+map, high three-quarter view from the front-left about 45 degrees above, the pier pointing to the RIGHT, plain flat medium grey
+background, soft light from the upper left, soft contact shadow, 1024 x 1024, painted grimdark digital art, no text.
+
+
+PART 2 — THE VOID VESSEL
+------------------------
+The shared description (already inside every prompt below):
+"a gothic cathedral-battleship of the void: a long armoured hull of dark gold and bronze crowned with cathedral spires,
+buttresses and rows of gun decks, a great prow ram, huge crimson solar sails stretched on golden masts along its back, blue-white
+engine glow at the stern, small lights in hundreds of windows. A tall pole on the top deck flies a PLAIN BLANK WHITE banner
+(the game paints it in the owner's colour)."
+
+Make the STILL first and attach it as the reference for every other vessel picture, so the ship looks the same in all of them.
+Sheets: 5 columns x 5 rows = 25 frames, read left to right, top to bottom, the same size and position in every cell, no grid
+lines, no text, plain flat medium grey background (#808080).
+
+[vessel_still]   — on the map, waiting at the shore
+Single object for the adventure map of a grimdark sci-fi fantasy strategy game: a gothic cathedral-battleship of the void: a long
+armoured hull of dark gold and bronze crowned with cathedral spires, buttresses and rows of gun decks, a great prow ram, huge
+crimson solar sails stretched on golden masts along its back, blue-white engine glow at the stern, small lights in hundreds of
+windows. A tall pole on the top deck flies a PLAIN BLANK WHITE banner. Seen from a high three-quarter angle about 45 degrees
+above, the ship facing RIGHT, compact readable silhouette about 2 map tiles long, plain flat medium grey background, soft light
+from the upper left, a faint engine glow and no shadow, painted grimdark digital art, no text.
+
+[vessel_move_right]   — sailing to the right (the game mirrors it for left)
+Sprite sheet for a game, 5 columns by 5 rows, 25 frames, one continuous looping MOVEMENT cycle of the same ship in every frame:
+the same gothic cathedral-battleship (attach the still as the reference). It glides forward to the right: the engines pulse
+blue-white with a short flickering exhaust trail, the crimson solar sails ripple slightly, the hull rocks very gently, tiny lights
+twinkle, the banner waves. Seen from a high three-quarter angle about 45 degrees above, facing RIGHT, same size and position in
+every cell, plain flat medium grey background, no grid lines, no text.
+
+[vessel_move_up]   — sailing away from us (up the map)
+The same sprite sheet layout and the same ship, now seen from behind and above as it sails AWAY from the viewer toward the top
+of the picture: the stern with its blazing engines toward us, the sails spread above, the prow pointing up. Engines pulse, sails
+ripple, banner waves. Same size and position in every cell, plain flat medium grey background, no grid lines, no text.
+
+[vessel_move_down]   — sailing toward us (down the map)
+The same sprite sheet layout and the same ship, now seen from the front and above as it sails TOWARD the viewer toward the bottom
+of the picture: the prow ram and the cathedral front toward us, sails spread behind, engine glow behind the hull. Engines pulse,
+sails ripple, banner waves. Same size and position in every cell, plain flat medium grey background, no grid lines, no text.
+
+[vessel_board]   — optional: short effect when a commander boards or leaves (10 frames, 5 x 2)
+Sprite sheet, 5 columns by 2 rows, 10 frames: a column of pale-blue teleport light flaring down onto a small spot, bright in the
+middle frames and fading out, sparks scattering, plain flat medium grey background, no text.
+
+
+PART 3 — BATTLES IN SPACE
+-------------------------
+Space fights are fought on the vessel's deck, the starfield and the fleet behind it.
+
+[horizon_void]   — the battle backdrop
+Ultra-wide panoramic background for the top of the battle screen of a grimdark sci-fi fantasy strategy game, painted digital
+art, about 3 times as wide as it is tall (for example 2400 x 800), no text, no frame, no characters, no creatures, no units.
+CAMERA AND PERSPECTIVE: the camera stands on the deck at eye height and looks STRAIGHT AHEAD, perfectly level: no tilt, no
+fisheye, no curved horizon. The horizon line is perfectly horizontal and sits at 65 percent of the picture height from the top.
+COMPOSITION: top 40 percent: deep black space with stars and a violet-orange nebula. 40 to 65 percent: the skyline: the golden
+spires, buttresses and crimson sails of the battleship's own upper decks rising at the far left and far right, distant gothic
+warships with lit windows, a burning wreck and gun flashes far away. 65 to 100 percent: the flat open top deck of the ship
+running toward us: worn dark-gold and bronze deck plating with engraved panels and rivets, darker toward the bottom, with NO
+objects bigger than a rivet in the bottom 20 percent. Keep the left 15 percent and the right 15 percent calm and low in contrast
+(commander figures stand there). Lighting even across the width, slightly desaturated and atmospheric.
+
+[void_obstacles]   — battle obstacles on the deck (optional, 3 separate pictures on plain grey)
+Three separate single objects for the battle screen of a grimdark sci-fi fantasy strategy game, side-on view from slightly above
+(about 25 degrees), plain flat medium grey background, soft light from the upper left, no text, each about one hex wide:
+(a) a gilded deck gun turret with a short thick barrel, (b) a stack of ammunition crates and shell casings, (c) a broken
+cathedral spire fragment lying on the deck.
+
+
+PART 4 — SOUND AND MUSIC (optional)
+-----------------------------------
+[music_void]   — map music while sailing (loopable, 60 s, no fade in or out)
+Vast, slow and lonely deep-space ambience music, instrumental, loopable, 60 BPM: a deep organ drone holding long chords, a
+distant wordless choir, soft low engine hum, sparse metallic chimes like a ship's bell, cold synth pads, awe and isolation, no
+vocals with words, seamless loop, same chord at start and end.
+
+[sfx_vessel_move]   — one movement step of the vessel (0.4 s, dry, no reverb tail)
+A huge void ship's engines surging for a moment: a deep throbbing hum with a soft rising whoosh and a faint hull creak, distant,
+dry, no reverb, 0.4 seconds.
+
+[sfx_board]   — boarding or leaving the vessel (0.8 s)
+A short teleport hum rising into a soft bright shimmer and a metallic clunk of docking clamps, dry, 0.8 seconds.
+
+—— end of file ——

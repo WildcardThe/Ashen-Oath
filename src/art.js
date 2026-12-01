@@ -532,7 +532,7 @@ const BACKDROPS = {
 // horizon (HORIZON_AT of its height) is laid on the battlefield's top edge and it is scaled to the full width,
 // so only the skyline and a little sky show; until it has loaded the painted-by-code backdrop below stands in.
 const HORIZON_AT = 0.65, horizonCache = {};
-const TERRAIN_BIOME = { 0: 'snow', 1: 'scrap', 2: 'shale', 3: 'glass', 4: 'rust', 5: 'shale', 6: 'ash', 7: 'rust', 8: 'thorn', 9: 'silver', 10: 'brood' };
+const TERRAIN_BIOME = { 0: 'snow', 1: 'scrap', 2: 'shale', 3: 'glass', 4: 'rust', 5: 'shale', 6: 'ash', 7: 'rust', 8: 'thorn', 9: 'silver', 10: 'brood', 11: 'void', 12: 'under', 13: 'under', 14: 'under' };
 export function horizonName(terrain, siegeFaction) { return siegeFaction ? 'siege_' + siegeFaction : (TERRAIN_BIOME[terrain] || 'rust'); }
 export function loadHorizon(name) {
   if (!horizonCache[name]) horizonCache[name] = new Promise(res => { const im = new Image(); im.onload = () => { horizonCache[name].img = im; res(im); }; im.onerror = () => res(null); im.src = `assets/ui/horizon/${name}.webp`; });
@@ -644,10 +644,12 @@ export function drawBattleBackdrop(g, w, band, terrain, seed = 1, siege = false)
 }
 
 const BATTLE_OBST = ['ov_0', 'ov_1', 'ov_2', 'ov_4', 'ov_10', 'ow_3', 'ow_4', 'ow_10', 'mw_12', 'mv_13'];
-export function drawObstacle(g, x, y, r, seed) {
+const DECK_OBST = ['deck_turret', 'deck_crates', 'deck_spire'];
+const UNDER_OBST = ['under_obst_crystal', 'under_obst_stone', 'under_obst_rib'];
+export function drawObstacle(g, x, y, r, seed, terrain) {
   const rnd = mulberry32(seed);
   if (AS) {
-    const name = BATTLE_OBST[Math.floor(rnd() * BATTLE_OBST.length)];
+    const set = terrain === 11 ? DECK_OBST : terrain >= 12 && terrain <= 14 ? UNDER_OBST : BATTLE_OBST, name = set[Math.floor(rnd() * set.length)];
     const im = sprite(name);
     if (im) { const k = (r * 2.1) / Math.max(im.width, im.height * 0.9); blit(g, name, x, y + r * 0.7, k); return; }
   }
@@ -736,7 +738,7 @@ function blit(g, name, cx, bottom, scale) {
 // shale coast, black glass desert, ash plains, rust flats. Each biome has one mountain (plus composed
 // ridges mtn1-4), trees, rocks, a log and a lake; per tile.b: 0 ranges, 1 scattered obstacles, 2 pools,
 // 3 crags and rubble, 4 forest.
-const BIOME = { 0: 'snow', 1: 'scrap', 2: 'shale', 3: 'glass', 5: 'shale', 6: 'ash', 7: 'rust', 8: 'thorn', 9: 'silver', 10: 'brood' };
+const BIOME = { 0: 'snow', 1: 'scrap', 2: 'shale', 3: 'glass', 5: 'shale', 6: 'ash', 7: 'rust', 8: 'thorn', 9: 'silver', 10: 'brood', 12: 'under', 13: 'under', 14: 'under' };
 export const biomeOf = T => BIOME[T.g] || BIOME[T.t] || 'rust';
 const biomeSets = {};
 function OBSTfor(b) {
@@ -754,7 +756,7 @@ const FLAT = /_lake$/;
 const HOT = new Set([1, 6]);
 const isHot = T => HOT.has(T.g);
 // ground under mountain ranges and woods, per biome (light on snow, dark elsewhere)
-const BED = { snow: '70,80,92', shale: '18,20,24', glass: '14,16,14', ash: '16,12,10', scrap: '30,18,12', rust: '32,20,14' };
+const BED = { under: '12,8,18', snow: '70,80,92', shale: '18,20,24', glass: '14,16,14', ash: '16,12,10', scrap: '30,18,12', rust: '32,20,14' };
 // Thick woods: three trees packed into each forest tile (two behind, shaded, one in front), so a forest
 // reads as a solid mass like a mountain range. Beside a road or a pickup only one small tree is drawn.
 function drawForestTile(g, T, x, y, TS, list, near) {
@@ -905,13 +907,18 @@ export function drawDayTint(g, x, y, w, h, day) {
   if (T.glow) { g.save(); const gr = g.createLinearGradient(x, y, x + w, y); gr.addColorStop(0, T.glow); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.globalCompositeOperation = 'screen'; g.fillRect(x, y, w, h); g.restore(); }
 }
 export function drawScenery(g, sc, TS) {
-  const k = TS / 48;
+  const k = TS / 48, m = AS && AS.manifest[sc.sprite], im = sprite(sc.sprite);
+  if (m && m.tiles && im) {   // pictures sized in tiles (the Undervoid's scenery)
+    const w = m.tiles * TS, h = im.height * w / im.width, cx = (sc.x + SCENERY[sc.sprite].cx) * TS, by = (sc.y + 1.0) * TS;
+    g.fillStyle = 'rgba(0,0,0,0.3)'; g.beginPath(); g.ellipse(cx, by - TS * 0.15, w * 0.4, TS * 0.22, 0, 0, Math.PI * 2); g.fill();
+    g.drawImage(im, cx - w / 2, by - h, w, h); return;
+  }
   blit(g, sc.sprite, (sc.x + SCENERY[sc.sprite].cx) * TS, (sc.y + 1.05) * TS, SPR_SCALE * k);
 }
 
 // Structures and mines: painted pictures anchored at their entrance tile, mirrored toward the road,
 // with a flickering additive glow layer (fire, beams, crystals) where the picture has one.
-const SITE_W = { gladiator_pit: 2.9, atmospheric_processor: 2.4, penal_stockade: 2.8, fallen_cathedral_treasury: 2.8, wyrm_sanctum: 2.9,
+const SITE_W = { gate_surface: 1.9, gladiator_pit: 2.9, atmospheric_processor: 2.4, penal_stockade: 2.8, fallen_cathedral_treasury: 2.8, wyrm_sanctum: 2.9,
   crashed_frigate: 2.9, data_monolith: 2.0, relic_obelisk: 2.0, watch_eye: 1.8, rally_standard: 1.8, weapons_proving_ground: 2.1, bastion_watchtower: 2.3,
   kite_rookery: 2.2, void_font: 2.1, medicae_fountain: 2.2, auspex_array: 2.3, alien_tomb_pyramid: 2.8, sanctuary_basilica: 2.8, grand_librarium: 2.5 };
 const FACES_RIGHT = new Set(['smuggler_s_den', 'geothermal_tap']);
@@ -1199,6 +1206,69 @@ function drawCommanderMap(g, cx, cy, ts, look, color, time, facing, moving) {
   return true;
 }
 
+// ---------------- the Void ----------------
+// any strip with a <name>_mask companion, its blank banner painted in the player's colour
+function tintedNamed(name, color) {
+  const key = 'n' + name + color; if (tintCache[key]) return tintCache[key];
+  const im = sprite(name), mk = sprite(name + '_mask'); if (!im) return null;
+  if (!mk || !color) return im;
+  const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d');
+  x.drawImage(im, 0, 0);
+  const l = document.createElement('canvas'); l.width = im.width; l.height = im.height; const lx = l.getContext('2d');
+  lx.drawImage(mk, 0, 0); lx.globalCompositeOperation = 'source-in'; lx.fillStyle = color; lx.fillRect(0, 0, l.width, l.height);
+  x.globalCompositeOperation = 'multiply'; x.drawImage(l, 0, 0); x.globalCompositeOperation = 'destination-in'; x.drawImage(im, 0, 0);
+  return (tintCache[key] = c);
+}
+// the void vessel: dir r / l / u / d; moored ones (no owner) are drawn untinted with a slow drift
+export function drawVessel(g, cx, cy, ts, color, time, dir = 'r', moving = false) {
+  const name = dir === 'u' ? 'vessel_move_up' : dir === 'd' ? 'vessel_move_down' : moving ? 'vessel_move_right' : 'vessel_still';
+  const m = AS && AS.manifest[name], im = m && tintedNamed(name, color ? PAINT[color] || color : null); if (!im) return false;
+  const wide = dir === 'r' || dir === 'l', h = ts * (wide ? 1.55 : 1.9), k = h / m.fh, w = m.fw * k;
+  const fi = moving || !wide ? Math.floor(time / 1000 * 12) % m.n : 0, bob = Math.sin(time / 700 + cx * 0.05) * ts * 0.05;
+  const fy = cy + ts * 0.5 + bob;
+  g.save();
+  const gl = g.createRadialGradient(cx, cy + ts * 0.3, 0, cx, cy + ts * 0.3, ts * 0.9);
+  gl.addColorStop(0, 'rgba(120,170,255,0.18)'); gl.addColorStop(1, 'rgba(120,170,255,0)'); g.fillStyle = gl; g.fillRect(cx - ts, cy - ts * 0.6, ts * 2, ts * 1.8);
+  g.translate(cx, fy); if (dir === 'l') g.scale(-1, 1);
+  g.drawImage(im, fi * m.fw, 0, m.fw, m.fh, -m.ax * w, -h, w, h);
+  g.restore();
+  return true;
+}
+// floating objects bob gently; the rift turns slowly
+export function drawVoidObject(g, name, cx, cy, ts, time, seed = 0, color = null) {
+  const im = sprite(name), m = AS && AS.manifest[name]; if (!im || !m) return;
+  const w = ts * (m.tiles || 1.2), h = im.height * w / im.width, bob = name === 'void_dock' ? 0 : Math.sin(time / 900 + seed) * ts * 0.06;
+  g.save();
+  if (name === 'void_rift') {
+    g.translate(cx, cy + ts * 0.1); g.rotate(time / 2600); g.drawImage(im, -w / 2, -h / 2, w, h);
+  } else {
+    const bottom = name === 'void_dock' ? cy + ts * 0.62 : cy + ts * 0.42 + bob;
+    if (name !== 'void_dock') { g.globalAlpha = 0.35; g.fillStyle = 'rgba(80,110,200,0.5)'; g.beginPath(); g.ellipse(cx, cy + ts * 0.5, w * 0.32, ts * 0.08, 0, 0, Math.PI * 2); g.fill(); g.globalAlpha = 1; }
+    g.drawImage(im, cx - w / 2, bottom - h, w, h);
+    // the dock flies its owner's banners (neutral grey until a commander claims it) from the chapel spire and the crane
+    if (name === 'void_dock' && color) {
+      const k = ts / 48 * 0.8;
+      for (const [fx, fy] of [[0.367, 0.03], [0.74, 0.08]]) {
+        g.save(); g.translate(cx - w / 2 + fx * w, bottom - h + fy * h); g.scale(k, k);
+        g.lineWidth = 1.5; g.strokeStyle = 'rgba(10,8,6,.9)'; flag(g, 0, -32, color, time + fx * 900); g.restore();
+      }
+    }
+  }
+  g.restore();
+}
+// the violet tear of light where a commander passes through a Rift Gate
+export function drawGateFx(g, cx, cy, ts, t) {
+  const m = AS && AS.manifest.gate_flash, im = sprite('gate_flash'); if (!m || !im) return;
+  const fi = Math.min(m.n - 1, Math.floor(t * m.n)), h = ts * 2.0, k = h / m.fh, w = m.fw * k;
+  g.save(); g.globalCompositeOperation = 'lighter'; g.drawImage(im, fi * m.fw, 0, m.fw, m.fh, cx - m.ax * w, cy + ts * 0.5 - h, w, h); g.restore();
+}
+// short column of teleport light where a commander boards or leaves a vessel
+export function drawBoardFx(g, cx, cy, ts, t) {
+  const m = AS && AS.manifest.vessel_board, im = sprite('vessel_board'); if (!m || !im) return;
+  const fi = Math.min(m.n - 1, Math.floor(t * m.n)), h = ts * 2.2, k = h / m.fh, w = m.fw * k;
+  g.save(); g.globalCompositeOperation = 'lighter'; g.drawImage(im, fi * m.fw, 0, m.fw, m.fh, cx - m.ax * w, cy + ts * 0.5 - h, w, h); g.restore();
+}
+
 // ---------------- terrain ----------------
 const SMALL_CRATERS = ['crater_1', 'crater_4', 'crater_5', 'crater_7', 'crater_9', 'crater_10'];
 const BIG_CRATERS = ['crater_2', 'crater_3', 'crater_6', 'crater_8'];
@@ -1227,7 +1297,7 @@ function riverPoints(pts, TS) {
   }
   return p;
 }
-function drawRivers(g, s, TS) {
+function drawRivers(g, s, TS, R = null) {
   if (!AS || !s.rivers) return;
   const stripOf = b => (AS.riverStrips && AS.riverStrips[b]) || AS.riverStrip;
   for (const rv of s.rivers) {
@@ -1246,6 +1316,7 @@ function drawRivers(g, s, TS) {
     const width = TS * 1.2, step = 2, sliceH = step * 1.6;
     const slice = (strip, x, y, ang, dist, alpha) => {
       if (!strip || alpha <= 0) return;
+      if (R && (x < R.x - TS || y < R.y - TS || x > R.x + R.w + TS || y > R.y + R.h + TS)) return;
       const SW = strip.width, SH = strip.height / 2, k = width / SW, v = (dist / k) % SH;
       g.save(); g.globalAlpha = alpha; g.translate(x, y); g.rotate(ang);
       g.drawImage(strip, 0, v, SW, sliceH / k, -width / 2, -sliceH / 2, width, sliceH);
@@ -1320,7 +1391,38 @@ function craterFor(name, t) {
   x.globalCompositeOperation = 'destination-in'; x.drawImage(im, 0, 0, w, h);
   return (craterCache[key] = c);
 }   // skulls read better a little smaller than a tile
-function paintGrounds(g, s, TS) {
+const groundCache = new WeakMap();   // per map: the terrain-id map and the light variation, made once
+function paintGrounds(g, s, TS, R) {
+  const W = s.W, H = s.H, SUB = 4, mw = W * SUB, mh = H * SUB;
+  let GC = groundCache.get(s.tiles);
+  if (!GC) { GC = groundPrep(s, TS); groundCache.set(s.tiles, GC); }
+  const { mask, vs, groups } = GC;
+  const k = TS / 48 * 0.33;
+  // rock first (it underlies everything), then each ground type painted through its own soft mask
+  g.fillStyle = texPattern(g, AS.tex[TERRAIN_TEX[4]], k); g.fillRect(R.x, R.y, R.w, R.h);
+  g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(R.x, R.y, R.w, R.h);
+  const layer = document.createElement('canvas'); layer.width = R.w; layer.height = R.h;
+  const lg = layer.getContext('2d'); lg.translate(-R.x, -R.y);
+  // the part of the low-resolution masks under this region, with a margin for the blur
+  const mx0 = Math.max(0, Math.floor(R.x / TS * SUB) - 8), my0 = Math.max(0, Math.floor(R.y / TS * SUB) - 8);
+  const mx1 = Math.min(mw, Math.ceil((R.x + R.w) / TS * SUB) + 8), my1 = Math.min(mh, Math.ceil((R.y + R.h) / TS * SUB) + 8);
+  for (const [name, cvm] of Object.entries(mask)) {
+    if (!groups[name].some(i => i >= 0)) continue;
+    lg.globalCompositeOperation = 'source-over'; lg.clearRect(R.x, R.y, R.w, R.h);
+    lg.fillStyle = texPattern(lg, AS.tex[name], k * (TEX_SCALE[name] || 1)); lg.fillRect(R.x, R.y, R.w, R.h);
+    lg.globalCompositeOperation = 'destination-in';
+    lg.imageSmoothingEnabled = true; lg.filter = `blur(${Math.round(TS * 0.12)}px)`;
+    lg.drawImage(cvm, mx0, my0, mx1 - mx0, my1 - my0, mx0 * TS / SUB, my0 * TS / SUB, (mx1 - mx0) * TS / SUB, (my1 - my0) * TS / SUB);
+    lg.filter = 'none';
+    g.drawImage(layer, R.x, R.y);
+  }
+  // slow light and shade variation over the whole map breaks up texture repeats
+  const vx0 = Math.max(0, Math.floor(R.x / TS) - 4), vy0 = Math.max(0, Math.floor(R.y / TS) - 4);
+  const vx1 = Math.min(W, Math.ceil((R.x + R.w) / TS) + 4), vy1 = Math.min(H, Math.ceil((R.y + R.h) / TS) + 4);
+  g.save(); g.globalAlpha = 0.5; g.imageSmoothingEnabled = true; g.filter = `blur(${TS}px)`;
+  g.drawImage(vs, vx0, vy0, vx1 - vx0, vy1 - vy0, vx0 * TS, vy0 * TS, (vx1 - vx0) * TS, (vy1 - vy0) * TS); g.restore();
+}
+function groundPrep(s, TS) {
   const W = s.W, H = s.H, SUB = 4, mw = W * SUB, mh = H * SUB;
   const rnd = mulberry32((s.seed || 7) * 7919 + 13);
   const lat = (n) => { const a = new Float32Array((W + 2) * (H + 2) * n * n); for (let i = 0; i < a.length; i++) a[i] = rnd() * 2 - 1; return a; };
@@ -1339,49 +1441,38 @@ function paintGrounds(g, s, TS) {
     const tx = Math.min(W - 1, Math.max(0, Math.floor(wx))), ty = Math.min(H - 1, Math.max(0, Math.floor(wy)));
     const TT = s.tiles[ty * W + tx]; id[y * mw + x] = TT.t === 4 || TT.t === 5 ? (TT.g ?? 0) : TT.t;   // mountains and pools stand on their zone's ground
   }
-  const k = TS / 48 * 0.33;
-  // rock first (it underlies everything), then each ground type painted through its own soft mask
-  g.fillStyle = texPattern(g, AS.tex[TERRAIN_TEX[4]], k); g.fillRect(0, 0, W * TS, H * TS);
-  g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(0, 0, W * TS, H * TS);
-  const mask = document.createElement('canvas'); mask.width = mw; mask.height = mh;
-  const mg = mask.getContext('2d'); const md = mg.createImageData(mw, mh);
-  const layer = document.createElement('canvas'); layer.width = W * TS; layer.height = H * TS;
-  const lg = layer.getContext('2d');
-  const groups = {};
+  const groups = {}, mask = {};
   TERRAIN_TEX.forEach((name, t) => { if (t !== 4) (groups[name] = groups[name] || []).push(t); });
   for (const [name, ts] of Object.entries(groups)) {
-    let any = false;
+    const md = new ImageData(mw, mh); let any = false;
     for (let i = 0; i < id.length; i++) { const on = ts.includes(id[i]); md.data[i * 4 + 3] = on ? 255 : 0; any = any || on; }
-    if (!any) continue;
-    mg.putImageData(md, 0, 0);
-    lg.globalCompositeOperation = 'source-over'; lg.clearRect(0, 0, layer.width, layer.height);
-    lg.fillStyle = texPattern(lg, AS.tex[name], k * (TEX_SCALE[name] || 1)); lg.fillRect(0, 0, layer.width, layer.height);
-    lg.globalCompositeOperation = 'destination-in';
-    lg.imageSmoothingEnabled = true; lg.filter = `blur(${Math.round(TS * 0.12)}px)`;
-    lg.drawImage(mask, 0, 0, layer.width, layer.height);
-    lg.filter = 'none';
-    g.drawImage(layer, 0, 0);
+    if (!any) { groups[name] = []; continue; }
+    const cvm = document.createElement('canvas'); cvm.width = mw; cvm.height = mh; cvm.getContext('2d').putImageData(md, 0, 0); mask[name] = cvm;
   }
-  // slow light and shade variation over the whole map breaks up texture repeats
   const vs = document.createElement('canvas'); vs.width = W; vs.height = H; const vg = vs.getContext('2d'); const vd = vg.createImageData(W, H);
   const lA = lat(1);
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const n = noise(x / 3, y / 3, 1, lA); const i = (y * W + x) * 4; vd.data[i + 3] = Math.round(Math.abs(n) * 70); const dark = n < 0; vd.data[i] = dark ? 0 : 255; vd.data[i + 1] = dark ? 0 : 230; vd.data[i + 2] = dark ? 0 : 200; }
   vg.putImageData(vd, 0, 0);
-  g.save(); g.globalAlpha = 0.5; g.imageSmoothingEnabled = true; g.filter = `blur(${TS}px)`; g.drawImage(vs, 0, 0, W * TS, H * TS); g.restore();
+  return { mask, vs, groups };
 }
 
-export function paintTerrain(s, TS, occupied) {
-  const c = document.createElement('canvas'); c.width = s.W * TS; c.height = s.H * TS;
-  const g = c.getContext('2d');
-  if (AS && AS.tex) paintGrounds(g, s, TS);
+// R: the region to paint in map pixels {x, y, w, h} (default: the whole map). Big maps are painted in chunks.
+export function paintTerrain(s, TS, occupied, R = null) {
+  R = R || { x: 0, y: 0, w: s.W * TS, h: s.H * TS };
+  const c = document.createElement('canvas'); c.width = R.w; c.height = R.h;
+  const g = c.getContext('2d'); g.translate(-R.x, -R.y);
+  // tiles that can reach into the region (big sprites hang a few tiles over)
+  const TX0 = Math.max(0, Math.floor(R.x / TS) - 3), TY0 = Math.max(0, Math.floor(R.y / TS) - 3);
+  const TX1 = Math.min(s.W - 1, Math.ceil((R.x + R.w) / TS) + 3), TY1 = Math.min(s.H - 1, Math.ceil((R.y + R.h) / TS) + 5);
+  if (AS && AS.tex) paintGrounds(g, s, TS, R);
   else {
-    g.fillStyle = TERRAIN[0].base; g.fillRect(0, 0, c.width, c.height);
+    g.fillStyle = TERRAIN[0].base; g.fillRect(R.x, R.y, R.w, R.h);
   }
   // mountain ranges sit on a dark rock bed, so no light ground shows between their stacked peaks
   if (AS && AS.tex) {
     const isR = (x, y) => x < 0 || y < 0 || x >= s.W || y >= s.H || (s.tiles[y * s.W + x].t === 4 && (s.tiles[y * s.W + x].b === 0 || s.tiles[y * s.W + x].b === 3));
     g.save();
-    for (let y = 0; y < s.H; y++) for (let x = 0; x < s.W; x++) {
+    for (let y = TY0; y <= TY1; y++) for (let x = TX0; x <= TX1; x++) {
       if (!isR(x, y) || x === 0 || y === 0 || x === s.W - 1 || y === s.H - 1) continue;
       let m = 0; for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) if ((dx || dy) && isR(x + dx, y + dy)) m++;
       if (m < 7) continue;
@@ -1396,7 +1487,7 @@ export function paintTerrain(s, TS, occupied) {
   // forest floor: woods stand on darker, leaf-litter ground
   if (AS && AS.tex) {
     g.save();
-    for (let y = 0; y < s.H; y++) for (let x = 0; x < s.W; x++) {
+    for (let y = TY0; y <= TY1; y++) for (let x = TX0; x <= TX1; x++) {
       const T = s.tiles[y * s.W + x]; if (T.t !== 4 || T.b !== 4) continue;
       const cx = (x + 0.5) * TS, cy = (y + 0.6) * TS, r = TS * 0.95;
       const gr = g.createRadialGradient(cx, cy, 0, cx, cy, r);
@@ -1431,10 +1522,10 @@ export function paintTerrain(s, TS, occupied) {
       g.drawImage(im, (cx + 0.5) * TS - ww / 2 - TS / 2, (cy + 0.5) * TS - hh / 2 - TS / 2, ww, hh);
     }
   }
-  drawRivers(g, s, TS);
+  drawRivers(g, s, TS, R);
   // roads: packed dirt tracks
   const segs = [];
-  for (let y = 0; y < s.H; y++) for (let x = 0; x < s.W; x++) {
+  for (let y = TY0; y <= TY1; y++) for (let x = TX0; x <= TX1; x++) {
     if (!s.tiles[y * s.W + x].road) continue;
     let any = false;
     if (x + 1 < s.W && s.tiles[y * s.W + x + 1].road) { segs.push([x, y, x + 1, y]); any = true; }
@@ -1448,31 +1539,31 @@ export function paintTerrain(s, TS, occupied) {
     // paved road: dark curb and soft shadow, then grey flagstones clipped to the road's shape
     stroke('rgba(10,8,8,0.35)', TS * 0.62); stroke('#1e1814', TS * 0.5);
     const rc = document.createElement('canvas'); rc.width = c.width; rc.height = c.height;
-    const rg = rc.getContext('2d');
+    const rg = rc.getContext('2d'); rg.translate(-R.x, -R.y);
     rg.beginPath(); for (const [a, b, c2, d] of segs) { rg.moveTo(a * TS + TS / 2, b * TS + TS / 2); rg.lineTo(c2 * TS + TS / 2, d * TS + TS / 2); }
     rg.strokeStyle = '#fff'; rg.lineWidth = TS * 0.42; rg.lineCap = 'round'; rg.lineJoin = 'round'; rg.stroke();
     rg.globalCompositeOperation = 'source-in';
-    rg.fillStyle = texPattern(rg, roadTex, TS / 48 * 0.2); rg.fillRect(0, 0, rc.width, rc.height);
+    rg.fillStyle = texPattern(rg, roadTex, TS / 48 * 0.2); rg.fillRect(R.x, R.y, R.w, R.h);
     // each homeland paves its roads its own way: its road texture where the road crosses its ground, blended at borders
     rg.globalCompositeOperation = 'source-atop';
     const byBio = {};
     for (const [a, b] of segs) { const B = biomeOf(s.tiles[b * s.W + a]); (byBio[B] = byBio[B] || []).push([a, b]); }
     for (const [bio, cells] of Object.entries(byBio)) {
       const tex = AS.tex['road_' + bio]; if (!tex) continue;
-      const lc = document.createElement('canvas'); lc.width = rc.width; lc.height = rc.height; const lg = lc.getContext('2d');
+      const lc = document.createElement('canvas'); lc.width = rc.width; lc.height = rc.height; const lg = lc.getContext('2d'); lg.translate(-R.x, -R.y);
       lg.fillStyle = '#fff'; lg.filter = `blur(${Math.round(TS * 0.3)}px)`;
       for (const [a, b] of cells) lg.fillRect(a * TS - TS * 0.1, b * TS - TS * 0.1, TS * 1.2, TS * 1.2);
       lg.filter = 'none'; lg.globalCompositeOperation = 'source-in';
-      lg.fillStyle = texPattern(lg, tex, TS / 48 * 0.22); lg.fillRect(0, 0, lc.width, lc.height);
-      rg.drawImage(lc, 0, 0);
+      lg.fillStyle = texPattern(lg, tex, TS / 48 * 0.22); lg.fillRect(R.x, R.y, R.w, R.h);
+      rg.drawImage(lc, R.x, R.y);
     }
     // worn centre and darker edges so the paving reads as a surface, not a sticker
     rg.beginPath(); for (const [a, b, c2, d] of segs) { rg.moveTo(a * TS + TS / 2, b * TS + TS / 2); rg.lineTo(c2 * TS + TS / 2, d * TS + TS / 2); }
     rg.strokeStyle = 'rgba(255,240,220,0.08)'; rg.lineWidth = TS * 0.16; rg.stroke();
-    g.drawImage(rc, 0, 0);
+    g.drawImage(rc, R.x, R.y);
   } else { stroke('rgba(40,30,20,0.35)', TS * 0.5); stroke('#6e5a40', TS * 0.36); stroke('#857052', TS * 0.24); }
   // bridges where roads cross rivers
-  for (let y = 0; y < s.H; y++) for (let x = 0; x < s.W; x++) {
+  for (let y = TY0; y <= TY1; y++) for (let x = TX0; x <= TX1; x++) {
     const T = s.tiles[y * s.W + x]; if (!T.road || !T.river) continue;
     const horiz = (x > 0 && s.tiles[y * s.W + x - 1].road) || (x < s.W - 1 && s.tiles[y * s.W + x + 1].road);
     g.save(); g.translate(x * TS + TS / 2, y * TS + TS / 2); if (!horiz) g.rotate(Math.PI / 2);
@@ -1487,7 +1578,7 @@ export function paintTerrain(s, TS, occupied) {
   for (const [a, b] of segs) { const r = mulberry32(a * 977 + b * 131); for (let i = 0; i < 4; i++) g.fillRect(a * TS + TS * (0.25 + r() * 0.5), b * TS + TS * (0.25 + r() * 0.5), 2, 2); }
   // walkable decorations
   if (AS) {
-    for (let y = 0; y < s.H; y++) for (let x = 0; x < s.W; x++) {
+    for (let y = TY0; y <= TY1; y++) for (let x = TX0; x <= TX1; x++) {
       const i = y * s.W + x, T = s.tiles[i];
       if (T.road || T.blk || T.river || !DECOR[T.t] || (occupied && occupied.has(i))) continue;
       const rnd = mulberry32(T.v ^ 0x51ed);

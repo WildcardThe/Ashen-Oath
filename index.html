@@ -914,6 +914,11 @@ input.su-name:focus { box-shadow: inset 0 0 .8cqw rgba(255,200,100,.35); }
 #side { border: solid transparent; border-width: 30px 26px 16px 26px; border-image: url(assets/ui/panel/side_frame.webp) 64 55 34 57 fill / 30px 26px 16px 26px; padding: 4px 4px 8px !important; background: none; }
 #side::before { content: ''; position: absolute; }
 .mm-frame { flex: none; border: 14px solid transparent; border-image: url(assets/ui/panel/minimap_frame.webp) 36 fill / 14px; }
+.mm-frame { position: relative; }
+#lvl-btn { position: absolute; right: -10px; bottom: -10px; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
+  background: center / contain no-repeat url(assets/ui/level_under.webp); filter: drop-shadow(0 2px 3px #000); transition: transform .15s, filter .15s; }
+#lvl-btn.under { background-image: url(assets/ui/level_surface.webp); }
+#lvl-btn:hover, #lvl-btn:focus-visible { transform: scale(1.12); filter: drop-shadow(0 0 6px rgba(190,140,255,.9)); outline: none; }
 #minimap { border: none !important; box-shadow: none !important; border-radius: 0 !important; background: #071420; }
 .adv-lists { background: none !important; border: none !important; }
 .adv-col h3 { background: url(assets/ui/panel/header_plate.webp) center / 100% 100% no-repeat; color: #f0d27a; text-align: center; padding: 5px 4px 4px; font-size: 11px; text-shadow: 0 1px 2px #000; }
@@ -1105,6 +1110,8 @@ input.su-name:focus { box-shadow: inset 0 0 .8cqw rgba(255,200,100,.35); }
 .ls-arrow { height: 14px; padding: 0; border: 1px solid #5a4528; border-radius: 3px; background: linear-gradient(#2a2018, #15100c); color: var(--brass-hi); font-size: 9px; line-height: 12px; cursor: pointer; }
 .ls-arrow:hover:not(:disabled) { color: #fff0b8; border-color: var(--brass); } .ls-arrow:disabled { opacity: .25; cursor: default; }
 .pf .bx { position: absolute; right: 2px; top: 2px; width: 13px; height: 13px; display: grid; place-items: center; font-size: 10px; font-weight: 800; color: #fff; background: #c2281e; border: 1px solid #ff8a7a; border-radius: 50%; box-shadow: 0 0 5px rgba(255,60,40,.7); line-height: 1; z-index: 2; }
+.su-space { justify-content: center; background: linear-gradient(#2c2418, #14100b) !important; border: 1px solid #8a6a32 !important; border-radius: 3px; box-shadow: 0 2px 6px rgba(0,0,0,.6); }
+.su-space.on { border-color: #e8c66e !important; color: #fff0b8 !important; box-shadow: 0 0 8px rgba(120,160,255,.5), 0 2px 6px rgba(0,0,0,.6); }
 </style>
 
 <div id="app">
@@ -1144,7 +1151,7 @@ input.su-name:focus { box-shadow: inset 0 0 .8cqw rgba(255,200,100,.35); }
         <div id="res"></div>
       </div>
       <aside id="side">
-        <div class="mm-frame"><canvas id="minimap" aria-label="Minimap"></canvas></div>
+        <div class="mm-frame"><canvas id="minimap" aria-label="Minimap"></canvas><button id="lvl-btn" type="button" hidden title="Switch between the surface and the Undervoid (U)"></button></div>
         <div class="adv-lists">
           <div class="adv-col"><h3>Commanders</h3><div id="hero-list"></div></div>
           <div class="adv-col"><h3>Towns</h3><div id="town-list"></div></div>

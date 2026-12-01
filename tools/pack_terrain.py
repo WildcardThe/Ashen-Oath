@@ -4,8 +4,8 @@ them back out. Run after tools/terrain_biomes.py (re-running it re-packs from th
 import json, os, re
 from PIL import Image
 OUT = 'assets/sprites'; MAN = 'assets/sprites.json'
-BIO = ('snow', 'scrap', 'shale', 'glass', 'ash', 'rust', 'thorn', 'silver', 'brood')
-GROUPS = {f'atlas_tz_{i}': [b for b in BIO[i * 3:(i + 1) * 3]] for i in range(3)}
+BIO = ('snow', 'scrap', 'shale', 'glass', 'ash', 'rust', 'thorn', 'silver', 'brood', 'under')
+GROUPS = {f'atlas_tz_{i}': [b for b in BIO[i * 3:(i + 1) * 3]] for i in range(4)}
 man = json.load(open(MAN))
 for atlas, bios in GROUPS.items():
     pat = re.compile(r'^(tz_(%s)_.*|river_(%s))$' % ('|'.join(bios), '|'.join(bios)))

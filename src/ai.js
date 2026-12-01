@@ -45,7 +45,7 @@ async function aiHero(h) {
   const s = G.s;
   for (let iter = 0; iter < 25; iter++) {
     if (!s.heroes[h.id] || s.over) return;
-    const paths = computePaths(h);
+    const paths = computePaths(h, null, true);
     const target = pickTarget(h, paths);
     if (!target) return;
     const path = pathTo(paths, target.x, target.y);
@@ -76,11 +76,14 @@ function pickTarget(h, paths) {
     switch (o.type) {
       case 'pile': consider(o.x, o.y, o.amount * RES_INFO[o.res].value * 0.6 + 200); break;
       case 'chest': consider(o.x, o.y, 900); break;
+      case 'dock': if (o.owner !== h.owner) consider(o.x, o.y, 500); break;
+      case 'cargo': consider(o.x, o.y, 900); break;
+      case 'beacon': if (!(o.visited || []).includes(h.owner)) consider(o.x, o.y, 500); break;
       case 'relic': consider(o.x, o.y, 1600); break;
       case 'mine': if (o.owner !== h.owner && isEnemy(o.owner, h.owner)) consider(o.x, o.y, RES_INFO[o.res].rare ? 2600 : 2000); break;
       case 'site': {
         const S = SITES[o.kind], p = s.players[h.owner];
-        if (o.kind === 'riftgate' || o.kind === 'broker' || o.kind === 'trader' || o.kind === 'sanctuary' || o.kind === 'confessor') break;
+        if (o.kind === 'riftgate' || o.kind === 'undergate' || o.kind === 'broker' || o.kind === 'trader' || o.kind === 'sanctuary' || o.kind === 'confessor') break;
         if (siteSpent(o, h, s.day)) {
           if (o.kind === 'derelict' && o.owner !== h.owner) consider(o.x, o.y, 2200);
           break;

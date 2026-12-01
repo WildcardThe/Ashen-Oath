@@ -152,7 +152,7 @@ export function runCombatView(b, humanSideArg, opts) {
       x.strokeStyle = 'rgba(232,223,207,0.17)'; x.lineWidth = 1;
       for (let r = 0; r < C.ROWS; r++) for (let c2 = 0; c2 < C.COLS; c2++) { hexPath(x, c2, r, 0.5); x.stroke(); }
       let k = 1;
-      for (const key of b.obstacles) { const c2 = key % C.COLS, r = Math.floor(key / C.COLS); const p = center(c2, r); drawObstacle(x, p.x, p.y, V.r * 0.95, key * 7919 + k++); }
+      for (const key of b.obstacles) { const c2 = key % C.COLS, r = Math.floor(key / C.COLS); const p = center(c2, r); drawObstacle(x, p.x, p.y, V.r * 0.95, key * 7919 + k++, b.terrain); }
       return c;
     }
 

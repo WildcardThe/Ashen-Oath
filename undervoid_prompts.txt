@@ -1,0 +1,219 @@
+ASHEN OATH — PROMPTS: THE UNDERVOID (OUR "UNDERWORLD": A SPACE SUB-DIMENSION BENEATH THE MAP)  — v2, precise
+==========================================================================================================
+
+How it will work (like the underground level in HoMM3)
+ - Big maps can get a second level: the Undervoid, a dimension "beneath" reality. A button next to the minimap switches
+   the view between the Surface and the Undervoid.
+ - Commanders cross between the two through twin Rift Gates.
+ - Walkable ground is dark violet-veined stone; between the paths lies impassable crystal void-stone; there can be abyss
+   areas sailed with the vessel.
+
+Name each picture with the code in [brackets] (for example under_spire.jpg). Our own design: no existing emblems or names.
+
+IMPORTANT — TWO KINDS OF PICTURES
+ 1. TEXTURES (Part 1): these SHOULD fill the whole picture edge to edge.
+ 2. ITEMS (everything else): ONE object alone on an empty grey background, like a sticker or a game sprite, NOT a scene.
+    Every item prompt below is complete on its own: copy the whole paragraph, including the "Avoid" line.
+    If the generator still paints a whole area: paste the prompt again and add at the start
+    "Game sprite asset sheet, one isolated object, product-shot on a plain grey studio background."
+    Helpful extra (if your tool has it): Negative prompt = landscape, scenery, environment, panorama, sky, horizon, ground
+    plane, floor, terrain, background details, multiple objects, frame, border, text, watermark, glow haze, fog, particles.
+
+
+PART 1 — TEXTURES (fill the whole picture)
+------------------------------------------
+
+[under_ground]
+Seamless tileable ground texture for a strategy game map, seen exactly straight down from above (top-down, flat, orthographic,
+no perspective, no horizon, no sky, no shadows in one direction), 1024 x 1024, even flat lighting, repeats seamlessly on all four
+edges. Cracked slate-black stone slabs with thin faint violet light in the cracks, small patches of glassy obsidian, a few tiny
+pale crystals, fine grey ash. Muted charcoal, deep violet and a touch of teal, low contrast. Only the ground surface: no objects,
+no rocks sticking up, no holes, no skulls, no buildings, no text.
+
+[under_ground2]
+The same seamless top-down ground texture, same colours and darkness, 1024 x 1024, straight down from above, no perspective,
+repeats seamlessly on all four edges: cracked dark slate with soft ash drifts, a few thin glowing teal fissures and tiny bone
+fragments flat in the stone. Only the ground surface, no objects, no text.
+
+[under_wall]
+Seamless tileable texture for a strategy game map, seen exactly straight down from above (top-down, flat, no horizon, no sky),
+1024 x 1024, repeats seamlessly on all four edges: a dense packed mass of jagged black-violet rock and crystal spike tips seen
+from directly above, deep dark gaps between them, faint purple glints on a few tips, much darker and rougher than walkable ground.
+Only this texture, no paths, no objects, no text.
+
+
+PART 2 — RIFT GATES (items)
+---------------------------
+
+[gate_surface]
+Isolated single game sprite: ONE tall pointed gothic stone archway, alone in the centre of an empty plain flat medium grey
+(#808080) background, nothing else in the picture. The arch is weathered grey stone with blackened iron bands, broken chains
+hanging from it; inside the opening a swirling violet-black portal with a few stars deep inside, the portal light stays inside the
+arch. Under its feet only a small round patch of grassy rocky ground (no wider than the arch itself), with a soft contact shadow.
+View: high three-quarter angle from the front-left, about 45 degrees above, the opening facing the viewer. Soft light from the
+upper left. The object fills about 65 percent of the picture height, centred, with empty grey all around it. 1024 x 1024, painted
+grimdark digital art.
+Avoid: landscape, scenery, sky, horizon, other buildings, trees, people, glow spilling onto the background, text.
+
+[gate_under]
+Isolated single game sprite: ONE tall pointed gothic stone archway (the same shape and size as gate_surface — attach it as the
+reference), alone in the centre of an empty plain flat medium grey (#808080) background, nothing else in the picture. The stone is
+black and cracked, overgrown with pale violet crystals; inside the opening a swirling portal showing faint green-and-gold
+daylight. Under its feet only a small round patch of dark cracked slate with violet veins (no wider than the arch), soft contact
+shadow. View: high three-quarter angle from the front-left, about 45 degrees above, opening facing the viewer. Soft light from the
+upper left. Fills about 65 percent of the picture height, centred, empty grey all around. 1024 x 1024, painted grimdark digital
+art.
+Avoid: landscape, scenery, sky, horizon, cave walls, other objects, glow spilling onto the background, text.
+
+[gate_flash]   (optional)
+Sprite sheet for a game: 5 columns x 2 rows = 10 equal cells on a plain flat medium grey (#808080) background, no grid lines.
+Each cell shows ONLY a vertical oval tear of violet light in the same place and size: cell 1 a thin line, growing to a full bright
+oval in cells 4-6, shrinking back to nothing in cell 10. Nothing else in any cell. No text.
+
+
+PART 3 — MAP OBJECTS (items)
+----------------------------
+All share the same rules, already written into each prompt.
+
+[under_spire]
+Isolated single game sprite: ONE cluster of five tall jagged violet-and-black crystal spires growing from a small patch of cracked
+dark slate, alone in the centre of an empty plain flat medium grey (#808080) background, nothing else in the picture. Faint light
+inside the crystals, stopping at their edges. The ground patch is only as wide as the cluster, soft contact shadow. View: high
+three-quarter angle from the front-left, about 45 degrees above. Soft light from the upper left. Fills about 70 percent of the
+picture height, centred, empty grey all around. 1024 x 1024, painted grimdark digital art.
+Avoid: landscape, cave, scenery, sky, horizon, more crystals in the distance, glow haze, sparkles in the air, text.
+
+[under_bones]
+Isolated single game sprite: ONE half-buried ribcage and skull of a colossal unknown beast lying on a small flat patch of cracked
+dark slate, alone in the centre of an empty plain flat medium grey (#808080) background, nothing else in the picture. Bleached
+cracked grey-white bones, a few small violet crystals between the ribs. The patch is only as big as the skeleton, soft contact
+shadow. Wide object: about three times as wide as tall. View: high three-quarter angle from the front-left, about 45 degrees
+above. Soft light from the upper left. Fills about 85 percent of the picture width, centred, empty grey all around. 1024 x 1024,
+painted grimdark digital art.
+Avoid: desert, landscape, scenery, sky, horizon, other bones scattered around, text.
+
+[under_monolith]
+Isolated single game sprite: ONE tilted black stone monolith covered in glowing violet abstract glyphs (not real letters), with a
+ring of six small stones around its base on a small round patch of dark slate, alone in the centre of an empty plain flat medium
+grey (#808080) background, nothing else in the picture. Soft contact shadow. View: high three-quarter angle from the front-left,
+about 45 degrees above. Soft light from the upper left. Fills about 70 percent of the picture height, centred, empty grey all
+around. 1024 x 1024, painted grimdark digital art.
+Avoid: landscape, scenery, sky, horizon, other monoliths, glow haze, text.
+
+[under_shard]
+Isolated single game sprite: ONE small floating chunk of land torn from the surface world, hovering in the air, alone in the
+centre of an empty plain flat medium grey (#808080) background, nothing else in the picture. On top: dry grass, a broken stretch
+of flagstone path and one dead tree; underneath: a jagged cone of rock with dangling roots. No ground below it, no shadow. View:
+high three-quarter angle from the front-left, about 45 degrees above. Soft light from the upper left. Fills about 70 percent of
+the picture width, centred, empty grey all around. 1024 x 1024, painted grimdark digital art.
+Avoid: other floating islands, clouds, sky, landscape, scenery, horizon, waterfalls, text.
+
+[under_eye]
+Isolated single game sprite: ONE tall twisted pillar of dark stone and bone with a huge pale glass eye with a half-closed stone lid
+at its top, faint violet light inside the glass, standing on a small round patch of dark slate, alone in the centre of an empty
+plain flat medium grey (#808080) background, nothing else in the picture. Twice as tall as wide, soft contact shadow. View: high
+three-quarter angle from the front-left, about 45 degrees above. Soft light from the upper left. Fills about 75 percent of the
+picture height, centred, empty grey all around. 1024 x 1024, painted grimdark digital art.
+Avoid: landscape, scenery, sky, light beams, glow haze, other objects, text.
+
+[under_well]
+Isolated single game sprite: ONE round low well of black stone blocks filled with still glowing teal liquid, a few small crystals
+on its rim, standing on a small round patch of dark slate, alone in the centre of an empty plain flat medium grey (#808080)
+background, nothing else in the picture. Soft contact shadow. View: high three-quarter angle from the front-left, about 45 degrees
+above, so the liquid surface is visible. Soft light from the upper left. Fills about 60 percent of the picture width, centred,
+empty grey all around. 1024 x 1024, painted grimdark digital art.
+Avoid: landscape, scenery, sky, buildings, mist, glow haze, text.
+
+[under_cache]
+Isolated single game sprite: ONE broken stone reliquary chest lying open, spilling golden coins, a few blue-white crystals and a
+cracked golden chalice onto a small patch of dark slate, alone in the centre of an empty plain flat medium grey (#808080)
+background, nothing else in the picture. Soft contact shadow. View: high three-quarter angle from the front-left, about 45 degrees
+above. Soft light from the upper left. Fills about 55 percent of the picture width, centred, empty grey all around. 1024 x 1024,
+painted grimdark digital art.
+Avoid: landscape, scenery, room, cave, other chests, sparkles in the air, text.
+
+[under_lair]
+Isolated single game sprite: ONE low mound of black crystal rock with a dark cave mouth in its front, huge curved bone ribs
+framing the opening, a few small pale eye-lights in the darkness inside, scratch marks on the stone, alone in the centre of an
+empty plain flat medium grey (#808080) background, nothing else in the picture. The mound sits on a small patch of dark slate the
+same width as the mound, soft contact shadow. Wider than tall. View: high three-quarter angle from the front-left, about 45
+degrees above, the cave mouth facing the viewer. Soft light from the upper left. Fills about 80 percent of the picture width,
+centred, empty grey all around. 1024 x 1024, painted grimdark digital art.
+Avoid: mountains, landscape, scenery, sky, horizon, creatures standing outside, text.
+
+
+PART 4 — MINES (items, optional)
+--------------------------------
+
+[under_mine_crystal]
+Isolated single game sprite: ONE small mine: a terraced pit cut into a block of black rock, glowing blue-white crystals in its
+walls, a black iron crane and two ore carts at its edge, the whole mine sitting on a small patch of dark slate, alone in the centre
+of an empty plain flat medium grey (#808080) background, nothing else in the picture. Soft contact shadow. View: high three-quarter
+angle from the front-left, about 45 degrees above. Soft light from the upper left. Fills about 80 percent of the picture width,
+centred, empty grey all around. 1024 x 1024, painted grimdark digital art.
+Avoid: landscape, scenery, sky, horizon, workers, roads leading away, text.
+
+[under_mine_ore]
+Isolated single game sprite: ONE small mine: a black iron head-frame tower over a square dark shaft, chains and buckets, two slag
+heaps of grey ore, two small violet lamps, all sitting on a small patch of dark slate, alone in the centre of an empty plain flat
+medium grey (#808080) background, nothing else in the picture. Soft contact shadow. View: high three-quarter angle from the
+front-left, about 45 degrees above. Soft light from the upper left. Fills about 80 percent of the picture width, centred, empty
+grey all around. 1024 x 1024, painted grimdark digital art.
+Avoid: landscape, scenery, sky, horizon, workers, roads leading away, text.
+
+
+PART 5 — BATTLES
+----------------
+
+[horizon_under]   — this one IS a full scene (the battle backdrop)
+Ultra-wide panoramic background for the top of a battle screen, painted grimdark digital art, 2400 x 800, no text, no frame, no
+characters, no creatures. CAMERA: standing on the ground at eye height looking STRAIGHT AHEAD, perfectly level, no tilt, no
+fisheye, no curved horizon. The horizon line is perfectly horizontal at 65 percent of the height from the top. Top 40 percent: a
+black starry void with slow violet and teal nebula, and far up the faint upside-down pale outline of a normal landscape like a
+reflection. 40 to 65 percent: distant jagged crystal spires, floating broken rock islands, a giant bone arch far away, faint rifts.
+65 to 100 percent: a flat open plain of cracked dark slate with violet-veined cracks, darker toward the bottom, nothing bigger than
+a pebble in the bottom 20 percent. Left 15 percent and right 15 percent calm and low in contrast. Even lighting.
+
+[under_obst_crystal]
+Isolated single game sprite: ONE jagged violet crystal cluster, alone in the centre of an empty plain flat medium grey (#808080)
+background, nothing else in the picture, no ground under it except a tiny soft contact shadow. View: from the side, slightly
+above (about 25 degrees). Soft light from the upper left. Fills about 60 percent of the picture, centred. 1024 x 1024, painted
+grimdark digital art.
+Avoid: landscape, scenery, floor, more crystals, glow haze, text.
+
+[under_obst_stone]
+Isolated single game sprite: ONE broken black stone monolith stump with a few glowing violet glyphs, alone in the centre of an
+empty plain flat medium grey (#808080) background, nothing else in the picture, only a tiny soft contact shadow. View: from the
+side, slightly above (about 25 degrees). Soft light from the upper left. Fills about 60 percent of the picture, centred.
+1024 x 1024, painted grimdark digital art.
+Avoid: landscape, scenery, floor, rubble around it, text.
+
+[under_obst_rib]
+Isolated single game sprite: ONE large curved bleached bone rib sticking up out of a small mound of dark slate, alone in the
+centre of an empty plain flat medium grey (#808080) background, nothing else in the picture, soft contact shadow. View: from the
+side, slightly above (about 25 degrees). Soft light from the upper left. Fills about 60 percent of the picture, centred.
+1024 x 1024, painted grimdark digital art.
+Avoid: landscape, scenery, skeleton, other bones, text.
+
+
+PART 6 — INTERFACE (items)
+--------------------------
+
+[ui_level_surface]
+Isolated single game UI icon: ONE round brass-and-iron medallion seen flat from the front, with a small golden sun over a green
+hill engraved in its centre, alone in the centre of an empty plain flat medium grey (#808080) background, nothing else. Fills
+about 85 percent of the picture, 512 x 512, painted grimdark style. Avoid: text, letters, background details, shadows.
+
+[ui_level_under]
+Isolated single game UI icon: the SAME round brass-and-iron medallion (attach ui_level_surface as the reference), now with a
+violet spiral rift and a few stars in its centre, alone in the centre of an empty plain flat medium grey (#808080) background,
+nothing else. Same size and position, 512 x 512. Avoid: text, letters, background details, shadows.
+
+
+PART 7 — SOUND AND MUSIC (optional, later)
+------------------------------------------
+[music_under]   Eerie slow ambient music, instrumental, loopable, 60 seconds, 55 BPM: a deep reversed-organ drone, low wordless
+whispering choir, distant metallic groans, slow glassy crystal chimes, dreamlike and unsettling, same chord at start and end.
+[sfx_gate]   A deep rushing whoosh pulled inward, a glassy shimmer and a soft low boom as a portal closes, dry, 1 second.
+
+—— end of file ——

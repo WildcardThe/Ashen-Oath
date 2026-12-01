@@ -33,9 +33,13 @@ export const TERRAIN = [
   { name: 'Thornwild Dusk', cost: 125, pass: true, base: '#2e2838' },
   { name: 'Silver Highlands', cost: 100, pass: true, base: '#9a9ca0' },
   { name: 'Brood Quarries', cost: 125, pass: true, base: '#a8803e' },
+  { name: 'The Void', cost: 100, pass: false, base: '#0b0d1c' },   // 11: open space, crossed only by a void vessel
+  { name: 'The Undervoid', cost: 100, pass: true, base: '#2a2733' },    // 12: the floor of the dimension beneath the map
+  { name: 'Void-stone', cost: Infinity, pass: false, base: '#141019' }, // 13: crystal mass between the Undervoid's paths (ground under its walls)
+  { name: 'Ashen Deep', cost: 125, pass: true, base: '#3a3940' },       // 14: ash-strewn Undervoid floor
 ];
 // Painted ground texture per terrain type (assets/terrain/*.webp), one per faction homeland; pools sit on shale.
-export const TERRAIN_TEX = ['ground_scrub', 'ground_broken', 'ground_marsh', 'ground_bone', 'ground_rock', 'ground_marsh', 'ground_ash', 'ground_dust', 'ground_thorn', 'ground_silver', 'ground_brood'];
+export const TERRAIN_TEX = ['ground_scrub', 'ground_broken', 'ground_marsh', 'ground_bone', 'ground_rock', 'ground_marsh', 'ground_ash', 'ground_dust', 'ground_thorn', 'ground_silver', 'ground_brood', 'ground_void', 'ground_under', 'ground_underwall', 'ground_under2'];
 
 export const ROAD_COST = 65;
 export const DAY_MP = 1500;
@@ -904,6 +908,7 @@ export const SITES = {
   obelisk: { name: 'Relic Obelisk', art: 'relic_obelisk', desc: 'Its carvings show where a buried relic lies.' },
   watcheye: { name: 'Watch Eye', art: 'watch_eye', desc: 'Shows the lands around distant structures.' },
   riftgate: { name: 'Teleportarium Gate', art: 'teleportarium_gate', desc: 'Step through to arrive beside its linked twin gate.' },
+  undergate: { name: 'Rift Gate', art: 'gate_surface', desc: 'A passage between the surface and the Undervoid: step through to arrive at its twin on the other side.' },
   keystation: { name: 'Key Codex Station', art: 'key_codex_station', desc: 'Grants a coloured key-codex that opens Sealed Blast Doors of the same colour.' },
   blastdoor: { name: 'Sealed Blast Door', art: 'sealed_blast_door', desc: 'A vault door. A commander carrying the matching key-codex can open it and claim the cache behind it.' },
   // ---- people and trade ----

@@ -2,7 +2,7 @@
 // on its empty slots: six player rows (control, team, faction, commander, starting bonus), map options,
 // a generated map preview, the five enemy AI ranks, Begin and Back.
 import * as D from './data.js';
-import { generateMap, TEMPLATES, ringTemplate, MAP_SIZES, SIZE_NAMES } from './map.js';
+import { generateMap, templateFor, MAP_SIZES, SIZE_NAMES } from './map.js';
 import { at } from './terminal.js';
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -26,6 +26,8 @@ const OPTS = {
   startRes: { label: 'Wealth', vals: [[0.5, 'Poor'], [1, 'Normal'], [1.75, 'Rich']] },
   terrain: { label: 'Terrain', vals: [['mixed', 'Mixed'], ['volcanic', 'Ash & Scrap'], ['wasteland', 'Ice, Shale & Rust']] },
   weekEvents: { label: 'Events', vals: [[true, 'On'], [false, 'Off']] },
+  space: { label: 'Space', vals: [[false, 'Off'], [true, 'On']] },
+  levels: { label: 'Undervoid', vals: [[1, 'Off'], [2, 'On']] },
   seed: { label: 'Seed' },
 };
 const OPT_POS = [['template', 888, 163], ['size', 888, 198], ['monsters', 888, 232], ['treasure', 888, 266],
@@ -40,7 +42,7 @@ function defaults() {
       { open: true, human: false, ally: false, faction: 'random', commander: 'random', bonus: 'random' },
       ...Array.from({ length: 4 }, () => ({ open: false, human: false, ally: false, faction: 'random', commander: 'random', bonus: 'random' })),
     ],
-    template: 'duel', size: 'M', monsters: 1, treasure: 1, startRes: 1, terrain: 'mixed', weekEvents: true, aiLevel: 1, seed: (Math.random() * 1e9) | 0,
+    template: 'duel', size: 'M', monsters: 1, treasure: 1, startRes: 1, terrain: 'mixed', weekEvents: true, space: false, levels: 1, aiLevel: 1, seed: (Math.random() * 1e9) | 0,
   };
 }
 
@@ -55,9 +57,12 @@ export function buildSetup(root, { heroAvatar, onBegin, onBack, toast, mode = 's
   const open = () => st.rows.filter(r => r.open);
   const nPlayers = () => open().length;
   const minSize = n => (n >= 5 ? 'L' : n >= 3 ? 'M' : 'S');
-  const sizes = () => Object.keys(MAP_SIZES).filter(k => MAP_SIZES[k] >= MAP_SIZES[minSize(nPlayers())]);
-  const templates = () => (nPlayers() === 2 ? ['duel', 'crossroads', 'ring'] : ['ring']);
-  const tplInfo = k => (k === 'ring' ? ringTemplate(nPlayers()) : TEMPLATES[k]);
+  const sizes = () => Object.keys(MAP_SIZES).filter(k => MAP_SIZES[k] >= MAP_SIZES[minSizeT()]);
+  const SEA = ['tides', 'continents', 'archipelago'];
+  const templates = () => (nPlayers() === 2 ? ['duel', 'crossroads', 'ring', 'tides', 'continents', 'archipelago'] : ['ring', 'tides', 'archipelago']);
+  const tplInfo = k => templateFor(k, nPlayers());
+  // sea maps want room: they start at Large
+  const minSizeT = () => (SEA.includes(st.template) && MAP_SIZES[minSize(nPlayers())] < MAP_SIZES.L ? 'L' : minSize(nPlayers()));
   const fit = () => {
     if (!templates().includes(st.template)) st.template = templates()[0];
     if (!sizes().includes(st.size)) st.size = sizes()[0];
@@ -87,7 +92,7 @@ export function buildSetup(root, { heroAvatar, onBegin, onBack, toast, mode = 's
       const cv = root.querySelector('#su-preview'); if (!cv) return;
       const rows = st.rows.map((r, i) => ({ ...r, i })).filter(r => r.open);
       let m;
-      try { m = generateMap(st.seed, { template: st.template, size: st.size, players: rows.length, monsters: st.monsters, treasure: st.treasure, terrain: st.terrain, homeGround: rows.map(r => ({ concord: 0, hollow: 6, rustbound: 7, scrapjaw: 1, deathless: 3, palefang: 2, thorn: 8, silver: 9, brood: 10 }[r.faction] ?? 0)) }); } catch { return; }
+      try { m = generateMap(st.seed, { template: st.template, size: st.size, players: rows.length, monsters: st.monsters, treasure: st.treasure, terrain: st.terrain, space: !!st.space, levels: 1, homeGround: rows.map(r => ({ concord: 0, hollow: 6, rustbound: 7, scrapjaw: 1, deathless: 3, palefang: 2, thorn: 8, silver: 9, brood: 10 }[r.faction] ?? 0)) }); } catch { return; }
       const g = cv.getContext('2d'), W = cv.width, H = cv.height, k = Math.min(W, H) / m.W, ox = (W - m.W * k) / 2, oy = (H - m.H * k) / 2;
       g.clearRect(0, 0, W, H);
       const ROCK = ['#4a3c32', '#3c4a2c', '#5a2414', '#26242a', '#2c3a22'];
@@ -133,6 +138,9 @@ export function buildSetup(root, { heroAvatar, onBegin, onBack, toast, mode = 's
     for (const [k, x, y] of OPT_POS) h.push(`<button class="su-el su-opt" data-opt="${k}" title="${k === 'seed' ? 'Click for a new map' : 'Click for next, right-click for previous'}" style="${at(x + 3, y, 132, 24)}"><b>${OPTS[k].label}</b> ${esc(optValue(k))}</button>`);
     h.push(`<button class="su-el su-round" data-opt="seed" title="Generate a different map" style="${at(1240, 265, 26, 26)}">${menuIcon('reroll')}</button>`);
     h.push(`<canvas id="su-preview" class="su-el" width="726" height="384" style="${at(895, 310, 363, 192)}"></canvas>`);
+    const seaT = SEA.includes(st.template);
+    h.push(`<button class="su-el su-opt su-space ${st.space || seaT ? 'on' : ''}" data-opt="space" ${seaT ? 'disabled' : ''} title="${seaT ? 'Sea maps always have open space' : 'Open space between the lands, crossed by void vessels from the docks'}" style="${at(899, 318, 82, 20)}"><b>Space</b> ${st.space || seaT ? 'On' : 'Off'}</button>`);
+    h.push(`<button class="su-el su-opt su-space ${st.levels > 1 ? 'on' : ''}" data-opt="levels" title="A second level beneath the map, the Undervoid, reached through Rift Gates" style="${at(899, 344, 82, 20)}"><b>Under</b> ${st.levels > 1 ? 'On' : 'Off'}</button>`);
     const L = D.AI_LEVELS[st.aiLevel];
     h.push(`<div class="su-el su-ailabel" style="${at(895, 482, 363, 20)}">ENEMY AI · ${L.name.toUpperCase()} · ${L.diff.toUpperCase()}</div>`);
     [890, 969, 1047, 1125, 1203].forEach((x, k) => h.push(`<button class="su-el su-rank ${k === st.aiLevel ? 'on' : ''}" data-rank="${k}" title="${D.AI_LEVELS[k].name} (${D.AI_LEVELS[k].diff})" style="${at(x + 4, 532, 54, 54)}">${menuIcon('rank' + k)}</button>`));
@@ -151,7 +159,7 @@ export function buildSetup(root, { heroAvatar, onBegin, onBack, toast, mode = 's
       save();
       const players = [];
       st.rows.forEach((q, i) => { if (q.open) players.push({ faction: q.faction, human: q.human, team: i === 0 || q.ally ? 0 : i + 1, commander: q.commander, bonus: q.bonus, color: D.PLAYER_COLORS[i], name: q.human ? q.name || (i ? 'Player ' + (i + 1) : 'You') : null }); });
-      onBegin({ players, template: st.template, size: st.size, seed: st.seed, aiLevel: st.aiLevel, monsters: st.monsters, treasure: st.treasure, startRes: st.startRes, terrain: st.terrain, weekEvents: st.weekEvents });
+      onBegin({ players, template: st.template, size: st.size, seed: st.seed, aiLevel: st.aiLevel, monsters: st.monsters, treasure: st.treasure, startRes: st.startRes, terrain: st.terrain, weekEvents: st.weekEvents, space: !!st.space, levels: st.levels || 1 });
       st.seed = (Math.random() * 1e9) | 0;
       return;
     }
