@@ -429,12 +429,14 @@ function drawTownGate(g, cx, cy, ts, color, time) {
   g.restore();
 }
 
-export function drawTown(g, cx, cy, ts, faction, color, time) {
-  const im = sprite('town_' + faction);
+// level: 1 fort, 2 citadel, 3 castle — uses town_<faction>_<level> pictures when they exist, else the single picture
+export function drawTown(g, cx, cy, ts, faction, color, time, level = 0) {
+  const vk = level && sprite(`town_${faction}_${level}`) ? `town_${faction}_${level}` : 'town_' + faction;
+  const im = sprite(vk);
   if (im) {
     const k = ts * 3.7 / im.width, w = im.width * k, h = im.height * k, bottom = cy + ts * 0.62;
-    const mk = sprite('town_' + faction + '_mask'), gl = sprite('town_' + faction + '_glow');
-    g.drawImage(mk && color ? tintedTown(faction, im, mk, PAINT[color] || color) : im, cx - w / 2, bottom - h, w, h);
+    const mk = sprite(vk + '_mask'), gl = sprite(vk + '_glow');
+    g.drawImage(mk && color ? tintedTown(vk, im, mk, PAINT[color] || color) : im, cx - w / 2, bottom - h, w, h);
     if (gl) {   // fires and green lights breathe
       g.save(); g.globalCompositeOperation = 'lighter'; g.globalAlpha = 0.32 + 0.14 * Math.sin(time * 0.0021 + cx * 0.01);
       g.drawImage(gl, cx - w / 2, bottom - h, w, h); g.restore();

@@ -19077,5 +19077,400 @@
   "aext": "webp",
   "x": 302,
   "y": 2575
+ },
+ "town_scrapjaw_1": {
+  "kind": "decor",
+  "w": 440,
+  "h": 317
+ },
+ "town_scrapjaw_1_mask": {
+  "kind": "mask",
+  "w": 440,
+  "h": 317
+ },
+ "town_scrapjaw_1_glow": {
+  "kind": "decor",
+  "w": 440,
+  "h": 317
+ },
+ "town_scrapjaw_2": {
+  "kind": "decor",
+  "w": 440,
+  "h": 415
+ },
+ "town_scrapjaw_2_glow": {
+  "kind": "decor",
+  "w": 440,
+  "h": 415
+ },
+ "town_scrapjaw_3": {
+  "kind": "decor",
+  "w": 440,
+  "h": 415
+ },
+ "town_scrapjaw_3_glow": {
+  "kind": "decor",
+  "w": 440,
+  "h": 415
+ },
+ "town_deathless_1": {
+  "kind": "decor",
+  "w": 430,
+  "h": 288
+ },
+ "town_deathless_1_glow": {
+  "kind": "decor",
+  "w": 430,
+  "h": 288
+ },
+ "town_deathless_2": {
+  "kind": "decor",
+  "w": 430,
+  "h": 353
+ },
+ "town_deathless_2_glow": {
+  "kind": "decor",
+  "w": 430,
+  "h": 353
+ },
+ "town_deathless_3": {
+  "kind": "decor",
+  "w": 430,
+  "h": 394
+ },
+ "town_deathless_3_glow": {
+  "kind": "decor",
+  "w": 430,
+  "h": 394
+ },
+ "town_concord_1": {
+  "kind": "decor",
+  "w": 440,
+  "h": 316
+ },
+ "town_concord_1_glow": {
+  "kind": "decor",
+  "w": 440,
+  "h": 316
+ },
+ "town_concord_2": {
+  "kind": "decor",
+  "w": 440,
+  "h": 383
+ },
+ "town_concord_2_glow": {
+  "kind": "decor",
+  "w": 440,
+  "h": 383
+ },
+ "town_concord_3": {
+  "kind": "decor",
+  "w": 440,
+  "h": 414
+ },
+ "town_concord_3_glow": {
+  "kind": "decor",
+  "w": 440,
+  "h": 414
+ },
+ "town_hollow_1": {
+  "kind": "decor",
+  "w": 440,
+  "h": 329
+ },
+ "town_hollow_1_glow": {
+  "kind": "decor",
+  "w": 440,
+  "h": 329
+ },
+ "town_hollow_2": {
+  "kind": "decor",
+  "w": 440,
+  "h": 369
+ },
+ "town_hollow_2_glow": {
+  "kind": "decor",
+  "w": 440,
+  "h": 369
+ },
+ "town_hollow_3": {
+  "kind": "decor",
+  "w": 440,
+  "h": 398
+ },
+ "town_hollow_3_glow": {
+  "kind": "decor",
+  "w": 440,
+  "h": 398
+ },
+ "town_palefang_1": {
+  "kind": "decor",
+  "w": 440,
+  "h": 356
+ },
+ "town_palefang_1_glow": {
+  "kind": "decor",
+  "w": 440,
+  "h": 356
+ },
+ "town_palefang_2": {
+  "kind": "decor",
+  "w": 440,
+  "h": 393
+ },
+ "town_palefang_2_glow": {
+  "kind": "decor",
+  "w": 440,
+  "h": 393
+ },
+ "town_palefang_3": {
+  "kind": "decor",
+  "w": 440,
+  "h": 417
+ },
+ "town_palefang_3_glow": {
+  "kind": "decor",
+  "w": 440,
+  "h": 417
+ },
+ "town_thorn_1": {
+  "kind": "decor",
+  "w": 430,
+  "h": 361
+ },
+ "town_thorn_1_glow": {
+  "kind": "decor",
+  "w": 430,
+  "h": 361
+ },
+ "town_thorn_2": {
+  "kind": "decor",
+  "w": 430,
+  "h": 378
+ },
+ "town_thorn_2_glow": {
+  "kind": "decor",
+  "w": 430,
+  "h": 378
+ },
+ "town_thorn_3": {
+  "kind": "decor",
+  "w": 430,
+  "h": 430
+ },
+ "town_thorn_3_glow": {
+  "kind": "decor",
+  "w": 430,
+  "h": 430
+ },
+ "town_silver_1": {
+  "kind": "decor",
+  "w": 440,
+  "h": 420
+ },
+ "town_silver_1_mask": {
+  "kind": "mask",
+  "w": 440,
+  "h": 420
+ },
+ "town_silver_1_glow": {
+  "kind": "decor",
+  "w": 440,
+  "h": 420
+ },
+ "town_silver_2": {
+  "kind": "decor",
+  "w": 440,
+  "h": 399
+ },
+ "town_silver_2_mask": {
+  "kind": "mask",
+  "w": 440,
+  "h": 399
+ },
+ "town_silver_2_glow": {
+  "kind": "decor",
+  "w": 440,
+  "h": 399
+ },
+ "town_silver_3": {
+  "kind": "decor",
+  "w": 440,
+  "h": 434
+ },
+ "town_silver_3_mask": {
+  "kind": "mask",
+  "w": 440,
+  "h": 434
+ },
+ "town_silver_3_glow": {
+  "kind": "decor",
+  "w": 440,
+  "h": 434
+ },
+ "town_brood_1": {
+  "kind": "decor",
+  "w": 440,
+  "h": 308
+ },
+ "town_brood_1_glow": {
+  "kind": "decor",
+  "w": 440,
+  "h": 308
+ },
+ "town_brood_2": {
+  "kind": "decor",
+  "w": 440,
+  "h": 410
+ },
+ "town_brood_2_glow": {
+  "kind": "decor",
+  "w": 440,
+  "h": 410
+ },
+ "town_brood_3": {
+  "kind": "decor",
+  "w": 440,
+  "h": 418
+ },
+ "town_brood_3_glow": {
+  "kind": "decor",
+  "w": 440,
+  "h": 418
+ },
+ "town_rustbound_1": {
+  "kind": "decor",
+  "w": 440,
+  "h": 365
+ },
+ "town_rustbound_1_mask": {
+  "kind": "mask",
+  "w": 440,
+  "h": 365
+ },
+ "town_rustbound_1_glow": {
+  "kind": "decor",
+  "w": 440,
+  "h": 365
+ },
+ "town_rustbound_2": {
+  "kind": "decor",
+  "w": 440,
+  "h": 367
+ },
+ "town_rustbound_2_mask": {
+  "kind": "mask",
+  "w": 440,
+  "h": 367
+ },
+ "town_rustbound_2_glow": {
+  "kind": "decor",
+  "w": 440,
+  "h": 367
+ },
+ "town_rustbound_3": {
+  "kind": "decor",
+  "w": 440,
+  "h": 409
+ },
+ "town_rustbound_3_glow": {
+  "kind": "decor",
+  "w": 440,
+  "h": 409
+ },
+ "town_scrapjaw_2_mask": {
+  "kind": "mask",
+  "w": 440,
+  "h": 415
+ },
+ "town_scrapjaw_3_mask": {
+  "kind": "mask",
+  "w": 440,
+  "h": 415
+ },
+ "town_deathless_1_mask": {
+  "kind": "mask",
+  "w": 430,
+  "h": 288
+ },
+ "town_deathless_2_mask": {
+  "kind": "mask",
+  "w": 430,
+  "h": 353
+ },
+ "town_deathless_3_mask": {
+  "kind": "mask",
+  "w": 430,
+  "h": 394
+ },
+ "town_concord_1_mask": {
+  "kind": "mask",
+  "w": 440,
+  "h": 316
+ },
+ "town_concord_2_mask": {
+  "kind": "mask",
+  "w": 440,
+  "h": 383
+ },
+ "town_concord_3_mask": {
+  "kind": "mask",
+  "w": 440,
+  "h": 414
+ },
+ "town_hollow_1_mask": {
+  "kind": "mask",
+  "w": 440,
+  "h": 329
+ },
+ "town_hollow_2_mask": {
+  "kind": "mask",
+  "w": 440,
+  "h": 369
+ },
+ "town_hollow_3_mask": {
+  "kind": "mask",
+  "w": 440,
+  "h": 398
+ },
+ "town_palefang_1_mask": {
+  "kind": "mask",
+  "w": 440,
+  "h": 356
+ },
+ "town_palefang_2_mask": {
+  "kind": "mask",
+  "w": 440,
+  "h": 393
+ },
+ "town_palefang_3_mask": {
+  "kind": "mask",
+  "w": 440,
+  "h": 417
+ },
+ "town_brood_1_mask": {
+  "kind": "mask",
+  "w": 440,
+  "h": 308
+ },
+ "town_brood_2_mask": {
+  "kind": "mask",
+  "w": 440,
+  "h": 410
+ },
+ "town_brood_3_mask": {
+  "kind": "mask",
+  "w": 440,
+  "h": 418
+ },
+ "town_rustbound_3_mask": {
+  "kind": "mask",
+  "w": 440,
+  "h": 409
+ },
+ "town_thorn_2_mask": {
+  "kind": "mask",
+  "w": 430,
+  "h": 378
  }
 }

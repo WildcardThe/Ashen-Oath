@@ -42,7 +42,7 @@ export const DAY_MP = 1500;
 export const HERO_SIGHT = 5;
 export const TOWN_SIGHT = 7;
 export const HIRE_COST = 2500;
-export const MAX_HEROES = 4;
+export const MAX_HEROES = 6;
 // player banner colours, in the order of the rows on the new game screen
 export const PLAYER_COLORS = ['#d23b30', '#3f86e0', '#4fae4a', '#d8a830', '#9a52c8', '#2fb0b0'];
 // enemy AI levels: names shown on the new game screen; income, starting wealth and army size of AI lords,

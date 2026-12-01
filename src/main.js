@@ -488,7 +488,7 @@ function drawItem(g, it, t) {
   const cx = it.x * TS + TS / 2, cy = it.y * TS + TS / 2, s = G.s;
   const ownerColor = o => (o.owner == null ? D.NEUTRAL_COLOR : s.players[o.owner].color);
   switch (it.type) {
-    case 'town': A.drawTown(g, cx, cy, TS, it.faction, ownerColor(it), t); break;
+    case 'town': A.drawTown(g, cx, cy, TS, it.faction, ownerColor(it), t, it.built?.castle ? 3 : it.built?.citadel ? 2 : it.built?.fort ? 1 : 0); break;
     case 'obst': A.drawObstacleTile(g, it.T, it.x, it.y, TS, t, it.near); break;
     case 'scenery': A.drawScenery(g, it.sc, TS); break;
     case 'mine': A.drawMine(g, cx, cy, TS, it.res, ownerColor(it), t, faceRoad(it), null, G.s.tiles[it.y * G.s.W + it.x]); break;
@@ -852,18 +852,29 @@ function updateSide() {
     return `<button class="pf ${x.id === ui.selId && ui.focus !== 'town' ? 'sel' : ''}" data-id="${x.id}" title="${esc(x.name)} · click to select, double-click for details">
       <img src="${heroStrip(x.name)}" alt="${esc(x.name)}" style="${x.sleep ? 'filter:grayscale(.8) brightness(.6)' : ''}">${x.sleep ? '<span class="zz">Zz</span>' : ''}<span class="vb mp"><i style="height:${mp}%"></i></span><span class="vb mana"><i style="height:${mn}%"></i></span><span class="lbl">${esc(x.name.split(' ').slice(-1)[0])}</span></button>`;
   });
-  const rows = Math.max(2, Gm.heroesOf(VP()).length, Gm.townsOf(VP()).length);
-  while (hs.length < rows) hs.push('<div class="pf empty" aria-hidden="true"></div>');
-  $('#hero-list').innerHTML = hs.join('');
+  // a window of LIST_ROWS rows; the arrows above and below (or the mouse wheel) scroll each list
+  const LIST_ROWS = 3, towns0 = Gm.townsOf(VP());
+  const clampOff = (k, n) => (ui[k] = Math.max(0, Math.min(ui[k] || 0, Math.max(0, n - LIST_ROWS))));
+  clampOff('heroOff', hs.length); clampOff('townOff', towns0.length);
+  const win = (list, off) => { const w = list.slice(off, off + LIST_ROWS); while (w.length < LIST_ROWS) w.push('<div class="pf empty" aria-hidden="true"></div>'); return w; };
+  const arrows = (k, n) => { const off = ui[k] || 0;
+    return [`<button class="ls-arrow up" data-k="${k}" data-d="-1" ${off > 0 ? '' : 'disabled'} title="Scroll up" aria-label="Scroll up">▲</button>`,
+      `<button class="ls-arrow down" data-k="${k}" data-d="1" ${off + LIST_ROWS < n ? '' : 'disabled'} title="Scroll down" aria-label="Scroll down">▼</button>`]; };
+  const [hu, hd] = arrows('heroOff', hs.length);
+  $('#hero-list').innerHTML = hu + win(hs, ui.heroOff).join('') + hd;
   $('#hero-list').querySelectorAll('.pf[data-id]').forEach(el => {
     el.onclick = () => selectHero(s.heroes[+el.dataset.id]);
     el.ondblclick = () => openHero(s.heroes[+el.dataset.id]);
   });
   const towns = Gm.townsOf(VP());
   const ts = towns.map(x => `<button class="pf town ${x.id === ui.selTownId && ui.focus === 'town' ? 'sel' : ''}" data-id="${x.id}" title="${esc(x.name)} · click to select, double-click to open">
-      <img src="${townThumb(x)}" alt="${esc(x.name)}">${x.builtToday ? '' : '<span class="dot" title="Can build today"></span>'}<span class="lbl">${esc(x.name)}</span></button>`);
-  while (ts.length < rows) ts.push('<div class="pf empty" aria-hidden="true"></div>');
-  $('#town-list').innerHTML = ts.join('');
+      <img src="${townThumb(x)}" alt="${esc(x.name)}">${x.builtToday ? '<span class="bx" title="Already built today">✕</span>' : '<span class="dot" title="Can build today"></span>'}<span class="lbl">${esc(x.name)}</span></button>`);
+  const [tu, td] = arrows('townOff', ts.length);
+  $('#town-list').innerHTML = tu + win(ts, ui.townOff).join('') + td;
+  for (const id of ['#hero-list', '#town-list']) {
+    $(id).querySelectorAll('.ls-arrow').forEach(b => b.onclick = e => { e.stopPropagation(); ui[b.dataset.k] = (ui[b.dataset.k] || 0) + +b.dataset.d; updateSide(); });
+    $(id).onwheel = e => { e.preventDefault(); const k = id === '#hero-list' ? 'heroOff' : 'townOff'; ui[k] = (ui[k] || 0) + Math.sign(e.deltaY); updateSide(); };
+  }
   $('#town-list').querySelectorAll('.pf[data-id]').forEach(el => {
     el.onclick = () => selectTown(s.objects[+el.dataset.id]);
     el.ondblclick = () => openTown(s.objects[+el.dataset.id]);
@@ -949,6 +960,43 @@ function buildingPic(faction, id) {
   c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
   return (bpicCache[key] = c.toDataURL('image/webp', 0.85));
 }
+// large creature pictures (tools/creature_cards.py): cut from the packed sheet, else the small portrait
+let CARDS = null; const cardCache = {};
+const cardsReady = Promise.all([fetch('assets/ui/cards.json').then(r => r.json()), loadImage('assets/ui/cards.webp')]).then(([pos, im]) => (CARDS = { pos, im })).catch(() => null);
+function creaturePic(type) {
+  if (cardCache[type]) return cardCache[type];
+  const r = CARDS && CARDS.pos[type]; if (!r) return portrait(type);
+  const c = document.createElement('canvas'); c.width = r[2]; c.height = r[3];
+  c.getContext('2d').drawImage(CARDS.im, r[0], r[1], r[2], r[3], 0, 0, r[2], r[3]);
+  return (cardCache[type] = c.toDataURL('image/webp', 0.9));
+}
+// a piece of the town's own horizon (upper right of the empty landscape) to stand creatures against
+const skyCache = {};
+function townSky(faction) {
+  if (skyCache[faction]) return skyCache[faction];
+  const A = townArtLoaded[faction]; if (!A?.base) return '';
+  const B = A.base, x0 = B.width * 0.66, y0 = B.height * 0.04, w = B.width * 0.26, h = w * 0.95;
+  const c = document.createElement('canvas'); c.width = 420; c.height = Math.round(420 * h / w);
+  c.getContext('2d').drawImage(B, x0, y0, w, h, 0, 0, c.width, c.height);
+  return (skyCache[faction] = c.toDataURL('image/webp', 0.86));
+}
+// the building as it stands in the town: a crop of the town landscape around it, with the building drawn in place
+const bsceneCache = {};
+function buildingScene(faction, id) {
+  const key = faction + '/' + id; if (bsceneCache[key]) return bsceneCache[key];
+  const A = townArtLoaded[faction], im = A?.imgs[id], m = A?.meta[id];
+  if (!im || !m || !A.base) return buildingPic(faction, id);
+  const BW = A.meta.base?.w || A.base.width, BH = A.meta.base?.h || A.base.height, kb = A.base.width / BW;
+  const w = m.w || im.width, h = m.h || im.height, padX = w * 0.16, padT = h * 0.1, padB = h * 0.12;
+  let x0 = m.x - padX, y0 = m.y - padT, cw = w + 2 * padX, ch = h + padT + padB;
+  const asp = 1.45; if (cw / ch < asp) { const nw = ch * asp; x0 -= (nw - cw) / 2; cw = nw; } else { const nh = cw / asp; y0 -= (nh - ch) / 2; ch = nh; }
+  x0 = Math.max(0, Math.min(BW - cw, x0)); y0 = Math.max(0, Math.min(BH - ch, y0));
+  const c = document.createElement('canvas'), k = Math.min(1, 520 / cw); c.width = Math.round(cw * k); c.height = Math.round(ch * k);
+  const g = c.getContext('2d');
+  g.drawImage(A.base, x0 * kb, y0 * kb, cw * kb, ch * kb, 0, 0, c.width, c.height);
+  g.drawImage(im, (m.x - x0) * k, (m.y - y0) * k, w * k, h * k);
+  return (bsceneCache[key] = c.toDataURL('image/webp', 0.88));
+}
 function loadTownArt(faction) {
   if (!TOWN_ART_FACTIONS.includes(faction)) return Promise.resolve(null);
   if (!townArt[faction]) {
@@ -995,7 +1043,7 @@ function openTown(t) {
     document.addEventListener('keydown', onKey);
 
     async function rebuildScene() {
-      const art = await loadTownArt(t.faction);
+      const art = await loadTownArt(t.faction); await cardsReady;
       scene = art ? renderTownArt(t, art) : renderTownScene(t, Math.min(2, window.devicePixelRatio || 1));
       const box = root.querySelector('.tv-scene');
       box.style.aspectRatio = `${scene.w} / ${scene.h}`;
@@ -1119,15 +1167,16 @@ function openTown(t) {
     function fortWindow(p) {
       const us = D.FACTIONS[t.faction].units, art = TOWN_ART_FACTIONS.includes(t.faction);
       // a slice of the town's own landscape behind each building and creature (a different stretch for every tier)
-      const land = (i, k) => (art ? ` style="background-image:linear-gradient(180deg,rgba(10,8,6,.05),rgba(10,8,6,.55)),url(assets/town/${t.faction}/base.webp);background-size:auto,${k ? 340 : 260}% auto;background-position:0 0,${[8, 30, 52, 74, 94][i]}% ${k ? 62 : 48}%"` : '');
+      const sky = art ? townSky(t.faction) : '';
+      const land = (i, k) => (k && sky ? ` style="background-image:linear-gradient(180deg,rgba(10,8,6,0),rgba(10,8,6,.45)),url(${sky});background-size:cover;background-position:center"` : '');
       const stat = (k, label, v) => `<div class="fs"><img src="${statIcon(k)}" alt=""><span>${label}</span><b>${v}</b></div>`;
       const cards = us.map((u, i) => {
         const tier = i + 1, built = t.built['dw' + tier], bk = t.built['dw' + tier + 'u'] ? 'dw' + tier + 'u' : 'dw' + tier;
         const ty = Gm.recruitType(t, u), U = D.UNITS[ty];
         return `<button class="fcard2 ${built ? '' : 'locked'} ${fortPick === u ? 'sel' : ''}" data-act="fpick" data-u="${u}" ${built ? '' : 'disabled'} title="${built ? 'Click to recruit' : 'Not built yet'}">
-          <div class="fc-build"><b>${esc(U.name)}</b><div class="fc-pic"${land(i, 0)}>${art ? `<img src="${buildingPic(t.faction, bk)}" alt="">` : ''}</div>
+          <div class="fc-build"><b>${esc(U.name)}</b><div class="fc-pic"${land(i, 0)}>${art ? `<img src="${buildingScene(t.faction, bk)}" alt="">` : ''}</div>
             <small>${esc(D.buildingName(t.faction, bk))}</small><small class="avail">${built ? `Available: ${t.avail[u] || 0}` : 'Not built'}</small></div>
-          <div class="fc-unit"${land(i, 1)}><img src="${portrait(ty)}" alt="${esc(U.name)}"></div>
+          <div class="fc-unit"${land(i, 1)}><img src="${creaturePic(ty)}" alt="${esc(U.name)}"></div>
           <div class="fc-stats">${stat('atk', 'Attack', U.atk)}${stat('def', 'Defence', U.def)}${stat('dmg', 'Damage', `${U.min}–${U.max}`)}${stat('hp', 'Health', U.hp)}${stat('spd', 'Speed', U.spd)}${stat('grow', 'Growth', Math.floor(D.UNITS[u].growth * Gm.growthMult(t)))}</div></button>`;
       }).join('');
       const walls = `${t.built.castle ? 'Castle' : t.built.citadel ? 'Citadel' : 'Fort'}: attackers face walls and a gate${t.built.citadel ? ', a moat and a gun tower' : ''}${t.built.castle ? ', plus two flanking towers' : ''}. Weekly growth ×${Gm.growthMult(t).toFixed(1)}.`;
@@ -1259,7 +1308,7 @@ function openDwelling(t, u) {
         if (n == null || n > max) n = max;
         el.innerHTML = `
           <div class="dw-top">
-            ${art ? `<div class="dw-build"><img src="${buildingPic(t.faction, bk)}" alt=""></div>` : ''}
+            ${art ? `<div class="dw-build"><img src="${buildingScene(t.faction, bk)}" alt=""></div>` : ''}
             <button class="dw-unit" data-dw="info" title="Details"><img src="${portrait(ty)}" alt="${esc(U.name)}"></button>
             <div class="dw-stats"><b class="dw-name">${esc(U.name)}</b><small class="muted">Tier ${U.tier}${U.upgraded ? ' · upgraded' : ''}${U.big ? ' · large' : ''}</small>
               ${stat('atk', 'Attack', U.atk)}${stat('def', 'Defence', U.def)}${stat('dmg', 'Damage', `${U.min}–${U.max}`)}${stat('hp', 'Health', U.hp)}${stat('spd', 'Speed', U.spd)}${U.shots ? stat('atk', 'Shots', U.shots) : ''}</div>
@@ -1342,27 +1391,26 @@ function openRecruitment(t) {
   let pick = offers[0] || null;
   const rumour = RUMOURS[Math.floor(Math.random() * RUMOURS.length)];
   return modal({
-    title: 'Recruitment Office', cls: 'recruit', buttons: [],
+    title: 'Recruitment Office', cls: 'recruit metal', buttons: [],
     html: '<div id="rc"></div>',
     onMount: (wrap, close) => {
       const el = wrap.querySelector('#rc');
       const render = () => {
         const here = Gm.heroAt(t.x, t.y), full = Gm.heroesOf(VP()).length >= D.MAX_HEROES, p = G.s.players[VP()];
-        const block = here ? `${esc(here.name)} is stationed in the town. Move them out to hire another commander.` : full ? 'You already command the maximum of four commanders.' : !offers.length ? 'No commanders are waiting for hire.' : '';
+        const block = here ? `${esc(here.name)} is stationed in the town. Move them out to hire another commander.` : full ? `You already command the maximum of ${D.MAX_HEROES} commanders.` : !offers.length ? 'No commanders are waiting for hire.' : '';
         const def = pick && D.HERO_DEFS[pick], ret = pick && p.retreated.find(x => x.name === pick);
         const lvl = ret ? ret.level : 1, arts = ret ? D.equipped(ret).length + ret.backpack.length : 0;
         el.innerHTML = `
           <div class="rc-scene"><img src="assets/ui/recruit_scene.webp" alt=""></div>
           <div class="rc-rumour"><p>${esc(rumour)}</p></div>
           <h4>Commanders for hire</h4>
-          <div class="rc-row">
-            <div class="rc-faces">${offers.map(n => `<button class="rc-face ${n === pick ? 'on' : ''}" data-pick="${esc(n)}" title="${esc(n)}"><img src="${heroAvatar(n)}" alt=""></button>`).join('')}</div>
-            <div class="rc-price"><span>${resImg('auramite')}</span><b>${D.HIRE_COST.toLocaleString()}</b></div>
+          <div class="rc-row">${(() => { const face = n => (n ? `<button class="rc-face ${n === pick ? 'on' : ''}" data-pick="${esc(n)}" title="${esc(n)}"><img src="${heroAvatar(n)}" alt=""></button>` : '<span class="rc-face empty"></span>');
+            return `${face(offers[0])}<div class="rc-price"><span>${resImg('auramite')}</span><b>${D.HIRE_COST.toLocaleString()}</b></div>${face(offers[1])}`; })()}
           </div>
           <div class="rc-info">${def ? `<b>${esc(pick)}</b> is a level ${lvl} ${def.cls === 'magic' ? 'battle-mystic' : 'warlord'} with ${arts} artifact${arts === 1 ? '' : 's'}.
             <small>Specialty: ${esc(D.specText(pick))} Starts with ${esc(D.SKILLS[def.skill].name)} and ${esc(D.SPELLS[def.spell]?.name || '')}.</small>${def.bio ? `<p class="rc-bio">${esc(def.bio)}</p>` : ''}` : ''}
             ${block ? `<p class="warn">${esc(block)}</p>` : ''}</div>
-          <div class="rc-btns"><button class="btn primary" data-hire="1" ${pick && Gm.canHire(t) ? '' : 'disabled'}>Hire</button><button class="btn" data-close="1">Close</button></div>`;
+           <div class="rc-btns modal-btns"><button class="btn primary" data-hire="1" ${pick && Gm.canHire(t) ? '' : 'disabled'}>Hire</button><button class="btn" data-close="1">Close</button></div>`;
       };
       el.addEventListener('click', e => {
         const b = e.target.closest('button'); if (!b) return;
@@ -1781,7 +1829,7 @@ async function boot(data) {
 const hot = window.claude?.hot;
 hot?.snapshot?.(() => ({ save: G.s && !G.s.over ? JSON.stringify(G.s) : null }));
 if (hot?.ready) hot.ready(boot); else boot(hot?.data ?? {});
-window.__game = { G, Gm, ui };
+window.__game = { G, Gm, ui }; window.__updateSide = () => updateSide();
 
 // audio starts on the first click or key press (browser rule); every button clicks
 applyVolumes();

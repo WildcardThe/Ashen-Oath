@@ -914,7 +914,7 @@ async function visitSite0(h, o) {
     }
     case 'penal': {
       if (o.freed) { say('The cells of the stockade stand empty.'); return; }
-      if (heroesOf(h.owner).length >= MAX_HEROES) { say('You already command four commanders. Return when there is room.'); return; }
+      if (heroesOf(h.owner).length >= MAX_HEROES) { say(`You already command ${MAX_HEROES} commanders. Return when there is room.`); return; }
       const spot = freeTileNear(o.x, o.y);
       if (!spot) { say('There is no room outside the stockade gates.'); return; }
       o.freed = true;
