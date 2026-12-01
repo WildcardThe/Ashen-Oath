@@ -403,6 +403,15 @@ img.avatar { object-fit: cover; object-position: center top; background: #1a1210
 .bc2.today .pic img { filter: brightness(.75); }
 
 /* ---------- town popups (construction, fort) ---------- */
+.tv-pop.fort { position: fixed; inset: 3vh max(16px, calc(50vw - 860px)); max-height: none; z-index: 60; }
+.tv-pop.fort .tv-pop-body { display: flex; flex-direction: column; flex: 1; min-height: 0; } .tv-pop.fort .fort-grid { flex: 1; grid-auto-rows: 1fr; }
+.tv-pop.fort .fcard2 { grid-template-columns: 1.15fr 1.1fr minmax(170px, 0.9fr); min-height: 200px; }
+.tv-pop.fort .fc-build { justify-content: center; } .tv-pop.fort .fc-pic { flex: 1; height: auto; min-height: 130px; background-color: #120c0a; }
+.tv-pop.fort .fc-pic img { max-height: 92%; max-width: 92%; filter: drop-shadow(0 4px 6px rgba(0,0,0,.6)); }
+.tv-pop.fort .fc-unit { background-color: #1a1210; }
+.tv-pop.fort .fc-unit img { width: 92%; height: 92%; max-height: 260px; filter: drop-shadow(0 6px 8px rgba(0,0,0,.7)); }
+.tv-pop.fort .fc-stats { padding: 6px 12px; gap: 4px; } .tv-pop.fort .fs { font-size: 14px; }
+.tv-pop.fort .fc-build b { font-size: 15px; } .tv-pop.fort .fc-build small { font-size: 12.5px; }
 .townv { position: relative; }
 .tv-pop { position: absolute; inset: 10px 10px auto 10px; max-height: calc(100% - 20px); z-index: 5; display: flex; flex-direction: column;
   background: linear-gradient(180deg, #221c18, #15110e); border: 1px solid var(--brass); border-radius: 5px; box-shadow: 0 20px 60px rgba(0,0,0,.75); }
@@ -1070,6 +1079,21 @@ input.su-name:focus { box-shadow: inset 0 0 .8cqw rgba(255,200,100,.35); }
 #combat .cb-bottom > * { min-height: 0; }
 #combat #cb-status { min-height: 20px; }
 #combat .cb-btns { align-self: center; }
+
+/* metal frame of the chest window, stretched around any size of content (Kingdom, Help, Menu, turn handover) */
+.modal.metal { border: 44px solid transparent !important; border-image: url(assets/ui/guild/choice_plain.webp) 84 / 44px stretch !important; padding: 6px 14px 10px !important;
+  background: radial-gradient(ellipse at 50% 30%, #123a42, #08191d 75%) padding-box !important; border-radius: 0 !important; box-shadow: 0 24px 70px rgba(0,0,0,.8) !important; color: #e6dcc6; }
+.modal.metal::before, .modal.metal::after { content: none !important; }
+.modal.metal > h2 { background: url(assets/ui/panel/title_plate.webp) center / 100% 100% no-repeat; text-align: center; padding: 14px 40px 16px; margin: -4px auto 12px;
+  width: max-content; max-width: 92%; min-width: 55%; color: #f0d98e; font-size: 22px; text-shadow: 0 2px 3px #000; }
+.modal.metal .modal-btns { justify-content: center; }
+.modal.metal .modal-btns .btn { background: url(assets/ui/panel/btn_plate.webp) center / 100% 100% no-repeat; border: none; color: #f0d98e; min-width: 150px; padding: 12px 22px; font-family: var(--f-display); letter-spacing: .06em; text-shadow: 0 1px 2px #000; }
+.modal.metal .modal-btns .btn:hover, .modal.metal .modal-btns .btn:focus-visible { filter: brightness(1.25); }
+.modal.metal .modal-btns .btn.primary { color: #fff0b8; }
+.modal.metal h4 { color: #e4c57a; } .modal.metal .ktab th { color: #e4c57a; }
+.modal.metal.menu .modal-btns { flex-direction: column; align-items: center; }
+.modal.metal.menu .modal-btns .btn { width: 280px; }
+.modal.metal.handover .ho h2 { color: #f0d98e; }
 </style>
 
 <div id="app">

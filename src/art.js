@@ -1227,27 +1227,42 @@ function riverPoints(pts, TS) {
 }
 function drawRivers(g, s, TS) {
   if (!AS || !s.rivers) return;
+  const stripOf = b => (AS.riverStrips && AS.riverStrips[b]) || AS.riverStrip;
   for (const rv of s.rivers) {
-    // the river of the biome most of its course runs through (frozen, oil, sea channel, energy, magma, acid)
-    const cnt = {}; for (const [x, y] of rv.pts) { const b = biomeOf(s.tiles[y * s.W + x]); cnt[b] = (cnt[b] || 0) + 1; }
-    const bio = Object.keys(cnt).sort((a, b) => cnt[b] - cnt[a])[0];
-    const strip = (AS.riverStrips && AS.riverStrips[bio]) || AS.riverStrip; if (!strip) continue;
-    const SW = strip.width, SH = strip.height / 2;          // doubled strip: any start row has a full slice below it
-    const width = TS * 1.2, k = width / SW, step = 2, sliceH = step * 1.6;
-    const p = riverPoints(rv.pts, TS); let dist = 0;
+    // each stretch takes the river of the ground it runs through (majority over a few tiles, so it does not flicker);
+    // where the ground changes the two rivers blend over a short distance
+    const tb = rv.pts.map(([x, y]) => { const T = s.tiles[y * s.W + x]; return BIOME[T.t === 4 || T.t === 5 ? T.g : T.t] || biomeOf(T); });
+    const seg = tb.map((_, i) => { const c = {}; for (let j = Math.max(0, i - 2); j <= Math.min(tb.length - 1, i + 2); j++) c[tb[j]] = (c[tb[j]] || 0) + (j === i ? 1.5 : 1);
+      return Object.keys(c).sort((a, b) => c[b] - c[a])[0]; });
+    const p = riverPoints(rv.pts, TS);
+    const bioAt = ([x, y]) => { let bi = 0, bd = Infinity; rv.pts.forEach(([tx, ty], i) => { const d = (tx * TS + TS / 2 - x) ** 2 + (ty * TS + TS / 2 - y) ** 2; if (d < bd) { bd = d; bi = i; } }); return seg[bi]; };
+    const pb = p.map(bioAt);
+    // distance along the river of every point, and where the biome changes
+    const dAt = [0]; for (let i = 1; i < p.length; i++) dAt.push(dAt[i - 1] + Math.hypot(p[i][0] - p[i - 1][0], p[i][1] - p[i - 1][1]));
+    const changes = []; for (let i = 1; i < p.length; i++) if (pb[i] !== pb[i - 1]) changes.push({ d: (dAt[i] + dAt[i - 1]) / 2, a: pb[i - 1], b: pb[i] });
+    const BLEND = TS * 0.6;
+    const width = TS * 1.2, step = 2, sliceH = step * 1.6;
+    const slice = (strip, x, y, ang, dist, alpha) => {
+      if (!strip || alpha <= 0) return;
+      const SW = strip.width, SH = strip.height / 2, k = width / SW, v = (dist / k) % SH;
+      g.save(); g.globalAlpha = alpha; g.translate(x, y); g.rotate(ang);
+      g.drawImage(strip, 0, v, SW, sliceH / k, -width / 2, -sliceH / 2, width, sliceH);
+      g.restore();
+    };
     for (let i = 0; i < p.length - 1; i++) {
       const [x0, y0] = p[i], [x1, y1] = p[i + 1];
-      const seg = Math.hypot(x1 - x0, y1 - y0); if (!seg) continue;
-      const n = Math.max(1, Math.ceil(seg / step)), ang = Math.atan2(-(x1 - x0), y1 - y0);
+      const len = Math.hypot(x1 - x0, y1 - y0); if (!len) continue;
+      const n = Math.max(1, Math.ceil(len / step)), ang = Math.atan2(-(x1 - x0), y1 - y0);
       for (let j = 0; j < n; j++) {
-        const t = j / n, x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t;
-        const v = ((dist + seg * t) / k) % SH;
-        g.save(); g.translate(x, y); g.rotate(ang);
-        g.drawImage(strip, 0, v, SW, sliceH / k, -width / 2, -sliceH / 2, width, sliceH);
-        g.restore();
+        const t = j / n, x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t, d = dAt[i] + len * t;
+        let near = null; for (const c of changes) if (Math.abs(d - c.d) < BLEND && (!near || Math.abs(d - c.d) < Math.abs(d - near.d))) near = c;
+        if (near) {
+          const f = Math.min(1, Math.max(0, (d - near.d) / (2 * BLEND) + 0.5));
+          slice(stripOf(near.a), x, y, ang, d, 1); slice(stripOf(near.b), x, y, ang, d, f);
+        } else slice(stripOf(pb[i]), x, y, ang, d, 1);
       }
-      dist += seg;
     }
+    const bio = pb[pb.length - 1];
     const pond = sprite(`tz_${bio}_lake`) || sprite('pond_' + (1 + (rv.pts.length % 3)));
     if (pond && rv.pond) { const w = TS * 1.9, h = pond.height * w / pond.width; g.drawImage(pond, (rv.pond[0] + 0.5) * TS - w / 2, (rv.pond[1] + 0.5) * TS - h / 2, w, h); }
   }

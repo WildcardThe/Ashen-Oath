@@ -72,7 +72,7 @@ TOWNS = {
         },
     },
     'thorn': {'src': 'thorn_town', 'mirror': ['dw2', 'dw2u', 'hall1', 'hall2', 'hall3', 'tavern'], 'grey_gaps': True, 'haze': (90, 70, 120), 'warm': (0.97, 0.97, 1.04), 'spots': {}},
-    'silver': {'src': 'silver_town', 'mirror': ['hall2', 'dw3', 'dw4', 'dw2', 'dw5', 'mg5', 'hall3', 'tavern', 'dw2u', 'market', 'dw3u', 'dw5u', 'dw4u', 'depot', 'dw1u'], 'haze': (150, 160, 175), 'warm': (0.98, 1.0, 1.03), 'spots': {}},
+    'silver': {'src': 'silver_town', 'flood': True, 'mirror': ['hall2', 'dw3', 'dw4', 'dw2', 'dw5', 'mg5', 'hall3', 'tavern', 'dw2u', 'market', 'dw3u', 'dw5u', 'dw4u', 'depot', 'dw1u'], 'haze': (150, 160, 175), 'warm': (0.98, 1.0, 1.03), 'spots': {}},
     'brood': {'src': 'brood_town', 'mirror': ['depot', 'tavern'], 'grey_gaps': True, 'haze': (150, 110, 70), 'warm': (1.02, 0.99, 0.94), 'spots': {}},
     'hollow': {
         'src': 'hollow_forge2', 'grey_gaps': True, 'unblend': {'mg5': 0.42, 'market': 0.5}, 'haze': (120, 60, 50), 'warm': (1.03, 0.97, 0.92),
@@ -197,6 +197,25 @@ def unblend_grey(rgba, srgb, med, frac, lo=8, hi=46):
     return out.astype(np.uint8)
 
 
+def flood_cut(srgb):
+    """background = flat sheet grey connected to the picture border (marble and steel stay: they are textured)"""
+    from scipy import ndimage
+    c = srgb.astype(np.float32)
+    border = np.concatenate([c[:4].reshape(-1, 3), c[-4:].reshape(-1, 3), c[:, :4].reshape(-1, 3), c[:, -4:].reshape(-1, 3)])
+    med = np.median(border, 0); d = np.sqrt(((c - med) ** 2).sum(2)); lum = c.mean(2)
+    sd = np.sqrt(np.maximum(ndimage.uniform_filter(lum ** 2, 5) - ndimage.uniform_filter(lum, 5) ** 2, 0))
+    flat = (d < 14) & (sd < 3.5)
+    lab, _ = ndimage.label(flat); edge = np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))
+    bg = np.isin(lab, edge[edge > 0])
+    bg = ndimage.binary_opening(bg, iterations=1)
+    fg = ndimage.binary_fill_holes(~bg)
+    lab2, n = ndimage.label(fg)
+    if n > 1:
+        sz = ndimage.sum(fg, lab2, range(1, n + 1)); fg = np.isin(lab2, [i + 1 for i, z in enumerate(sz) if z > sz.max() * 0.02])
+    al = ndimage.gaussian_filter(fg.astype(np.float32), 0.8)
+    return np.dstack([srgb, (al * 255).astype(np.uint8)])
+
+
 def main():
     fac = sys.argv[1]; T = dict(TOWNS[fac])
     SRC = os.path.join(ROOT, 'assets', 'source', T.get('src', fac)); OUT = os.path.join(ROOT, 'assets', 'town', fac)
@@ -227,7 +246,9 @@ def main():
         if not os.path.exists(os.path.join(SRC, src + '.jpg')): src = T['fallback'][src]
         srgb = np.asarray(Image.open(os.path.join(SRC, src + '.jpg')).convert('RGB'))
         if key in T.get('mirror', ()): srgb = srgb[:, ::-1].copy()
-        if T.get('checker'):
+        if T.get('flood'):
+            rgba = feather_ground(flood_cut(srgb))
+        elif T.get('checker'):
             from checker_cut import cut as ccut
             rgba = feather_ground(fill_holes(ccut(os.path.join(SRC, src + '.jpg')), srgb))
         else:

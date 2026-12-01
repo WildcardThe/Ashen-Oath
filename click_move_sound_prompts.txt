@@ -1,0 +1,79 @@
+ASHEN OATH — PROMPTS: INTERFACE CLICK SOUNDS AND COMMANDER MOVEMENT ON THE MAP
+==============================================================================
+
+For sound-effect generators (ElevenLabs Sound Effects, Stable Audio, AudioGen...). Make each one as its own file,
+mono or stereo, 44.1 kHz, mp3 or wav. Name the file with the code in [brackets]. If a generator gives you several
+takes, send the 2-3 best of each: the game picks one at random each time, so a few takes keep it from sounding repetitive.
+
+General rules for all of them
+ - Dry and close: no music, no voices, no long echo or reverb tail, no ambience under it.
+ - Starts instantly (no silence before the sound) and ends cleanly (silence after, no fade-in).
+ - Dark sci-fi gothic feel: brass, iron, servo-mechanisms, not cartoon or modern UI beeps.
+
+
+PART 1 — INTERFACE CLICKS (played on every button press)
+--------------------------------------------------------
+Length: 0.08 to 0.25 seconds. They play hundreds of times, so they must be short, soft and pleasant, never sharp or loud.
+
+[ui_click]   — every ordinary button
+A short satisfying mechanical click of a heavy brass toggle switch snapping into place, crisp but soft, a tiny metallic
+ring at the end, warm low-mid tone, very short, dry, no reverb, 0.12 seconds.
+
+[ui_confirm]   — OK / Begin turn / Recruit / Build
+A satisfying deep brass latch locking shut with a soft low thunk and a tiny ratchet click on top, solid and rewarding,
+dry, no reverb, 0.25 seconds.
+
+[ui_cancel]   — Close / Cancel / Back
+A soft muted click of a heavy iron switch released, slightly lower and duller than a normal click, short gentle
+release, dry, no reverb, 0.12 seconds.
+
+[ui_hover]   — (optional) mouse moving onto a button
+A very faint tiny tick of a small brass gear, barely audible, extremely short, dry, 0.05 seconds.
+
+[ui_page]   — (optional) opening a window (town, kingdom, spellbook)
+A short heavy iron shutter sliding open with a servo whir and a soft mechanical clunk at the end, dry, 0.4 seconds.
+
+
+PART 2 — COMMANDER MOVING ON THE ADVENTURE MAP
+----------------------------------------------
+Played once for every tile a commander moves, so each file is ONE step or one short burst of movement:
+0.3 to 0.5 seconds, the same loudness from start to end, no beginning or ending swell. They will be heard many times
+in a row, so keep them soft, low and not tiring. Seen from a distance, like on a strategy map.
+
+[move_tracks]   — tanks, crawlers and tracked war-chariots
+A heavy tracked war vehicle rolling a short distance: deep engine rumble, clanking steel tracks grinding over gravel,
+one rhythmic track-link clatter, heard from a short distance, dry, 0.45 seconds.
+
+[move_wheels]   — trucks and wheeled carriers
+A big armoured truck rolling a short distance on rough ground: low diesel engine growl, tyres crunching over gravel and
+small stones, a rattle of loose metal plates, dry, 0.4 seconds.
+
+[move_hover]   — anti-grav skiffs, barges, floating thrones and discs
+A sleek anti-gravity skiff gliding a short distance: a smooth low humming drone with a soft airy whoosh passing by and a
+faint electric shimmer, no engine roar, dry, 0.45 seconds.
+
+[move_walker]   — mechanical spider-walkers and legged machines
+A mechanical legged walker taking two heavy steps: hydraulic hiss, metal feet clanking down on stone, servo whine
+between the steps, dry, 0.45 seconds.
+
+[move_beast]   — riders on war-beasts (boar, wolf, warhorse, bull)
+A large armoured war-beast taking two heavy trotting steps on rough ground: thudding hooves or paws, jingling armour
+barding and chains, a short snort, dry, 0.4 seconds.
+
+[move_march]   — commanders on foot, flying saints, everything else
+Two heavy armoured boots marching on gravel: crunchy steps, a clink of armour plates and a soft creak of leather, dry,
+0.4 seconds.
+
+[move_wings]   — (optional) winged and flying commanders
+Two strong beats of large feathered wings in flight with a soft rush of air, dry, 0.45 seconds.
+
+Which commander uses which (for reference, no need to put this in the prompts):
+ tracks  — Valerian, Abaddor, Vharkul, Skaldi, Aurelian, Patriarch, Ysolde's shrine crawler, Velaun's grav-tank (hover)
+ wheels  — Grotskar, Dagon
+ hover   — Veshara, Halveth, Ahzrel, Ezrakh, Maela, Sennkahet, Velaun
+ walker  — Orrin, Orumesh, Morvagh
+ beast   — Hrodmar, Skargul, Khorvax, Cassian
+ march   — Kalgarax, Ylva and any commander without a vehicle
+ wings   — Seraphine
+
+—— end of file ——

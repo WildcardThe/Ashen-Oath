@@ -85,7 +85,7 @@ async function loadAssets() {
   }
   // one river strip per biome, doubled so any start row has a full slice below it
   const riverStrips = {};
-  for (const [k, n] of ['snow', 'scrap', 'shale', 'glass', 'ash', 'rust'].map(b => [b, 'river_' + b])) {
+  for (const [k, n] of ['snow', 'scrap', 'shale', 'glass', 'ash', 'rust', 'thorn', 'silver', 'brood'].map(b => [b, 'river_' + b])) {
     const im = spr[n]; if (!im) continue;
     const c = document.createElement('canvas'); c.width = im.width; c.height = im.height * 2;
     const cg = c.getContext('2d'); cg.drawImage(im, 0, 0); cg.drawImage(im, 0, im.height); riverStrips[k] = c;
@@ -531,20 +531,23 @@ function drawPath(g) {
     cum = st.total;
     const cx = st.x * TS + TS / 2, cy = st.y * TS + TS / 2;
     const ok = cum <= h.mp; const last = i === ui.path.length - 1;
-    g.fillStyle = ok ? '#8fd16a' : '#d8574a'; g.strokeStyle = 'rgba(0,0,0,0.7)'; g.lineWidth = 1.5;
+    const col = ok ? '#7dff4e' : '#ff3b2e';
+    g.fillStyle = col; g.strokeStyle = 'rgba(0,0,0,0.9)'; g.lineWidth = 2.2; g.shadowColor = ok ? 'rgba(120,255,80,0.85)' : 'rgba(255,60,40,0.8)'; g.shadowBlur = 8;
     if (last) {
       const o = Gm.objAt(st.x, st.y), other = Gm.heroAt(st.x, st.y);
       const hostile = (o && (o.type === 'monster' || (o.type === 'town' && Gm.isEnemy(o.owner, VP())))) || (other && Gm.isEnemy(other.owner, VP()));
       if (hostile) {
-        g.strokeStyle = ok ? '#8fd16a' : '#d8574a'; g.lineWidth = 3;
-        g.beginPath(); g.moveTo(cx - 8, cy - 8); g.lineTo(cx + 8, cy + 8); g.moveTo(cx + 8, cy - 8); g.lineTo(cx - 8, cy + 8); g.stroke();
-      } else { g.beginPath(); g.arc(cx, cy, 7, 0, Math.PI * 2); g.fill(); g.stroke(); }
+        g.strokeStyle = 'rgba(0,0,0,0.9)'; g.lineWidth = 7;
+        g.beginPath(); g.moveTo(cx - 11, cy - 11); g.lineTo(cx + 11, cy + 11); g.moveTo(cx + 11, cy - 11); g.lineTo(cx - 11, cy + 11); g.stroke();
+        g.strokeStyle = col; g.lineWidth = 4; g.stroke();
+      } else { g.beginPath(); g.arc(cx, cy, 10, 0, Math.PI * 2); g.fill(); g.stroke(); }
     } else {
       const nx = ui.path[i + 1], a = Math.atan2(nx.y - st.y, nx.x - st.x);
       g.save(); g.translate(cx, cy); g.rotate(a);
-      g.beginPath(); g.moveTo(7, 0); g.lineTo(-4, -5); g.lineTo(-2, 0); g.lineTo(-4, 5); g.closePath(); g.fill(); g.stroke(); g.restore();
+      g.beginPath(); g.moveTo(11, 0); g.lineTo(-6, -8); g.lineTo(-2, 0); g.lineTo(-6, 8); g.closePath(); g.fill(); g.stroke(); g.restore();
     }
   });
+  g.shadowBlur = 0; g.shadowColor = 'transparent';
 }
 
 function drawAsh(g, w, h, dt) {
@@ -644,22 +647,31 @@ function threat(h, o) {
 
 function setupMapInput() {
   const cv = view(), tip = $('#tip');
-  cv.addEventListener('pointerdown', e => { ui.drag = { x: e.clientX, y: e.clientY, cx: ui.cam.x, cy: ui.cam.y, moved: false, id: e.pointerId }; });
+  // right mouse button = information: hold it over anything to read about it; it never moves or selects
+  const showTip = e => {
+    const t = tileFromEvent(e); ui.hover = t;
+    if (!t) { tip.hidden = true; return; }
+    tip.innerHTML = describeTile(t.x, t.y); tip.hidden = false;
+    const vw = cv.clientWidth; const left = t.sx + 18 + 260 > vw ? t.sx - 268 : t.sx + 18;
+    tip.style.left = `${Math.max(4, left)}px`; tip.style.top = `${Math.max(4, t.sy + 14)}px`;
+  };
+  cv.addEventListener('contextmenu', e => e.preventDefault());
+  cv.addEventListener('pointerdown', e => {
+    if (e.button === 2) { ui.info = true; showTip(e); return; }
+    ui.drag = { x: e.clientX, y: e.clientY, cx: ui.cam.x, cy: ui.cam.y, moved: false, id: e.pointerId };
+  });
   cv.addEventListener('pointermove', e => {
-    if (ui.drag && (e.buttons || e.pointerType === 'touch')) {
+    if (ui.info && e.pointerType !== 'touch') { if (e.buttons & 2) { showTip(e); return; } ui.info = false; tip.hidden = true; }
+    if (ui.drag && (e.buttons & 1 || e.pointerType === 'touch')) {
       const dx = e.clientX - ui.drag.x, dy = e.clientY - ui.drag.y;
       if (Math.abs(dx) + Math.abs(dy) > 6) ui.drag.moved = true;
       if (ui.drag.moved) { ui.cam.x = ui.drag.cx - dx; ui.cam.y = ui.drag.cy - dy; clampCam(); tip.hidden = true; return; }
     }
-    const t = tileFromEvent(e); ui.hover = t;
-    if (t && e.pointerType !== 'touch') {
-      tip.innerHTML = describeTile(t.x, t.y); tip.hidden = false;
-      const vw = cv.clientWidth; const left = t.sx + 18 + 260 > vw ? t.sx - 268 : t.sx + 18;
-      tip.style.left = `${Math.max(4, left)}px`; tip.style.top = `${Math.max(4, t.sy + 14)}px`;
-    } else tip.hidden = true;
+    ui.hover = tileFromEvent(e);
   });
-  cv.addEventListener('pointerleave', () => { ui.hover = null; tip.hidden = true; });
+  cv.addEventListener('pointerleave', () => { ui.hover = null; ui.info = false; tip.hidden = true; });
   cv.addEventListener('pointerup', e => {
+    if (e.button === 2) { ui.info = false; tip.hidden = true; return; }
     const d = ui.drag; ui.drag = null;
     if (d && d.moved) return;
     const t = tileFromEvent(e); if (t) onMapClick(t.x, t.y);
@@ -1106,14 +1118,16 @@ function openTown(t) {
     }
     function fortWindow(p) {
       const us = D.FACTIONS[t.faction].units, art = TOWN_ART_FACTIONS.includes(t.faction);
+      // a slice of the town's own landscape behind each building and creature (a different stretch for every tier)
+      const land = (i, k) => (art ? ` style="background-image:linear-gradient(180deg,rgba(10,8,6,.05),rgba(10,8,6,.55)),url(assets/town/${t.faction}/base.webp);background-size:auto,${k ? 340 : 260}% auto;background-position:0 0,${[8, 30, 52, 74, 94][i]}% ${k ? 62 : 48}%"` : '');
       const stat = (k, label, v) => `<div class="fs"><img src="${statIcon(k)}" alt=""><span>${label}</span><b>${v}</b></div>`;
       const cards = us.map((u, i) => {
         const tier = i + 1, built = t.built['dw' + tier], bk = t.built['dw' + tier + 'u'] ? 'dw' + tier + 'u' : 'dw' + tier;
         const ty = Gm.recruitType(t, u), U = D.UNITS[ty];
         return `<button class="fcard2 ${built ? '' : 'locked'} ${fortPick === u ? 'sel' : ''}" data-act="fpick" data-u="${u}" ${built ? '' : 'disabled'} title="${built ? 'Click to recruit' : 'Not built yet'}">
-          <div class="fc-build"><b>${esc(U.name)}</b><div class="fc-pic">${art ? `<img src="${buildingPic(t.faction, bk)}" alt="">` : ''}</div>
+          <div class="fc-build"><b>${esc(U.name)}</b><div class="fc-pic"${land(i, 0)}>${art ? `<img src="${buildingPic(t.faction, bk)}" alt="">` : ''}</div>
             <small>${esc(D.buildingName(t.faction, bk))}</small><small class="avail">${built ? `Available: ${t.avail[u] || 0}` : 'Not built'}</small></div>
-          <div class="fc-unit"><img src="${portrait(ty)}" alt="${esc(U.name)}"></div>
+          <div class="fc-unit"${land(i, 1)}><img src="${portrait(ty)}" alt="${esc(U.name)}"></div>
           <div class="fc-stats">${stat('atk', 'Attack', U.atk)}${stat('def', 'Defence', U.def)}${stat('dmg', 'Damage', `${U.min}–${U.max}`)}${stat('hp', 'Health', U.hp)}${stat('spd', 'Speed', U.spd)}${stat('grow', 'Growth', Math.floor(D.UNITS[u].growth * Gm.growthMult(t)))}</div></button>`;
       }).join('');
       const walls = `${t.built.castle ? 'Castle' : t.built.citadel ? 'Citadel' : 'Fort'}: attackers face walls and a gate${t.built.citadel ? ', a moat and a gun tower' : ''}${t.built.castle ? ', plus two flanking towers' : ''}. Weekly growth ×${Gm.growthMult(t).toFixed(1)}.`;
@@ -1603,7 +1617,7 @@ io.riteShrine = async (h, sp, title, text, learned) => {
   const S = D.SPELLS[sp];
   return modal({ title: '', cls: 'choicebox', buttons: [{ label: 'OK', value: true, primary: true, cancel: true }],
     html: `<div class="cb-frame single"><h3 class="cb-t">${esc(title)}</h3>
-      <p class="cb-txt">${esc(text)} <span class="muted">(${D.SCHOOLS[S.school]} rite, level ${S.level})</span></p>
+      <div class="cb-txt"><span>${esc(text)} <span class="muted" style="white-space:nowrap">(${D.SCHOOLS[S.school]} rite, level ${S.level})</span></span></div>
       <div class="cb-pic c ${learned ? '' : 'locked'}" title="${esc(D.spellDesc(h, sp))}">${T.riteIcon(sp, S.school)}</div>
       <span class="cb-val c">${esc(S.name)}</span>
       <button class="cb-ok" data-v="ok">✔</button></div>`,
@@ -1632,7 +1646,7 @@ io.turnStart = async () => {
     // hand the computer over: the map stays hidden until the next player is ready
     const p = s.players[VP()];
     ui.lastViewer = VP(); ui.selId = null; ui.selTownId = Gm.townsOf(VP())[0]?.id ?? null; ui.path = null; ui.target = null; ui.fogDirty = true;
-    await modal({ cls: 'handover', title: '', html: `<div class="ho"><i style="background:${p.color}"></i><h2>${esc(p.name)}</h2><p>Day ${s.day} · your turn</p><p class="muted">The other players should look away.</p></div>`,
+    await modal({ cls: 'handover metal', title: '', html: `<div class="ho"><i style="background:${p.color}"></i><h2>${esc(p.name)}</h2><p>Day ${s.day} · your turn</p><p class="muted">The other players should look away.</p></div>`,
       buttons: [{ label: 'Begin turn', value: true, primary: true, esc: false }] });
     for (const m of (p.inbox || []).splice(0)) toast(m);
   }
@@ -1668,7 +1682,7 @@ function showKingdom() {
   }).join('');
   const heroes = Gm.heroesOf(VP()).map(h => `<tr><td><button class="link" data-hero="${h.id}">${esc(h.name)}</button>${h.sleep ? ' <small class="muted">(resting)</small>' : ''}</td><td>${h.level}</td><td>${Math.round(Gm.armyStrength(h.army, h)).toLocaleString()}</td><td>${h.mp} / ${D.maxMp(h)}</td><td>${h.mana} / ${D.maxMana(h)}</td></tr>`).join('');
   return modal({
-    title: 'Kingdom overview', cls: 'wide-ish kingdom',
+    title: 'Kingdom overview', cls: 'wide-ish kingdom metal',
     html: `<h4>Daily income</h4><div class="costs">${D.RES.map(r => `<span class="cost">${resImg(r)}+${inc[r].toLocaleString()}</span>`).join('')}</div>
       <h4>Mines</h4><div class="costs">${D.RES.map(r => `<span class="cost">${resImg(r)}${mines[r] || 0}</span>`).join('')}</div>
       <h4>Towns</h4><table class="ktab"><tr><th>Town</th><th>Income</th><th>Buildings</th><th>Ready to recruit</th><th>Visitor</th></tr>${towns}</table>
@@ -1685,9 +1699,10 @@ function showKingdom() {
 // ---------------- menu ----------------
 function showHelp() {
   return modal({
-    title: 'How to play', cls: 'wide-ish',
+    title: 'How to play', cls: 'wide-ish metal',
     html: `<div class="help">
       <p><b>Goal.</b> Take every enemy town and defeat every enemy commander. You lose if you have no towns and no commanders left.</p>
+      <p><b>Information.</b> Hold the right mouse button over anything on the map or the battlefield to read about it; release it to close the note. Right-clicking never moves or attacks.</p>
       <p><b>Map.</b> Click a tile to plot a route, then click it again (or press Space) to march. Green arrows are reachable today, red ones are not. Walking next to wild creatures starts a fight. Drag or use WASD / arrow keys to pan.</p>
       <p><b>Resources.</b> Claim mines by visiting them. Pick up piles and supply caches. Towns pay auramite every day. Each faction needs two rare materials for its elite troops: the Concord uses plasteel and psy-reactive crystals, the Host uses blackstone and wraithbone.</p>
       <p><b>Towns.</b> Build one structure per day. Troops muster every week. Recruit into the garrison or the visiting commander's army.</p>
@@ -1710,7 +1725,7 @@ async function showDisplay() {
 }
 async function showMenu() {
   const v = await modal({
-    title: 'Command menu',
+    title: 'Command menu', cls: 'metal menu',
     buttons: [
       { label: 'Save game', value: 'save', primary: true }, { label: 'Load game', value: 'load' }, { label: 'Options', value: 'options' },
       ...(window.ashenDisplay ? [{ label: 'Display', value: 'display' }] : []),

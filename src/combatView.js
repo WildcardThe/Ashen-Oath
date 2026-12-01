@@ -744,7 +744,9 @@ export function runCombatView(b, humanSideArg, opts) {
       return { type: 'none', target: tgt };
     }
     function local(e) { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
-    function onMove(e) { V.mouse = local(e); V.intent = computeIntent(); hud(); showInfo(V.intent?.target); }
+    function onMove(e) { V.mouse = local(e); V.intent = computeIntent(); hud(); showInfo(e.buttons & 2 ? stackUnder() : null); }
+    // right mouse button held over a creature shows its card; it never acts
+    function stackUnder() { const hx = V.mouse && hexAt(V.mouse.x, V.mouse.y); return hx ? C.stackAt(b, hx.c, hx.r) : null; }
     function onClick(e) {
       V.mouse = local(e); V.intent = computeIntent();
       const it = V.intent; const act = b.stacks[b.active];
@@ -760,6 +762,9 @@ export function runCombatView(b, humanSideArg, opts) {
     function submit(ev) { const p = V.pending; V.pending = null; V.intent = null; V.retreatArm = false; p(ev); }
     cv.addEventListener('pointermove', onMove);
     cv.addEventListener('click', onClick);
+    cv.addEventListener('contextmenu', e => e.preventDefault());
+    cv.addEventListener('pointerdown', e => { if (e.button === 2) { V.mouse = local(e); V.intent = computeIntent(); showInfo(stackUnder()); } });
+    cv.addEventListener('pointerup', e => { if (e.button === 2) showInfo(null); });
     cv.addEventListener('pointerleave', () => { V.mouse = null; V.intent = null; showInfo(null); hud(); });
 
     const btn = id => $(id);
