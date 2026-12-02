@@ -1,0 +1,6 @@
+{
+  "appId": "com.ashenoath.game",
+  "appName": "Ashen Oath",
+  "webDir": "www",
+  "android": { "backgroundColor": "#0d0b0a", "allowMixedContent": false, "captureInput": true, "webContentsDebuggingEnabled": false }
+}

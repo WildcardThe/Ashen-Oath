@@ -1,4 +1,4 @@
-# Builds the Windows installer from this repository and publishes it as a new numbered release.
+# Builds the Windows installer and the Android app from this repository and publishes them as a new numbered release.
 # Runs on every push to main that touches the game, and on demand (Actions tab > Build installer > Run workflow).
 name: Build installer
 
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['index.html', 'src/**', 'assets/**', 'pc/**', '.github/workflows/release.yml']
+    paths: ['index.html', 'src/**', 'assets/**', 'pc/**', 'android/**', '.github/workflows/release.yml']
 
 permissions:
   contents: write
@@ -36,4 +36,55 @@ jobs:
 
           1. Download **AshenOath-Setup.exe** below and run it.
           2. If Windows shows \"Windows protected your PC\", click **More info**, then **Run anyway** (the installer is not code-signed).
-          3. It installs for your user only, starts in full screen (Menu > Display or F11 to change) and plays offline."
+          3. It installs for your user only, starts in full screen (Menu > Display or F11 to change) and plays offline.
+
+          **Android** (phones and tablets, Android 7 or newer; the app is added to this release a few minutes later)
+          1. On the phone, open this page and download **AshenOath.apk**.
+          2. Open the downloaded file. If Android asks, allow your browser or file manager to install unknown apps.
+          3. It plays offline in landscape. Hold a finger on anything to read about it (like holding the right mouse button)."
+
+  android:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Stage the game for phones
+        run: pip install -q pillow && python3 android/build_web.py
+      - name: Create the Android project
+        working-directory: android
+        run: |
+          npm install --no-audit --no-fund
+          npx cap add android
+          python3 customize.py "$GITHUB_RUN_NUMBER"
+          npx cap sync android
+      - name: Build the app
+        working-directory: android/android
+        run: ./gradlew assembleRelease --no-daemon --stacktrace
+      - name: Sign the app
+        env:
+          KS_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          KS_PASS: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          if [ -n "$KS_B64" ]; then
+            echo "$KS_B64" | tr -d ' \n' | base64 -d > ks.jks; PASS="$KS_PASS"
+          else
+            # no saved key yet: a one-off key (a later build cannot install over this one without uninstalling it first)
+            PASS=temporary-key; keytool -genkeypair -keystore ks.jks -alias ashen -keyalg RSA -keysize 2048 -validity 10000 -storepass "$PASS" -keypass "$PASS" -dname "CN=Ashen Oath"
+            echo "::warning::No ANDROID_KEYSTORE_B64 secret: signed with a temporary key."
+          fi
+          "$BT/zipalign" -p -f 4 android/android/app/build/outputs/apk/release/app-release-unsigned.apk aligned.apk
+          "$BT/apksigner" sign --ks ks.jks --ks-key-alias ashen --ks-pass "pass:$PASS" --key-pass "pass:$PASS" --out AshenOath.apk aligned.apk
+          "$BT/apksigner" verify AshenOath.apk && ls -la AshenOath.apk
+          rm -f ks.jks
+      - name: Attach to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "build-${GITHUB_RUN_NUMBER}" AshenOath.apk --clobber

@@ -13,6 +13,20 @@ import Audio from './audio.js';
 const { G, io } = Gm;
 const $ = s => document.querySelector(s);
 const TS = 48;
+// Phones and tablets: the whole interface is laid out for a screen about 760 pixels tall and scaled down to fit
+// (CSS zoom), so the panels keep their proportions; pointer positions are divided by the zoom where the map needs them.
+const MOBILE = /Android|iPhone|iPad|Mobile/i.test(navigator.userAgent) || window.__ASHEN_MOBILE === true;
+let UIZ = 1;
+function applyZoom() {
+  if (!MOBILE) return;
+  UIZ = Math.min(1, Math.max(0.35, window.innerHeight / 760));
+  document.documentElement.style.zoom = String(UIZ); document.documentElement.classList.add('mobile');
+  // viewport units are zoomed too: give the page units measured in its own (zoomed) pixels instead
+  document.documentElement.style.setProperty('--vw', `${window.innerWidth / 100 / UIZ}px`);
+  document.documentElement.style.setProperty('--vh', `${window.innerHeight / 100 / UIZ}px`);
+}
+applyZoom(); window.addEventListener('resize', applyZoom);
+const pxr = () => (window.devicePixelRatio || 1) * UIZ;   // device pixels per layout pixel
 const SAVE_KEY = 'ashen-oath-save-v3';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -63,17 +77,28 @@ const costHtml = (cost, n = 1) => Object.entries(cost).filter(([, v]) => v > 0).
 const loadImage = src => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error('Could not load ' + src)); im.src = src; });
 async function loadAssets() {
   const manifest = await (await fetch('assets/sprites.json')).json();
-  // sprites packed into an atlas (structures, mines, their glow) are cut back out into canvases
-  const names = [...Object.keys(manifest).filter(n => !manifest[n].atlas), ...D.RES.map(r => 'icon_' + r)];
-  const atlases = [...new Set(Object.values(manifest).map(m => m.atlas).filter(Boolean))];
+  // Creature and commander animation strips are big: they load the first time something needs them
+  // (A.preload before a battle), everything else at start. Sprites packed into an atlas are cut out of
+  // it into their own canvas only when first drawn, so unused ones never take memory.
+  const LAZY = n => /^anim_/.test(n) || (/^cmd_/.test(n) && !/_map(_mask)?$/.test(n));
   const atlasExt = {}; for (const m of Object.values(manifest)) if (m.atlas && m.aext) atlasExt[m.atlas] = m.aext;
-  const spr = {}, atl = {};
-  await Promise.all([...names.map(async n => { spr[n] = await loadImage(`assets/sprites/${n}.${manifest[n]?.ext || 'png'}`); }),
-    ...atlases.map(async a => { atl[a] = await loadImage(`assets/sprites/${a}.${atlasExt[a] || 'png'}`); })]);
-  for (const [n, m] of Object.entries(manifest)) if (m.atlas && atl[m.atlas]) {
-    const c = document.createElement('canvas'); c.width = m.w; c.height = m.h;
-    c.getContext('2d').drawImage(atl[m.atlas], m.x, m.y, m.w, m.h, 0, 0, m.w, m.h); spr[n] = c;
-  }
+  const cache = {}, atl = {}, loading = {};
+  const loadAtlas = a => loading['@' + a] || (loading['@' + a] = loadImage(`assets/sprites/${a}.${atlasExt[a] || 'png'}`).then(im => { atl[a] = im; }).catch(() => {}));
+  const loadOne = n => loading[n] || (loading[n] = loadImage(`assets/sprites/${n}.${manifest[n]?.ext || 'png'}`).then(im => { cache[n] = im; }).catch(() => {}));
+  const want = n => { const m = manifest[n]; if (!m) return null; return m.atlas ? (atl[m.atlas] ? null : loadAtlas(m.atlas)) : cache[n] ? null : loadOne(n); };
+  const spr = new Proxy(cache, { get(t, n) {
+    if (typeof n !== 'string') return undefined;
+    if (n in t) return t[n];
+    const m = manifest[n]; if (!m) return undefined;
+    if (m.atlas && atl[m.atlas]) {
+      const c = document.createElement('canvas'); c.width = m.w; c.height = m.h;
+      c.getContext('2d').drawImage(atl[m.atlas], m.x, m.y, m.w, m.h, 0, 0, m.w, m.h); return (t[n] = c);
+    }
+    want(n); return undefined;
+  } });
+  A.setPreload(names => Promise.all(names.map(want).filter(Boolean)));
+  const eager = Object.keys(manifest).filter(n => !LAZY(n));
+  await Promise.all([...eager.map(want).filter(Boolean), ...D.RES.map(r => loadImage(`assets/sprites/icon_${r}.png`).then(im => { cache['icon_' + r] = im; }))]);
   const ground = await loadImage('assets/ground.png');
   const texNames = [...new Set([...D.TERRAIN_TEX, ...['snow', 'scrap', 'shale', 'glass', 'ash', 'rust', 'thorn', 'silver', 'brood'].map(b => 'road_' + b)])];
   const tex = {};
@@ -339,7 +364,7 @@ function setupMenu() {
     requestAnimationFrame(tick);
     if ($('#menu').hidden) return;
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
-    const w = cv.clientWidth, h = cv.clientHeight, dpr = window.devicePixelRatio || 1;
+    const w = cv.clientWidth, h = cv.clientHeight, dpr = pxr();
     if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
     g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -444,7 +469,7 @@ function frame(t) {
   requestAnimationFrame(frame);
   if (!G.s || $('#game').hidden) return;
   const dt = Math.min(0.05, (t - lastT) / 1000); lastT = t;
-  const cv = view(), dpr = window.devicePixelRatio || 1;
+  const cv = view(), dpr = pxr();
   const w = cv.clientWidth, h = cv.clientHeight;
   if (cv.width !== Math.round(w * dpr) || cv.height !== Math.round(h * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); clampCam(); }
   if (!modalOpen()) {
@@ -621,7 +646,7 @@ function drawAsh(g, w, h, dt) {
 }
 
 function drawMinimap() {
-  const s = G.s, cv = $('#minimap'), dpr = window.devicePixelRatio || 1;
+  const s = G.s, cv = $('#minimap'), dpr = pxr();
   const size = cv.clientWidth; if (!size) return;
   if (cv.width !== Math.round(size * dpr)) { cv.width = Math.round(size * dpr); cv.height = Math.round(size * dpr); }
   const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -659,9 +684,10 @@ function drawMinimap() {
 // ---------------- map input ----------------
 function tileFromEvent(e) {
   const r = view().getBoundingClientRect();
-  const x = Math.floor((e.clientX - r.left + ui.cam.x) / TS), y = Math.floor((e.clientY - r.top + ui.cam.y) / TS);
+  const sx = (e.clientX - r.left) / UIZ, sy = (e.clientY - r.top) / UIZ;
+  const x = Math.floor((sx + ui.cam.x) / TS), y = Math.floor((sy + ui.cam.y) / TS);
   if (x < 0 || y < 0 || x >= G.s.W || y >= G.s.H || levelOf(y) !== (ui.level || 0)) return null;
-  return { x, y, sx: e.clientX - r.left, sy: e.clientY - r.top };
+  return { x, y, sx, sy };
 }
 
 function describeTile(x, y) {
@@ -730,12 +756,15 @@ function setupMapInput() {
   cv.addEventListener('pointerdown', e => {
     if (e.button === 2) { ui.info = true; showTip(e); return; }
     ui.drag = { x: e.clientX, y: e.clientY, cx: ui.cam.x, cy: ui.cam.y, moved: false, id: e.pointerId };
+    // touch: holding a finger still for half a second shows the information a held right button would
+    clearTimeout(ui.press);
+    if (e.pointerType === 'touch') { const ev = { clientX: e.clientX, clientY: e.clientY }; ui.press = setTimeout(() => { if (ui.drag && !ui.drag.moved) { ui.drag.info = true; showTip(ev); } }, 450); }
   });
   cv.addEventListener('pointermove', e => {
     if (ui.info && e.pointerType !== 'touch') { if (e.buttons & 2) { showTip(e); return; } ui.info = false; tip.hidden = true; }
     if (ui.drag && (e.buttons & 1 || e.pointerType === 'touch')) {
-      const dx = e.clientX - ui.drag.x, dy = e.clientY - ui.drag.y;
-      if (Math.abs(dx) + Math.abs(dy) > 6) ui.drag.moved = true;
+      const dx = (e.clientX - ui.drag.x) / UIZ, dy = (e.clientY - ui.drag.y) / UIZ;
+      if (Math.abs(dx) + Math.abs(dy) > (e.pointerType === 'touch' ? 14 : 6)) { ui.drag.moved = true; clearTimeout(ui.press); }
       if (ui.drag.moved) { ui.cam.x = ui.drag.cx - dx; ui.cam.y = ui.drag.cy - dy; clampCam(); tip.hidden = true; return; }
     }
     ui.hover = tileFromEvent(e);
@@ -743,7 +772,8 @@ function setupMapInput() {
   cv.addEventListener('pointerleave', () => { ui.hover = null; ui.info = false; tip.hidden = true; });
   cv.addEventListener('pointerup', e => {
     if (e.button === 2) { ui.info = false; tip.hidden = true; return; }
-    const d = ui.drag; ui.drag = null;
+    const d = ui.drag; ui.drag = null; clearTimeout(ui.press);
+    if (d && d.info) { setTimeout(() => { tip.hidden = true; }, 1600); return; }   // a long press only shows information
     if (d && d.moved) return;
     const t = tileFromEvent(e); if (t) onMapClick(t.x, t.y);
   });
@@ -1120,12 +1150,12 @@ function openTown(t) {
       scene = art ? renderTownArt(t, art) : renderTownScene(t, Math.min(2, window.devicePixelRatio || 1));
       const box = root.querySelector('.tv-scene');
       box.style.aspectRatio = `${scene.w} / ${scene.h}`;
-      box.style.width = `min(100%, calc(64vh * ${(scene.w / scene.h).toFixed(3)}))`;
+      box.style.width = `min(100%, calc(64 * var(--vh, 1vh) * ${(scene.w / scene.h).toFixed(3)}))`;
       cancelAnimationFrame(raf); drawScene();
     }
     function drawScene() {
       if (!scene) return;
-      const w = cv.clientWidth, h = cv.clientHeight, dpr = window.devicePixelRatio || 1;
+      const w = cv.clientWidth, h = cv.clientHeight, dpr = pxr();
       if (!w) return;
       if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
       const g = cv.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0);
@@ -1155,7 +1185,7 @@ function openTown(t) {
     const regionName = key => (key === 'guild' ? `Mage Guild level ${Gm.guildLevel(t)}` : key.startsWith('dw') ? D.buildingName(t.faction, t.built[key + 'u'] ? key + 'u' : key) : key === 'hall' ? (t.built.hall3 ? 'Capitol' : t.built.hall2 ? 'City Hall' : 'Town Hall') : key === 'fort' ? (t.built.castle ? 'Castle' : t.built.citadel ? 'Citadel' : 'Fort') : SCENE_NAMES[key]);
     cv.addEventListener('pointermove', e => {
       const r = regionAt(e); hover = r ? r.key : null; cv.style.cursor = r ? 'pointer' : 'default';
-      if (r) { label.textContent = regionName(r.key); label.hidden = false; const rc = cv.getBoundingClientRect(); label.style.left = `${Math.min(rc.width - 180, e.clientX - rc.left + 14)}px`; label.style.top = `${e.clientY - rc.top + 10}px`; }
+      if (r) { label.textContent = regionName(r.key); label.hidden = false; const rc = cv.getBoundingClientRect(); label.style.left = `${Math.min(rc.width / UIZ - 180, (e.clientX - rc.left) / UIZ + 14)}px`; label.style.top = `${(e.clientY - rc.top) / UIZ + 10}px`; }
       else label.hidden = true;
     });
     cv.addEventListener('pointerleave', () => { hover = null; label.hidden = true; });
@@ -1641,7 +1671,14 @@ io.step = async h => {
   if (h.owner === VP()) { follow(h); Audio.sfx('move'); if (ms) await sleep(ms); }
   else if (explored(h.x, h.y)) { follow(h); if (ms) await sleep(ms * 1.5); }
 };
-io.battle = (b, side) => { Audio.music(b.siege ? 'siege' : 'battle'); return runCombatView(b, side, {
+// every animation strip the battle will show: its creatures (and what they may summon or upgrade into) and the commanders
+function battleSprites(b) {
+  const names = new Set();
+  for (const st of b.stacks || []) { const L = D.UNITS[st.type]?.look; if (L && L.anim) for (const v of Object.values(L.anim)) if (typeof v === 'string' && v.startsWith('anim_')) names.add(v); }
+  for (const sd of b.sides) { const look = sd.hero && D.HERO_DEFS[sd.hero.name]?.look; if (look) { names.add(`cmd_${look}_cast`); names.add(`cmd_${look}_idle`); } }
+  return [...names];
+}
+io.battle = async (b, side) => { Audio.music(b.siege ? 'siege' : 'battle'); await A.preload(battleSprites(b)); return runCombatView(b, side, {
   colors: b.sides.map(sd => (sd.owner == null ? D.NEUTRAL_COLOR : G.s.players[sd.owner].color)),
   names: b.sides.map(sd => (sd.hero ? sd.hero.name : sd.owner == null ? 'Wild creatures' : 'Garrison')),
   portrait, speed: BATTLE_SPEED[opt('battleSpeed')], shake: opt('shake'),

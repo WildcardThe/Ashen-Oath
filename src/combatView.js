@@ -748,6 +748,7 @@ export function runCombatView(b, humanSideArg, opts) {
     // right mouse button held over a creature shows its card; it never acts
     function stackUnder() { const hx = V.mouse && hexAt(V.mouse.x, V.mouse.y); return hx ? C.stackAt(b, hx.c, hx.r) : null; }
     function onClick(e) {
+      if (V.pressInfo) { V.pressInfo = false; return; }   // a long press only showed information
       V.mouse = local(e); V.intent = computeIntent();
       const it = V.intent; const act = b.stacks[b.active];
       if (!it || !V.pending || !act) return;
@@ -763,8 +764,13 @@ export function runCombatView(b, humanSideArg, opts) {
     cv.addEventListener('pointermove', onMove);
     cv.addEventListener('click', onClick);
     cv.addEventListener('contextmenu', e => e.preventDefault());
-    cv.addEventListener('pointerdown', e => { if (e.button === 2) { V.mouse = local(e); V.intent = computeIntent(); showInfo(stackUnder()); } });
-    cv.addEventListener('pointerup', e => { if (e.button === 2) showInfo(null); });
+    cv.addEventListener('pointerdown', e => {
+      if (e.button === 2) { V.mouse = local(e); V.intent = computeIntent(); showInfo(stackUnder()); return; }
+      // touch: hold a finger on a creature to read its card
+      clearTimeout(V.press); V.pressInfo = false;
+      if (e.pointerType === 'touch') { const m = local(e); V.press = setTimeout(() => { V.mouse = m; const st = stackUnder(); if (st) { V.pressInfo = true; showInfo(st); } }, 450); }
+    });
+    cv.addEventListener('pointerup', e => { clearTimeout(V.press); if (e.button === 2) showInfo(null); else if (V.pressInfo) setTimeout(() => showInfo(null), 1800); });
     cv.addEventListener('pointerleave', () => { V.mouse = null; V.intent = null; showInfo(null); hud(); });
 
     const btn = id => $(id);

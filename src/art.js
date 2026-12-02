@@ -5,6 +5,10 @@ import { mulberry32, SCENERY } from './map.js';
 // Sprite sheet assets (set by main.js once loaded).
 let AS = null;
 export function setAssets(a) { AS = a; }
+// load sprites that are fetched on demand (creature and commander animations) before they are needed
+let preloadFn = () => Promise.resolve();
+export function setPreload(f) { preloadFn = f; }
+export const preload = names => preloadFn(names);
 export const SPR_SCALE = 0.62;
 
 export function shade(hex, amt) {
