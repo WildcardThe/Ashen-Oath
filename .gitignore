@@ -6,10 +6,11 @@ pc/AshenOath-Setup.exe
 pc/AshenOath.exe
 pc/download/
 pc/fix/
+assets/siege/_*
+assets/siege/_strip_*
+tools/__pycache__/
+android/release.keystore
+android/ANDROID_SIGNING_KEY.txt
 android/www/
 android/node_modules/
 android/android/
-android/package-lock.json
-*.keystore
-*.jks
-ANDROID_SIGNING_KEY.txt

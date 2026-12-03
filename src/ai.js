@@ -2,10 +2,10 @@
 import { AI_LEVELS, FACTIONS, RES_INFO, SITES, MAX_HEROES, unitValue, HIRE_COST, siteSpent, maxMana, maxSpellLevel, MAX_SKILLS, UNITS } from './data.js';
 import {
   G, isEnemy, computePaths, pathTo, moveHero, townsOf, heroesOf, armyStrength, objAt, heroAt,
-  buildStatus, build, maxRecruit, recruit, hireHero, mergeGarrison, upgradeArmies,
+  buildStatus, build, maxRecruit, recruit, hireHero, mergeGarrison, upgradeArmies, forgeSells, buyMachine,
 } from './game.js';
 
-const BUILD_PRIORITY = ['dw2', 'hall2', 'mg1', 'dw3', 'fort', 'dw1u', 'depot', 'dw2u', 'citadel', 'dw4', 'mg2', 'dw3u', 'hall3', 'castle', 'dw5', 'dw4u', 'mg3', 'dw5u', 'market', 'mg4', 'mg5'];
+const BUILD_PRIORITY = ['dw2', 'hall2', 'mg1', 'dw3', 'forge', 'fort', 'dw1u', 'depot', 'dw2u', 'citadel', 'dw4', 'mg2', 'dw3u', 'hall3', 'castle', 'dw5', 'dw4u', 'mg3', 'dw5u', 'market', 'mg4', 'mg5'];
 
 export async function aiTurn(pid) {
   const s = G.s, p = s.players[pid];
@@ -38,6 +38,8 @@ function aiTown(t) {
     if (n > 0) recruit(t, us[i], n, army);
   }
   if (h && h.owner === t.owner) { mergeGarrison(t, h); upgradeArmies(t, [h.army]); }
+  // war machines for the commander in town, when the treasury can spare them
+  if (h && h.owner === t.owner && t.built.forge) for (const k of forgeSells(t)) { const c = UNITS['wm_' + k].cost; if ((p.res.auramite || 0) >= (c.auramite || 0) + 2500 && (p.res.adamantium || 0) >= (c.adamantium || 0)) buyMachine(t, h, k); }
   else upgradeArmies(t, [t.garrison]);
 }
 
@@ -83,7 +85,7 @@ function pickTarget(h, paths) {
       case 'mine': if (o.owner !== h.owner && isEnemy(o.owner, h.owner)) consider(o.x, o.y, RES_INFO[o.res].rare ? 2600 : 2000); break;
       case 'site': {
         const S = SITES[o.kind], p = s.players[h.owner];
-        if (o.kind === 'riftgate' || o.kind === 'undergate' || o.kind === 'broker' || o.kind === 'trader' || o.kind === 'sanctuary' || o.kind === 'confessor') break;
+        if (o.kind === 'riftgate' || o.kind === 'undergate' || o.kind === 'siren' || o.kind === 'broker' || o.kind === 'trader' || o.kind === 'sanctuary' || o.kind === 'confessor') break;
         if (siteSpent(o, h, s.day)) {
           if (o.kind === 'derelict' && o.owner !== h.owner) consider(o.x, o.y, 2200);
           break;

@@ -28,6 +28,18 @@ jobs:
       - name: Build installer
         run: python3 pc/build.py
       - name: Publish release
+        if: ${{ contains(github.event.head_commit.message, '[desktop only]') }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "build-${GITHUB_RUN_NUMBER}" pc/AshenOath-Setup.exe --target "$GITHUB_SHA" --latest \
+            --title "Ashen Oath build ${GITHUB_RUN_NUMBER}" --notes "Windows installer for Windows 10 or 11 (desktop-only build: no Android app in this release).
+
+          1. Download **AshenOath-Setup.exe** below and run it.
+          2. If Windows shows \"Windows protected your PC\", click **More info**, then **Run anyway** (the installer is not code-signed).
+          3. It installs for your user only, starts in full screen (Menu > Display or F11 to change) and plays offline."
+      - name: Publish release with Android
+        if: ${{ !contains(github.event.head_commit.message, '[desktop only]') }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -45,6 +57,8 @@ jobs:
 
   android:
     needs: build
+    # a commit message containing [desktop only] builds just the Windows installer
+    if: ${{ !contains(github.event.head_commit.message, '[desktop only]') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

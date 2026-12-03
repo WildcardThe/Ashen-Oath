@@ -211,7 +211,7 @@ export const ART_LAYOUT = {
   },
   // Rustbound: every building is pre-placed on the wasteland backdrop (meta x/y); spot list only
   rustbound: { fort: [0, 0, 1, false], hall: [0, 0, 1, false], guild: [0, 0, 1, false], market: [0, 0, 1, false], tavern: [0, 0, 1, false], depot: [0, 0, 1, false],
-    dw1: [0, 0, 1, false], dw2: [0, 0, 1, false], dw3: [0, 0, 1, false], dw4: [0, 0, 1, false], dw5: [0, 0, 1, false] },
+    dw1: [0, 0, 1, false], dw2: [0, 0, 1, false], dw3: [0, 0, 1, false], dw4: [0, 0, 1, false], dw5: [0, 0, 1, false], forge: [0, 0, 1, false], grail: [0, 0, 1, false] },
   hollow: {
     // Cut from the town painting (1536x1024): each building stands exactly where it was painted.
     fort: [593.5, 425, 1, false], hall: [1063, 522, 1, false], guild: [1361, 207, 1, false], market: [281, 490, 1, false],

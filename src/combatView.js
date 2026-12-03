@@ -633,7 +633,13 @@ export function runCombatView(b, humanSideArg, opts) {
           d.face = 0;
         } else if (ev.type === 'strike') {
           await animateStrike(ev, fast);
+        } else if (ev.type === 'resist') {
+          const d = V.disp.get(ev.id); if (d) { addFloat(d, 'Resisted', '#cfe3ff', true); V.fx.add('ring', { at: { nx: d.nx, ny: d.ny + 0.45 }, color: '#cfe3ff' }, 400); } await sleep(220 * fast);
         } else if (ev.type === 'heal') {
+          if (ev.by != null) {   // the Medicae Servitor goes to work first
+            const m = V.disp.get(ev.by), ms = b.stacks[ev.by];
+            if (m && animDuration(ms.u.look, 'attack')) { m.pose = { name: 'attack', t0: performance.now(), rate: 1 / fast }; await sleep(animDuration(ms.u.look, 'attack') * 0.6 * fast); m.pose = null; }
+          }
           const t = V.disp.get(ev.target); t.count = ev.countAfter; t.dead = false; t.alpha = 1; t.rot = 0;
           if (!(V.curSpell && RITE_FX[V.curSpell])) V.fx.burst(body(t), { n: 16, colors: ['#c8ffb0', '#8ff0a0', '#ffffff'], speed: 1.2, life: 0.8, size: 0.06, grav: -2, kind: 'dot', jitter: 0.3 });
           addFloat(t, 'Restored', '#a8f0a0', true); await sleep(200 * fast);

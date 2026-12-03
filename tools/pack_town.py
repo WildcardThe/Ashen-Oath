@@ -10,7 +10,7 @@ def pack(fac):
     d = os.path.join(ROOT, 'assets', 'town', fac); meta = json.load(open(os.path.join(d, 'meta.json')))
     items = []
     for k, m in meta.items():
-        if k == 'base': continue
+        if k == 'base' or not isinstance(m, dict): continue
         items.append((k, 'r', os.path.join(d, k + '.webp')))
         if m.get('glow'): items.append((k, 'gr', os.path.join(d, k + '_glow.webp')))
     ims = [(k, f, Image.open(p).convert('RGBA'), p) for k, f, p in items if os.path.exists(p)]

@@ -45,6 +45,10 @@ export function createBattle(att, def, opts = {}) {
       faction: opts.siege.faction || 'concord', cannon: opts.siege.cannon || 'concord',   // whose walls, whose siege gun (art)
     };
   }
+  b.terrain = opts.terrain ?? 0;
+  b.grails = [new Set(att.grails || []), new Set(def.grails || [])];   // factions whose Grail monument each side's lord owns
+  b.revived = [false, false]; b.painUp = [0, 0];
+  const tac = [att, def].map(sd => (sd.hero ? skillLevel(sd.hero, 'tactics') : 0));
   [att, def].forEach((side, si) => {
     const units = side.units.slice(0, 7);
     const rows = ROWSETS[units.length] || [];
@@ -57,18 +61,44 @@ export function createBattle(att, def, opts = {}) {
     const foe = (si === 0 ? def : att).hero;
     if (foe) { morale -= hstat(foe, 'enemyMorale'); luck -= hstat(foe, 'enemyLuck'); }
     morale = Math.max(-3, Math.min(3, morale)); luck = Math.max(-3, Math.min(3, luck));
-    if (h && hstat(h, 'noBadMorale')) morale = Math.max(0, morale);
+    if (b.grails[si].has('scrapjaw')) morale += 2;
+    if (b.grails[1 - si].has('thorn')) morale -= 2;
+    if (h && skillLevel(h, 'faith') && opts.siege && si === 1) morale += skillLevel(h, 'faith');
+    if (h && skillLevel(h, 'abyss') && (b.terrain === 11 || b.terrain >= 12)) luck += skillLevel(h, 'abyss');
+    morale = Math.max(-3, Math.min(3, morale)); luck = Math.max(-3, Math.min(3, luck));
+    if (h && (hstat(h, 'noBadMorale') || skillLevel(h, 'faith'))) morale = Math.max(0, morale);
+    // Tactics: the side with the better tactician deploys further forward
+    const fwd = Math.max(0, tac[si] - tac[1 - si]) + (tac[si] > tac[1 - si] ? 0 : 0);
     units.forEach((u, i) => {
       const U = UNITS[u.type];
       const big = !!U.big;
-      const c = si === 0 ? (big ? 1 : 0) : (big ? COLS - 2 : COLS - 1);
+      const c = (si === 0 ? (big ? 1 : 0) : (big ? COLS - 2 : COLS - 1)) + (si === 0 ? fwd : -fwd);
       b.stacks.push({
         id: b.stacks.length, side: si, type: u.type, u: U, big, count: u.count, start: u.count, top: U.hp,
         c, r: rows[i], shots: U.shots, retaliated: false, defending: false, waited: false, moraleUsed: false,
         frozen: false, buffs: [], src: u.src || null, morale: U.faction === 'neutral' && !h ? 0 : morale, luck,
       });
     });
+    // war machines stand on free rows at the army's back edge
+    const art = h ? skillLevel(h, 'artillery') : 0;
+    for (const key of side.machines || []) {
+      const type = 'wm_' + key, U = UNITS[type]; if (!U) continue;
+      const c = si === 0 ? 0 : COLS - 1;
+      const r = [1, 9, 4, 6, 0, 10, 2, 8, 3, 7, 5].find(rr => !b.stacks.some(st => st.count > 0 && cells(st).some(([a, d]) => a === c && d === rr)));
+      if (r == null) continue;
+      const st = { id: b.stacks.length, side: si, type, u: U, big: false, count: 1, start: 1, top: U.hp, c, r, shots: U.shots, retaliated: false, defending: false,
+        waited: false, moraleUsed: false, frozen: false, buffs: [], src: null, machine: key, morale: 0, luck: 0 };
+      if (art && (key === 'bombard' || key === 'earthshaker')) { st.buffs.push({ stat: 'ranged', amount: 25 * art, rounds: 9999, label: 'Artillery' }); if (art >= 3) st.buffs.push({ stat: 'roll', amount: 1, rounds: 9999, label: 'Artillery' }); }
+      b.stacks.push(st);
+    }
   });
+  // Infiltration: cult agents weaken the enemy's first stacks before the battle
+  [att, def].forEach((side, si) => {
+    const lv = side.hero ? skillLevel(side.hero, 'infiltration') : 0;
+    b.stacks.filter(x => x.side === 1 - si && !x.machine).slice(0, lv).forEach(x => x.buffs.push({ stat: 'def', amount: -2, rounds: 9999, label: 'Infiltrated' }));
+  });
+  // Silver Wardens' Grail: enemy rites cost double
+  [att, def].forEach((side, si) => { const foe = [att, def][1 - si].hero; if (foe) Object.defineProperty(foe, '_costMult', { value: b.grails[si].has('silver') ? 2 : 1, writable: true, configurable: true, enumerable: false }); });
   const n = 4 + Math.floor(rnd() * 4);
   const maxCol = b.siege ? MOAT_COL - 2 : COLS - 4;
   let tries = 0;
@@ -77,6 +107,15 @@ export function createBattle(att, def, opts = {}) {
     if (!b.stacks.some(s => cells(s).some(([a, d]) => a === c && d === r))) b.obstacles.add(hk(c, r));
   }
   newRound(b);
+  // Iron Concord's Grail: an orbital lance hits the strongest enemy stack before the first round
+  for (const si of [0, 1]) {
+    if (!b.grails[si].has('concord')) continue;
+    const foes = b.stacks.filter(x => x.side !== si && x.count > 0 && !x.machine); if (!foes.length) continue;
+    const t = foes.reduce((a, x) => (x.count * unitValue(x.type) > a.count * unitValue(a.type) ? x : a));
+    const h = b.sides[si].hero, dmg = 150 + (h ? 25 * h.level : 0), killed = applyDamage(b, t, dmg);
+    b.q.push({ type: 'strike', id: -1, target: t.id, dmg, killed, spell: 'lance', countAfter: t.count });
+    b.log.push(`The Beacon of the Undying Throne calls down an orbital lance on ${t.u.name}: ${dmg} damage${killed ? `, ${killed} fall` : ''}.`);
+  }
   advance(b);
   return b;
 }
@@ -92,7 +131,13 @@ function specBonus(h, s) {
   if (!d || d.spec.type !== 'unit' || s.type.replace(/_u$/, '') !== d.spec.unit) return 0;
   return 1 + Math.floor(h.level / 4);
 }
-export function atkOf(b, s) { const h = heroOf(b, s); return s.u.atk + (h ? hstat(h, 'atk') + specBonus(h, s) : 0) + buffSum(s, 'atk'); }
+export function atkOf(b, s) {
+  const h = heroOf(b, s);
+  let a = s.u.atk + (h ? hstat(h, 'atk') + specBonus(h, s) : 0) + buffSum(s, 'atk');
+  if (b.grails && b.grails[s.side].has('hollow') && s.u.faction === 'hollow') a += 2;
+  if (h && s.count >= 20) a += skillLevel(h, 'mob');
+  return a;
+}
 export function defOf(b, s) {
   const h = heroOf(b, s);
   let d = s.u.def + (h ? hstat(h, 'def') + specBonus(h, s) : 0) + buffSum(s, 'def');
@@ -110,6 +155,16 @@ function newRound(b) {
     const hr = b.round > 1 && s.count > 0 && heroOf(b, s); if (hr) { const rg = hstat(hr, 'regenTroops'); if (rg) heal(s, Math.floor(s.start * s.u.hp * rg)); }
   }
   b.cast = [false, false];
+  for (const si of [0, 1]) {
+    if (!b.grails || !b.grails[si].has('deathless') || b.revived[si] || b.round < 2) continue;
+    const dead = b.stacks.filter(x => x.side === si && x.count <= 0 && !x.machine && !x.summoned);
+    if (!dead.length || !b.stacks.some(x => x.side === si && x.count > 0 && !x.machine)) continue;
+    const t = dead.reduce((a, x) => (x.start * unitValue(x.type) > a.start * unitValue(a.type) ? x : a));
+    if (!fits(b, t, t.c, t.r)) continue;
+    t.count = t.start; t.top = t.u.hp; b.revived[si] = true;
+    b.q.push({ type: 'heal', target: t.id, countAfter: t.count });
+    b.log.push(`The Eternity Engine reassembles the ${t.u.name}!`);
+  }
   b.queue = b.stacks.filter(s => s.count > 0).sort((a, c) => spd(b, c) - spd(b, a) || a.side - c.side || a.id - c.id).map(s => s.id);
   b.waitQ = [];
   b.log.push(`Round ${b.round}`);
@@ -124,6 +179,7 @@ function advance(b) {
     while (!s && b.waitQ.length) { const t = b.stacks[b.waitQ.shift()]; if (t.count > 0) s = t; }
     if (!s) { newRound(b); if (checkOver(b)) return; continue; }
     s.defending = false;
+    if (s.machine) { machineAct(b, s); if (checkOver(b)) return; continue; }
     if (s.buffs.some(x => x.stat === 'blind')) {
       b.q.push({ type: 'wait', id: s.id });
       b.log.push(`${s.u.name} are blinded and cannot act.`);
@@ -157,7 +213,7 @@ const drain = (b, ev) => { const out = ev.concat(b.q); b.q = []; return out; };
 
 function checkOver(b) {
   if (b.over) return true;
-  const a0 = b.stacks.some(s => s.side === 0 && s.count > 0), a1 = b.stacks.some(s => s.side === 1 && s.count > 0);
+  const a0 = b.stacks.some(s => s.side === 0 && s.count > 0 && !s.machine), a1 = b.stacks.some(s => s.side === 1 && s.count > 0 && !s.machine);
   if (!a0 || !a1) { b.over = true; b.winner = a0 ? 0 : 1; b.active = -1; return true; }
   return false;
 }
@@ -292,6 +348,7 @@ function strike(b, a, t, ranged, ev) {
   else if (lk < 0 && rnd() < -lk / 12) { dmg *= 0.5; luck = 'bad'; }
   dmg = Math.max(1, Math.floor(dmg));
   const killed = applyDamage(b, t, dmg);
+  if (t.count <= 0) onDestroy(b, a.side);
   if (a.u.ab.includes('lifeDrain') && a.count > 0) heal(a, Math.floor(dmg * 0.5));
   const ha = heroOf(b, a); if (ha && a.count > 0) { const ls = hstat(ha, 'lifesteal'); if (ls) heal(a, Math.floor(dmg * ls)); }
   t.buffs = t.buffs.filter(x => x.stat !== 'blind');
@@ -304,6 +361,55 @@ function strike(b, a, t, ranged, ev) {
   }
   ev.push({ type: 'strike', id: a.id, target: t.id, dmg, killed, ranged, luck, countAfter: t.count, selfCount: a.count });
   b.log.push(`${luck === 'good' ? 'Lucky strike! ' : luck === 'bad' ? 'Bad luck: ' : ''}${a.u.name} ${ranged ? 'shoot' : 'strike'} ${t.u.name} for ${dmg}${killed ? `, ${killed} fall` : ''}.`);
+}
+
+// an enemy stack destroyed: Blood Tithe restores mana, Pain Tithe lifts morale
+function onDestroy(b, side) {
+  const h = b.sides[side] && b.sides[side].hero; if (!h) return;
+  const ti = skillLevel(h, 'tithe'); if (ti) h.mana = Math.min(h.mana + 2 * ti, (h.mana || 0) + 2 * ti);
+  const pa = skillLevel(h, 'pain');
+  if (pa && b.painUp[side] < pa) { b.painUp[side]++; for (const x of alive(b, side)) x.morale = Math.min(3, x.morale + 1); b.log.push('The enemy\'s suffering feeds your army\'s spirit.'); }
+}
+// ---------- war machines ----------
+function machineAct(b, s) {
+  const h = heroOf(b, s), art = h ? skillLevel(h, 'artillery') : 0;
+  const foes = b.stacks.filter(t => t.count > 0 && t.side !== s.side);
+  const pickTarget = () => { const real = foes.filter(t => t.count > 0 && !t.machine), list = real.length ? real : foes.filter(t => t.count > 0);
+    let best = null, bs = -1; for (const t of list) { const sc = killScore(b, s, t, true); if (sc > bs) { bs = sc; best = t; } } return best; };
+  if (s.machine === 'bombard' || s.machine === 'earthshaker') {
+    // in a siege the Earthshaker pounds the walls and towers
+    if (s.machine === 'earthshaker' && b.siege && s.side === 0) {
+      const S = b.siege, targets = [];
+      for (const k in S.walls) if (S.walls[k] > 0) targets.push({ kind: 'wall', sec: k });
+      if (S.gate > 0) targets.push({ kind: 'gate' });
+      for (const t of S.towers) if (t.hp > 0) targets.push({ kind: 'tower', id: t.id });
+      if (targets.length) {
+        const t = targets[Math.floor(rnd() * targets.length)], hit = rnd() < 0.7 + 0.1 * art; let destroyed = false;
+        if (hit) {
+          if (t.kind === 'wall') { S.walls[t.sec] = Math.max(0, S.walls[t.sec] - 2); destroyed = !S.walls[t.sec]; }
+          if (t.kind === 'gate') { S.gate = Math.max(0, S.gate - 2); destroyed = !S.gate; }
+          if (t.kind === 'tower') { const tw = S.towers.find(x => x.id === t.id); tw.hp = Math.max(0, tw.hp - 2); destroyed = !tw.hp; }
+        }
+        b.q.push({ type: 'catapult', target: t, hit, destroyed });
+        b.log.push(`The Earthshaker Battery ${hit ? `pounds the ${t.kind}${destroyed ? ' to rubble' : ''}` : 'misses the walls'}.`);
+        return;
+      }
+    }
+    for (let k = 0; k < (art >= 2 ? 2 : 1); k++) {
+      const t = pickTarget(); if (!t) break;
+      const ev = []; strike(b, s, t, true, ev); b.q.push(...ev);
+      if (checkOver(b)) return;
+    }
+    return;
+  }
+  if (s.machine === 'medicae') {
+    const amt = 25 + 25 * (h ? skillLevel(h, 'medicae') : 0);
+    const hurtSt = b.stacks.filter(t => t.side === s.side && t.count > 0 && !t.machine && t.top < t.u.hp).sort((a, c) => (c.u.hp - c.top) - (a.u.hp - a.top))[0];
+    if (!hurtSt) return;
+    hurtSt.top = Math.min(hurtSt.u.hp, hurtSt.top + amt);
+    b.q.push({ type: 'heal', target: hurtSt.id, countAfter: hurtSt.count, by: s.id });
+    b.log.push(`The Medicae Servitor mends the ${hurtSt.u.name}.`);
+  }
 }
 
 // ---------- siege ----------
@@ -375,7 +481,7 @@ export function actMelee(b, s, t, c, r) {
 }
 export function actShoot(b, s, t) {
   if (b.over || b.active !== s.id || !t || t.count <= 0 || t.side === s.side || !canShoot(b, s)) return null;
-  s.shots--;
+  if (!b.stacks.some(x => x.side === s.side && x.count > 0 && x.machine === 'hauler')) s.shots--;   // the Munitions Hauler keeps every gun fed
   const ev = [];
   strike(b, s, t, true, ev);
   if (checkOver(b)) return drain(b, ev);
@@ -411,7 +517,7 @@ export function actRetreat(b, side) { b.over = true; b.winner = 1 - side; b.retr
 
 // ---------- spells ----------
 const combatSpell = sp => SPELLS[sp] && SPELLS[sp].kind !== 'adventure';
-export const spellCost = (h, sp) => Math.max(1, SPELLS[sp].cost - (h ? hstat(h, 'spellCost') : 0));
+export const spellCost = (h, sp) => Math.max(1, SPELLS[sp].cost - (h ? hstat(h, 'spellCost') : 0)) * ((h && h._costMult) || 1);
 export function castable(h, sp) { return h && h.spells.includes(sp) && combatSpell(sp) && h.mana >= spellCost(h, sp); }
 export function canCast(b, side) {
   const h = b.sides[side].hero;
@@ -433,7 +539,7 @@ export function validSpellTarget(b, side, sp, t, hex) {
 }
 function spellAmount(h, sp) {
   const S = SPELLS[sp], p = spellPower(h, sp), sl = skillLevel(h, S.school);
-  const extra = 1 + 0.25 * sl + (S.kind.includes('dmg') || S.kind === 'area' ? hstat(h, 'spellDmg') : 0);
+  const extra = 1 + 0.25 * sl + (S.kind.includes('dmg') || S.kind === 'area' ? hstat(h, 'spellDmg') + skillValue(h, 'sorcery') : 0);
   return { amt: Math.round((S.base || 0) + (S.per || 0) * p) * extra, rounds: 1 + p + sl, sl };
 }
 export function areaHexes(c, r) { return [[c, r], ...hexNeighbors(c, r)]; }
@@ -471,9 +577,11 @@ export function actCast(b, side, sp, t, hex) {
   const hurt = (list, mult = 1) => {
     for (const s of list) {
       if (s.count <= 0 || (s.side !== side && hasBuff(s, 'nullmagic'))) continue;
+      if (s.side !== side && resists(b, s, true)) { ev.push({ type: 'resist', id: s.id }); continue; }
       const ward = buffSum(s, 'ward_' + S.school);
       const dmg = Math.max(1, Math.round(amt * mult * (1 - Math.min(90, ward) / 100)));
       const killed = applyDamage(b, s, dmg);
+      if (s.count <= 0 && s.side !== side) onDestroy(b, side);
       ev.push({ type: 'strike', id: -1, target: s.id, dmg, killed, spell: sp, countAfter: s.count });
     }
   };
@@ -510,8 +618,8 @@ export function actCast(b, side, sp, t, hex) {
       break;
     case 'buff': applyBuff(t); break;
     case 'mass_buff': for (const s of alive(b, side)) applyBuff(s); break;
-    case 'debuff': applyBuff(t, true); break;
-    case 'mass_debuff': for (const s of alive(b, 1 - side)) if (!hasBuff(s, 'nullmagic')) applyBuff(s, true); break;
+    case 'debuff': if (resists(b, t, false)) ev.push({ type: 'resist', id: t.id }); else applyBuff(t, true); break;
+    case 'mass_debuff': for (const s of alive(b, 1 - side)) if (!hasBuff(s, 'nullmagic')) { if (resists(b, s, false)) ev.push({ type: 'resist', id: s.id }); else applyBuff(s, true); } break;
     case 'dispel': t.buffs = []; break;
     case 'summon': {
       const like = alive(b, side)[0], n = Math.max(1, Math.round(amt / UNITS[S.unit].hp));
@@ -537,17 +645,30 @@ export function actCast(b, side, sp, t, hex) {
     }
   }
   b.log.push(`${h.name} invokes ${S.name}${t ? ` on ${t.u.name}` : ''}.`);
+  // Psychic Siphon: the enemy commander may learn the rite just cast
+  const foe = b.sides[1 - side].hero, sv = foe ? skillValue(foe, 'siphon') : 0;
+  if (sv && !foe.spells.includes(sp) && S.level <= [2, 3, 4][skillLevel(foe, 'siphon') - 1] && rnd() < sv) { foe.spells.push(sp); b.log.push(`${foe.name} siphons the secret of ${S.name}.`); }
   checkOver(b);
   return ev;
 }
+// Null Discipline and Purity Seals: a stack may shrug off a hostile rite
+function resists(b, s, damaging) {
+  const h = heroOf(b, s); if (!h) return false;
+  const sealLv = skillLevel(h, 'seals');
+  if (sealLv >= 3 || (sealLv >= 1 && !damaging)) return true;
+  return rnd() < skillValue(h, 'resistance');
+}
 
 export function finishBattle(b) {
+  for (const sd of b.sides) if (sd.hero) delete sd.hero._costMult;
+  const machinesLost = [[], []];
+  for (const s of b.stacks) if (s.machine && s.count <= 0) machinesLost[s.side].push(s.machine);
   for (const s of b.stacks) {
     if (!s.src) continue;
     const keep = s.count > 0 && b.retreated !== s.side;
     s.src.arr[s.src.idx] = keep ? { type: s.type, count: s.count } : null;
   }
-  return { winner: b.winner, retreated: b.retreated, xp: [b.kills[1], b.kills[0]] };
+  return { winner: b.winner, retreated: b.retreated, xp: [b.kills[1], b.kills[0]], machinesLost, fallen: [b.kills[0], b.kills[1]] };
 }
 
 // ---------------- Combat AI ----------------

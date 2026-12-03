@@ -17,7 +17,7 @@ export function menuIcon(id, cls = '') {
 }
 
 const ROW_Y = [210, 289, 367, 446, 525, 604];
-const FKEYS = Object.keys(D.FACTIONS);
+const FKEYS = D.PLAYABLE_FACTIONS;
 const OPTS = {
   template: { label: 'Map' },
   size: { label: 'Size' },
@@ -49,6 +49,7 @@ function defaults() {
 export function buildSetup(root, { heroAvatar, onBegin, onBack, toast, mode = 'sp' }) {
   let st = defaults();
   try { const saved = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); if (saved && saved.rows) st = { ...st, ...saved, seed: (Math.random() * 1e9) | 0 }; } catch { /* storage unavailable */ }
+  for (const r of st.rows) if (r.faction !== 'random' && !FKEYS.includes(r.faction)) { r.faction = 'random'; r.commander = 'random'; }
   // multiplayer (hot-seat): any open row past the first can be ticked as a human player; single player keeps one human
   let mp = mode === 'mp';
   const setMode = m => { mp = m === 'mp'; st.rows.forEach((r, i) => { if (i > 0 && !mp) r.human = false; }); };

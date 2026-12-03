@@ -201,7 +201,7 @@ export function generateMap(seed, opts = {}) {
     W: top.W, H: H * 2, LH: H, levels: 2, tiles: top.tiles.concat(under.tiles),
     towns: [...top.towns, ...under.towns.map(sh)], objects: [...top.objects, ...under.objects.map(sh)], scenery: [...top.scenery, ...under.scenery.map(sh)],
     rivers: [...top.rivers, ...under.rivers.map(rv => ({ pts: rv.pts.map(([x, y]) => [x, y + H]), pond: rv.pond && [rv.pond[0], rv.pond[1] + H] }))],
-    zones: [...top.zones, ...under.zones.map(z => ({ ...z, cy: z.cy + H }))], gates: [...top.gates, ...under.gates.map(sh)],
+    zones: [...top.zones, ...under.zones.map(z => ({ ...z, cy: z.cy + H }))], gates: [...top.gates, ...under.gates.map(sh)], grail: top.grail,
   };
 }
 
@@ -214,6 +214,10 @@ const MON = [
 // Elite creatures: occasionally stand in for their base kin at the two strongest guard levels
 // (rich treasure zones and the guarded centre), in smaller numbers.
 const ELITE_CHANCE = [0, 0, 0.2, 0.35];
+// the Undervoid's own creatures, mixed into its guards
+const UNDER_MON = [[['crystalhorror', 3, 6]], [['crystalhorror', 8, 14]], [['crystalhorror', 14, 22], ['tunnelwyrm', 2, 4]], [['tunnelwyrm', 5, 9], ['crystalhorror', 24, 34]]];
+// structures that float in the Void (placed on open space, not on land)
+export const SITE_VOID = new Set(['voidhulk', 'siren', 'vchoir', 'navspire', 'vacademy']);
 
 function generateLevel(seed, opts = {}) {
   const np = Math.max(2, Math.min(6, opts.players || 2));
@@ -649,7 +653,7 @@ function generateLevel(seed, opts = {}) {
     return null;
   }
   const monster = (o, lvl, mult = 1) => {
-    const L = Math.min(3, lvl); const [u, a, b] = pick(MON[L]);
+    const L = Math.min(3, lvl); const [u, a, b] = UNDER && rnd() < 0.45 ? pick(UNDER_MON[L]) : pick(MON[L]);
     const elite = rnd() < ELITE_CHANCE[L];
     o.unit = elite ? u + '_e' : u; o.count = Math.max(1, Math.round(ri(a, b) * mult * (opts.monsters || 1) * (elite ? 0.75 : 1))); return o;
   };
@@ -765,7 +769,7 @@ function generateLevel(seed, opts = {}) {
       case 'litany': return site(kind, { spell: spellOf(1) });
       case 'canticle': return site(kind, { spell: spellOf(2) });
       case 'revelation': return site(kind, { spell: spellOf(3) });
-      case 'hermit': return site(kind, { skill: pick(Object.keys(SKILLS)) });
+      case 'hermit': return site(kind, { skill: pick(Object.keys(SKILLS).filter(k => !SKILLS[k].faction)) });
       case 'droppod': return site(kind, { amount: pick([1000, 1500, 2000]) });
       case 'bivouac': return site(kind, { res: pick(['adamantium', 'ceramite', ...ALL_RARES]) });
       case 'derelict': return site(kind, { guard: guardOf(lvl, 1.2), res: pick([...ALL_RARES, 'adamantium', 'ceramite']) });
@@ -775,6 +779,7 @@ function generateLevel(seed, opts = {}) {
         return site(kind, { quest, reward });
       }
       case 'reliquary': return site(kind, { guard: guardOf(lvl, 1.3) });
+      case 'titangrave': return site(kind, { guard: guardFor(['tunnelwyrm', 'voidleviathan'], 3, 2.2) });
       default: return BANK[kind] ? bank(kind, lvl, kind === 'wyrm' ? 1.7 : kind === 'cathedral' ? 1.4 : 1) : site(kind);
     }
   };
@@ -800,6 +805,7 @@ function generateLevel(seed, opts = {}) {
   // a blast door for each key, out in the treasure zones
   ofType('start').forEach((_, k) => { const z = tz.length ? tz[(k * 2 + 1) % tz.length] : cz[0]; if (z) inZone(site('blastdoor', { color: KEYS[k % 4] }), z.i, S); });
   for (const z of cz) {
+    if (UNDER) putAll(['titangrave'], z.i, 3);   // the Undervoid's richest treasury
     putAll(['cathedral', 'wyrm', pick(['pyramid', 'reliquary']), 'penal', 'revelation', pick(['librarium', 'engine']), 'sanctuary', pick(['engineforge', 'academy']), pick(['shroud', 'auspex', 'watcheye'])], z.i, 3);
     if (F > 1.2) putAll([pick(['librarium', 'engine']), pick(['pyramid', 'basilisks']), pick(BOOST)], z.i, 3);
   }
@@ -1015,7 +1021,9 @@ function generateLevel(seed, opts = {}) {
         const x = i % W, y = (i / W) | 0, T = tiles[i];
         if (!TERRAIN[T.t].pass || T.blk || used.has(i) || taken[i]) continue;
         const d = Math.hypot(x - z.cx, y - z.cy); if (d < 4 || d > (SEA ? 40 : 16)) continue;
-        const v = DIRS4.map(([dx, dy]) => [x + dx, y + dy]).find(([X, Y]) => isV(X, Y) && DIRS8.filter(([a, b]) => isV(X + a, Y + b)).length >= 4 && free(X, Y));
+        // the moored vessel must touch open shore other than the dock itself, so it can be boarded from land
+        const shoreOK = (X, Y) => DIRS8.some(([a, b]) => { const qx = X + a, qy = Y + b; if (!inb(qx, qy) || (qx === x && qy === y)) return false; const q = tiles[idx(qx, qy)]; return TERRAIN[q.t].pass && !q.blk && !used.has(idx(qx, qy)); });
+        const v = DIRS4.map(([dx, dy]) => [x + dx, y + dy]).find(([X, Y]) => isV(X, Y) && DIRS8.filter(([a, b]) => isV(X + a, Y + b)).length >= 4 && free(X, Y) && shoreOK(X, Y));
         if (v && d < bd) { bd = d; best = { x, y, v }; }
       }
       if (!best) continue;
@@ -1039,10 +1047,48 @@ function generateLevel(seed, opts = {}) {
       // wide seas keep most of their space open: fewer pieces the more space there is; wrecks are rarer than rocks
       const pAst = voidTiles.length > 1500 ? 0.018 : voidTiles.length > 500 ? 0.03 : 0.05;
       for (const [x, y] of voidTiles) if (free(x, y) && rnd() < pAst && !DIRS8.some(([dx, dy]) => { const q = tiles[idx(x + dx, y + dy)]; return q.ast; })) { const r = rnd(); tiles[idx(x, y)].ast = r < 0.45 ? 1 : r < 0.8 ? 2 : 3; }
+      // structures floating in the Void, by how much space there is
+      const big = voidTiles.length, nearDock = (x, y) => objects.some(o => (o.type === 'dock' || o.type === 'vessel') && Math.max(Math.abs(o.x - x), Math.abs(o.y - y)) <= 3);
+      const vsite = (kind, n, extra = () => ({}), gap = 12) => {
+        for (let k = 0, tries = 0; k < n && tries < 300; tries++) {
+          const [x, y] = voidTiles[Math.floor(rnd() * voidTiles.length)] || [];
+          if (x == null || !free(x, y) || nearDock(x, y) || objects.some(o => o.type === 'site' && SITE_VOID.has(o.kind) && Math.hypot(o.x - x, o.y - y) < gap)) continue;
+          objects.push({ type: 'site', kind, visited: [], x, y, ...extra() }); used.add(idx(x, y)); k++;
+        }
+      };
+      vsite('voidhulk', big > 1500 ? 3 : big > 500 ? 2 : big > 150 ? 1 : 0, () => ({ guard: guardFor(['hullleech', 'starkraken'], 2, 1.3) }), 16);
+      vsite('siren', big > 1500 ? 2 : big > 400 ? 1 : 0);
+      vsite('vchoir', big > 1500 ? 2 : big > 400 ? 1 : 0);
+      vsite('navspire', big > 1500 ? 2 : big > 300 ? 1 : 0, () => ({ owner: null }));
+      vsite('vacademy', big > 900 ? 1 : 0);
+      // the Void's own monsters roam the open space, stronger far from the homelands
+      const VOIDMON = [null, [['hullleech', 10, 20]], [['starkraken', 4, 8], ['hullleech', 20, 35]], [['voidleviathan', 2, 4], ['starkraken', 8, 14]]];
+      for (let k = 0, n = Math.round(big / 220), tries = 0; k < n && tries < 400; tries++) {
+        const [x, y] = voidTiles[Math.floor(rnd() * voidTiles.length)] || [];
+        if (x == null || !free(x, y) || nearDock(x, y) || objects.some(o => (o.type === 'monster' || o.type === 'site') && Math.max(Math.abs(o.x - x), Math.abs(o.y - y)) <= 3)) continue;
+        const d = dP(x, y), L = d < 15 ? 1 : d < 30 ? 2 : 3, [u, a, b2] = pick(VOIDMON[L]);
+        objects.push({ type: 'monster', unit: u, count: Math.max(1, Math.round(ri(a, b2) * (opts.monsters || 1))), x, y }); used.add(idx(x, y)); k++;
+      }
     }
   }
 
+  // ---- the Ashen Heart (Grail): buried on open ground in a treasure zone or the centre, far from every homeland;
+  // enough Relic Obelisks to piece its map together ----
+  let grail = null;
+  if (!UNDER) {
+    const isObj = new Set(objects.map(o => idx(o.x, o.y)));
+    const cand = [];
+    for (const z of zones) { if (z.type !== 'treasure' && z.type !== 'center') continue;
+      for (const i of z.tiles) { const x = i % W, y = (i / W) | 0, T = tiles[i]; if (!pass(i) || T.road || T.river || isObj.has(i) || taken[i] || dP(x, y) < 10) continue; cand.push(i); } }
+    if (cand.length) { const i = cand[Math.floor(rnd() * cand.length)]; grail = { x: i % W, y: (i / W) | 0, ox: ri(-8, 8), oy: ri(-5, 5) }; }
+    const want = Math.min(10, 3 + np + (W >= 96 ? 3 : 0));
+    let have = objects.filter(o => o.type === 'site' && o.kind === 'obelisk').length;
+    for (let k = 0; have < want && k < want * 4; k++) {
+      const zz = zones.filter(z => z.type === 'treasure' || z.type === 'start'); const z = zz[Math.floor(rnd() * zz.length)]; if (!z) break;
+      if (inZone(site('obelisk'), z.i, { ...S, minTownDist: z.type === 'start' ? 6 : 5 })) have++;
+    }
+  }
   // the Undervoid has no pools; the ground under its walls is the dark crystal mass
   if (UNDER) for (const T of tiles) { if (T.t === 5) { T.t = 4; T.b = 1; } if (T.t === 4 && T.b === 2) T.b = 1; if (T.t === 4 && (T.b === 0 || T.b === 3)) T.g = 13; }
-  return { W, H, tiles, towns, objects, scenery, rivers, zones: zones.map(z => ({ id: z.id, type: z.type, cx: z.cx, cy: z.cy })), gates, tpl, undergates };
+  return { W, H, tiles, towns, objects, scenery, rivers, zones: zones.map(z => ({ id: z.id, type: z.type, cx: z.cx, cy: z.cy })), gates, tpl, undergates, grail };
 }

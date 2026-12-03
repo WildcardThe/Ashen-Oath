@@ -70,6 +70,12 @@ function setsHtml(h) {
   }).join('');
   return rows ? `<h4>Sets</h4><div class="sets">${rows}</div>` : '';
 }
+// skill medallions: one atlas (assets/ui/skills.webp, laid out in assets/ui/skills.json)
+let SKICO = null;
+fetch('assets/ui/skills.json').then(r => r.json()).then(j => { SKICO = j; }).catch(() => {});
+const skillIcon = (k, cls = '') => { const p = SKICO && SKICO.icons[k]; if (!p) return '';
+  const cols = 8, rows = Math.ceil(Object.keys(SKICO.icons).length / cols), S = SKICO.size;
+  return `<i class="sk-ico ${cls}" style="background-size:${cols * 100}% ${rows * 100}%;background-position:${p[0] / S / (cols - 1) * 100}% ${p[1] / S / (rows - 1) * 100}%"></i>`; };
 const resImg = r => `<img class="ri" src="${resIcon(r)}" alt="${D.RES_INFO[r].name}">`;
 const costHtml = (cost, n = 1) => Object.entries(cost).filter(([, v]) => v > 0).map(([k, v]) => `<span class="cost">${resImg(k)}${(v * n).toLocaleString()}</span>`).join('');
 
@@ -500,6 +506,7 @@ function frame(t) {
     const T = s.tiles[y * s.W + x];
     if (T.t === 4 && explored(x, y)) items.push({ type: 'obst', T, x, y, near: laneNear(x, y, small) });
     if (T.ast && explored(x, y)) items.push({ type: 'ast', T, x, y });
+    if (T.pit && explored(x, y)) { const im = A.spriteImage('dig_pit'); if (im) { const w = TS * 1.1, hh = im.height * w / im.width; g.drawImage(im, x * TS + TS / 2 - w / 2, y * TS + TS * 0.8 - hh, w, hh); } }
   }
   for (const sc of s.scenery || []) if (sc.x >= x0 - 2 && sc.x <= x1 + 2 && sc.y >= y0 && sc.y <= y1 && explored(sc.x, sc.y)) items.push({ type: 'scenery', sc, x: sc.x, y: sc.y });
   items.sort((a, b) => a.y - b.y || (a.type === 'hero') - (b.type === 'hero'));
@@ -576,7 +583,8 @@ function drawItem(g, it, t) {
     case 'site': {
       const S = D.SITES[it.kind], h = selHero();
       const spent = D.siteSpent(it, h, s.day);
-      if (it.kind === 'derelict' && it.cleared && it.owner != null) A.drawMine(g, cx, cy, TS, it.res, ownerColor(it), t, faceRoad(it), 'derelict_mining_complex');
+      if (S.void) A.drawVoidObject(g, S.art, cx, cy, TS, t, it.id, it.kind === 'navspire' ? (it.owner == null ? D.NEUTRAL_COLOR : G.s.players[it.owner].color) : null);   // floats in the Void
+      else if (it.kind === 'derelict' && it.cleared && it.owner != null) A.drawMine(g, cx, cy, TS, it.res, ownerColor(it), t, faceRoad(it), 'derelict_mining_complex');
       else A.drawSite(g, cx, cy, TS, it.kind, spent, faceRoad(it), t, G.s.tiles[it.y * G.s.W + it.x]);
       if ((it.kind === 'keystation' || it.kind === 'blastdoor') && it.color) I.drawKeyMarker?.(g, D.KEY_COLORS[it.color], cx - TS * 0.9, cy + TS * 0.2, TS * 0.5, t);
       if (S.guarded && !it.cleared) {
@@ -800,6 +808,8 @@ function setupMapInput() {
     if (k === 'z' && selHero()) { const h = selHero(); h.sleep = !h.sleep; toast(`${h.name} ${h.sleep ? 'rests until woken (Z)' : 'is ready for orders'}.`); updateSide(); }
     if (k === 'b' && selHero()) openSpellbook(selHero());
     if (k === 'u' && (G.s.levels || 1) > 1) setLevel(1 - (ui.level || 0));
+    if (k === 'g') doDig();
+    if (k === 'p') showPuzzle();
   });
   $('#lvl-btn').addEventListener('click', () => { if (G.s && (G.s.levels || 1) > 1) { setLevel(1 - (ui.level || 0)); Audio.sfx('click'); } });
   document.addEventListener('keyup', e => ui.keys.delete(e.key.toLowerCase()));
@@ -921,7 +931,7 @@ function heroInfoHtml(h) {
     <div class="ib-line"><span title="Morale: extra turns when high, lost turns when low">Morale <b>${fmtSign(D.heroMorale(h))}</b></span><span title="Luck: chance of double damage">Luck <b>${fmtSign(D.heroLuck(h))}</b></span><span>Mana <b>${h.mana}/${D.maxMana(h)}</b></span><span>Move <b>${h.mp}</b></span></div>
     <div class="ib-army">${armySlots(h.army, 'data-act="unit"')}</div>
     <div class="hc-btns"><button class="btn sm" data-act="hero" title="Commander screen (I)">Commander</button><button class="btn sm" data-act="book" title="Rites (B)">Rites</button></div>
-    <div class="hc-btns">${(() => { const tt = Gm.objAt(h.x, h.y); return tt && tt.type === 'town' && tt.owner === VP() ? `<button class="btn sm primary" data-act="enter" data-id="${tt.id}">Enter ${esc(tt.name)}</button>` : ''; })()}<button class="btn sm" data-act="sleep" title="Rest: skipped by Next (Z)">${h.sleep ? 'Wake' : 'Rest'}</button></div>
+    <div class="hc-btns">${(() => { const tt = Gm.objAt(h.x, h.y); return tt && tt.type === 'town' && tt.owner === VP() ? `<button class="btn sm primary" data-act="enter" data-id="${tt.id}">Enter ${esc(tt.name)}</button>` : ''; })()}<button class="btn sm" data-act="sleep" title="Rest: skipped by Next (Z)">${h.sleep ? 'Wake' : 'Rest'}</button><button class="btn sm" data-act="dig" title="Dig for the Ashen Heart here (G): needs a full day's movement">Dig</button></div>
     ${ui.path ? `<p class="route">Route: ${Math.ceil(ui.path[ui.path.length - 1].total / D.DAY_MP * 10) / 10} days of travel. Click the target again or press Space to march.</p>` : ''}`;
 }
 function townInfoHtml(t) {
@@ -946,6 +956,7 @@ function updateSide() {
   card.querySelectorAll('[data-act="book"]').forEach(el => el.onclick = () => h && openSpellbook(h));
   card.querySelectorAll('[data-act="enter"]').forEach(el => el.onclick = () => openTown(G.s.objects[+el.dataset.id]));
   card.querySelectorAll('[data-act="sleep"]').forEach(el => el.onclick = () => { if (h) { h.sleep = !h.sleep; updateSide(); } });
+  card.querySelectorAll('[data-act="dig"]').forEach(el => el.onclick = () => doDig());
   card.querySelectorAll('[data-act="town"]').forEach(el => el.onclick = () => t && openTown(t));
   card.querySelectorAll('[data-act="selvh"]').forEach(el => el.onclick = () => { const vh = t && Gm.heroAt(t.x, t.y); if (vh) selectHero(vh); });
 
@@ -1182,14 +1193,14 @@ function openTown(t) {
       hits.sort((a, b) => (a.back ? 1 : 0) - (b.back ? 1 : 0) || (b.y + b.h) - (a.y + a.h));
       return hits[0] || null;
     }
-    const regionName = key => (key === 'guild' ? `Mage Guild level ${Gm.guildLevel(t)}` : key.startsWith('dw') ? D.buildingName(t.faction, t.built[key + 'u'] ? key + 'u' : key) : key === 'hall' ? (t.built.hall3 ? 'Capitol' : t.built.hall2 ? 'City Hall' : 'Town Hall') : key === 'fort' ? (t.built.castle ? 'Castle' : t.built.citadel ? 'Citadel' : 'Fort') : SCENE_NAMES[key]);
+    const regionName = key => (key === 'forge' || key === 'grail' ? D.buildingName(t.faction, key) : key === 'guild' ? `Mage Guild level ${Gm.guildLevel(t)}` : key.startsWith('dw') ? D.buildingName(t.faction, t.built[key + 'u'] ? key + 'u' : key) : key === 'hall' ? (t.built.hall3 ? 'Capitol' : t.built.hall2 ? 'City Hall' : 'Town Hall') : key === 'fort' ? (t.built.castle ? 'Castle' : t.built.citadel ? 'Citadel' : 'Fort') : SCENE_NAMES[key]);
     cv.addEventListener('pointermove', e => {
       const r = regionAt(e); hover = r ? r.key : null; cv.style.cursor = r ? 'pointer' : 'default';
       if (r) { label.textContent = regionName(r.key); label.hidden = false; const rc = cv.getBoundingClientRect(); label.style.left = `${Math.min(rc.width / UIZ - 180, (e.clientX - rc.left) / UIZ + 14)}px`; label.style.top = `${(e.clientY - rc.top) / UIZ + 10}px`; }
       else label.hidden = true;
     });
     cv.addEventListener('pointerleave', () => { hover = null; label.hidden = true; });
-    cv.addEventListener('click', e => { const r = regionAt(e); if (!r) return; if (r.key === 'tavern') { openRecruitment(t).then(render); return; } if (r.key === 'guild') { openGuildRoom(t).then(render); return; } if (r.key === 'market' && t.built.market) { openMarket().then(() => { render(); updateTop(); }); return; } if (/^dw\d$/.test(r.key) && t.built[r.key]) { openDwelling(t, D.FACTIONS[t.faction].units[+r.key[2] - 1]).then(() => { render(); updateTop(); }); return; } if (r.key === 'hall' || r.key === 'fort') { popup = r.key; fortPick = null; hallPick = null; } else current = r.key; render(); });
+    cv.addEventListener('click', e => { const r = regionAt(e); if (!r) return; if (r.key === 'tavern') { openRecruitment(t).then(render); return; } if (r.key === 'guild') { openGuildRoom(t).then(render); return; } if (r.key === 'market' && t.built.market) { openMarket().then(() => { render(); updateTop(); }); return; } if (r.key === 'forge' && t.built.forge) { openForge(t).then(() => { render(); updateTop(); }); return; } if (r.key === 'grail' && t.built.grail) { const g = D.GRAILS[t.faction]; modal({ title: esc(g.name), cls: 'metal', html: `<p>${esc(g.desc)}</p><p>The monument also brings ${D.GRAIL_INCOME.toLocaleString()} auramite a day and half again as many troops each week.</p>` }); return; } if (/^dw\d$/.test(r.key) && t.built[r.key]) { openDwelling(t, D.FACTIONS[t.faction].units[+r.key[2] - 1]).then(() => { render(); updateTop(); }); return; } if (r.key === 'hall' || r.key === 'fort') { popup = r.key; fortPick = null; hallPick = null; } else current = r.key; render(); });
 
     // ---- panels ----
     function hallPanel(p) {
@@ -1198,7 +1209,7 @@ function openTown(t) {
       // Each chain shows one card: its next unbuilt step, or its top level once complete.
       const chain = ids => ids.find(id => !t.built[id]) || ids[ids.length - 1];
       const groups = [
-        ['Civic', [chain(['hall2', 'hall3']), 'tavern', 'market', 'depot']],
+        ['Civic', [chain(['hall2', 'hall3']), 'tavern', 'market', 'depot', 'forge']],
         ['Fortifications & magic', [chain(['fort', 'citadel', 'castle']), chain(['mg1', 'mg2', 'mg3', 'mg4', 'mg5'])]],
         ['Army', [1, 2, 3, 4, 5].map(n => chain(['dw' + n, 'dw' + n + 'u']))],
       ];
@@ -1223,8 +1234,8 @@ function openTown(t) {
       const art = TOWN_ART_FACTIONS.includes(t.faction);
       const chain = ids => ids.find(id => !t.built[id]) || ids[ids.length - 1];
       const ids = [chain(['hall2', 'hall3']), chain(['fort', 'citadel', 'castle']), chain(['mg1', 'mg2', 'mg3', 'mg4', 'mg5']), 'tavern',
-        'market', 'depot', chain(['dw1', 'dw1u']), ...[2, 3, 4, 5].map(n => chain(['dw' + n, 'dw' + n + 'u']))];
-      const rows = [ids.slice(0, 4), ids.slice(4, 7), ids.slice(7)];
+        'market', 'depot', 'forge', chain(['dw1', 'dw1u']), ...[2, 3, 4, 5].map(n => chain(['dw' + n, 'dw' + n + 'u']))];
+      const rows = [ids.slice(0, 4), ids.slice(4, 8), ids.slice(8)];
       const name = id => D.buildingName(t.faction, id);
       const card = id => {
         const st = Gm.buildStatus(t, id, p.res), rib = st === 'built' ? 'gold' : st === 'ok' ? 'green' : 'red';
@@ -1343,6 +1354,7 @@ function openTown(t) {
           ${t.built.mg1 ? `<button class="btn sm ${current === 'guild' ? 'on' : ''}" data-act="nav" data-k="guild">Mage Guild</button>` : ''}
           ${t.built.tavern ? `<button class="btn sm ${current === 'tavern' ? 'on' : ''}" data-act="nav" data-k="tavern">Hire</button>` : ''}
           ${t.built.market ? `<button class="btn sm ${current === 'market' ? 'on' : ''}" data-act="nav" data-k="market">Trade</button>` : ''}
+          ${t.built.forge ? `<button class="btn sm" data-act="nav" data-k="forge">Forge</button>` : ''}
           <button class="btn sm ${popup === 'fort' ? 'on' : ''}" data-act="pop" data-k="fort">Fort &amp; creatures</button>
           ${quote.count ? `<button class="btn sm primary" data-act="upgrade" title="${quote.count} troops can be upgraded">Upgrade troops</button>` : ''}
           <button class="btn sm" data-act="close">Leave town</button></div>`;
@@ -1354,6 +1366,7 @@ function openTown(t) {
       if (act === 'nav' && b.dataset.k === 'tavern') { openRecruitment(t).then(render); return; }
       if (act === 'nav' && b.dataset.k === 'guild') { openGuildRoom(t).then(render); return; }
       if (act === 'nav' && b.dataset.k === 'market') { openMarket().then(() => { render(); updateTop(); }); return; }
+      if (act === 'nav' && b.dataset.k === 'forge') { openForge(t).then(() => { render(); updateTop(); }); return; }
       if (act === 'recruit-open') { openRecruitment(t).then(render); return; }
       if (act === 'nav') { current = b.dataset.k; popup = null; return render(); }
       if (act === 'pop') { popup = b.dataset.k; fortPick = null; hallPick = null; return render(); }
@@ -1603,7 +1616,7 @@ function openHero(h) {
         const pair = sk.length > 4 ? sk.slice(r * 2, r * 2 + 2) : sk.slice(r, r + 1); if (!pair.length) return;
         // one skill per bar while they fit, two per bar beyond four; the level shows as I-III
         const two = sk.length > 4;
-        pair.forEach(([k, l], c) => html.push(`<div class="t-el t-skill ${two ? 'two' : ''}" title="${esc(D.SKILL_LEVELS[l - 1] + ' ' + D.SKILLS[k].name + ': ' + D.SKILLS[k].desc(D.skillValue(h, k)))}" style="${T.at(918 + c * 171, y + 1, two ? 169 : 340, 28)}"><span>${esc(D.SKILLS[k].name.toUpperCase())} ${'I'.repeat(l)}${two ? '' : ` <small>· ${esc(D.SKILLS[k].desc(D.skillValue(h, k)))}</small>`}</span></div>`));
+        pair.forEach(([k, l], c) => html.push(`<div class="t-el t-skill ${two ? 'two' : ''}" title="${esc(D.SKILL_LEVELS[l - 1] + ' ' + D.SKILLS[k].name + ': ' + D.SKILLS[k].desc(D.skillValue(h, k)))}" style="${T.at(918 + c * 171, y + 1, two ? 169 : 340, 28)}">${skillIcon(k)}<span>${esc(D.SKILLS[k].name.toUpperCase())} ${'I'.repeat(l)}${two ? '' : ` <small>· ${esc(D.SKILLS[k].desc(D.skillValue(h, k)))}</small>`}</span></div>`));
       });
       if (!sk.length) html.push(`<div class="t-el t-skill" style="${T.at(918, 138, 340, 28)}"><span>NO SKILLS RECORDED</span></div>`);
       }
@@ -1721,6 +1734,30 @@ function marketOffer(give, get) {
   if (give === 'auramite') return { g: D.MARKET.buy(get), r: 1 };              // n auramite -> 1 material
   const rate = Gm.barterRate(VP(), give, get); return rate ? { g: rate, r: 1 } : null;
 }
+// The Forge: the town's two war machines, bought for the commander standing in the town
+const spritePic = name => { const im = A.spriteImage(name); if (!im) return ''; if (im._url) return im._url;
+  const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; c.getContext('2d').drawImage(im, 0, 0);
+  return (im._url = c.toDataURL('image/png')); };
+function openForge(t) {
+  return modal({ title: D.buildingName(t.faction, 'forge'), cls: 'metal forge-win', buttons: [{ label: 'Close', value: null, cancel: true }],
+    html: '<div class="fg" id="fg"></div>',
+    onMount: (wrap) => {
+      const box = wrap.querySelector('#fg');
+      const render = () => {
+        const p = G.s.players[VP()], h = Gm.heroAt(t.x, t.y), mine = h && h.owner === t.owner ? h : null;
+        box.innerHTML = `<p class="fg-who">${mine ? `War machines for <b>${esc(mine.name)}</b>. Each commander can take one of each.` : 'A commander must be in the town to receive a war machine.'}</p>
+          <div class="fg-list">${Gm.forgeSells(t).map(k => { const U = D.UNITS[D.MACHINES[k]], has = mine && (mine.machines || []).includes(k), ok = mine && !has && Gm.canAfford(p.res, U.cost);
+            return `<div class="fg-card"><img src="${spritePic('unit_' + D.MACHINES[k])}" alt=""><div><h4>${esc(U.name)}</h4><p>${esc(U.desc)}</p>
+              <div class="fg-cost">${costHtml(U.cost)}</div>
+              <button class="btn sm ${ok ? 'primary' : ''}" data-buy="${k}" ${ok ? '' : 'disabled'}>${has ? 'Already with the army' : 'Buy'}</button></div></div>`; }).join('')}</div>
+          ${mine && (mine.machines || []).length ? `<p class="fg-who">With the army: ${(mine.machines || []).map(k => esc(D.UNITS[D.MACHINES[k]].name)).join(', ')}</p>` : ''}`;
+      };
+      box.addEventListener('click', e => { const b = e.target.closest('[data-buy]'); if (!b || b.disabled) return;
+        if (Gm.buyMachine(t, Gm.heroAt(t.x, t.y), b.dataset.buy)) { Audio.sfx('confirm'); updateTop?.(); } render(); });
+      render();
+    } });
+}
+
 function openMarket() {
   let give = null, get = null, qty = 0;
   return modal({ title: '', cls: 'market-win', buttons: [{ label: 'Close', value: null, cancel: true }],
@@ -1787,7 +1824,8 @@ io.choose = (title, text, buttons) => modal({ title: esc(title), html: `<p>${esc
 io.notice = (title, text) => modal({ title: esc(title), html: `<p>${esc(text)}</p>` });
 io.levelUp = (h, stat, opts) => (Audio.sfx('levelup'), modal({
   title: `${esc(h.name)} reaches level ${h.level}`,
-  html: `<p class="lvl-stat">+1 ${D.STAT_NAMES[stat]}</p><p>Choose a skill to learn or improve:</p>`,
+  html: `<p class="lvl-stat">+1 ${D.STAT_NAMES[stat]}</p><p>Choose a skill to learn or improve:</p>
+    <div class="lvl-skills">${opts.map(k => { const l = (h.skills[k] || 0) + 1; return `<div class="lvl-sk">${skillIcon(k, 'big')}<b>${esc(D.SKILL_LEVELS[l - 1])} ${esc(D.SKILLS[k].name)}</b><small>${esc(D.SKILLS[k].desc(D.SKILLS[k].v[l - 1]))}</small></div>`; }).join('')}</div>`,
   buttons: opts.map((k, i) => { const l = (h.skills[k] || 0) + 1; return { label: `${D.SKILL_LEVELS[l - 1]} ${D.SKILLS[k].name}: ${D.SKILLS[k].desc(D.SKILLS[k].v[l - 1])}`, value: k, primary: i === 0, cancel: i === 0 }; }),
   cls: 'levelup',
 }).then(v => v || opts[0]));
@@ -1847,14 +1885,59 @@ function showKingdom() {
       <h4>Mines</h4><div class="costs">${D.RES.map(r => `<span class="cost">${resImg(r)}${mines[r] || 0}</span>`).join('')}</div>
       <h4>Towns</h4><table class="ktab"><tr><th>Town</th><th>Income</th><th>Buildings</th><th>Ready to recruit</th><th>Visitor</th></tr>${towns}</table>
       <h4>Commanders</h4><table class="ktab"><tr><th>Name</th><th>Level</th><th>Army strength</th><th>Movement</th><th>Mana</th></tr>${heroes}</table>
-      ${G.s.weekEvent ? `<p class="muted">This week: <b>${esc(G.s.weekEvent.title)}</b>. ${esc(G.s.weekEvent.desc)}</p>` : ''}`,
+      ${G.s.weekEvent ? `<p class="muted">This week: <b>${esc(G.s.weekEvent.title)}</b>. ${esc(G.s.weekEvent.desc)}</p>` : ''}
+      ${G.s.grail ? `<p><button class="btn sm" data-puzzle="1">Puzzle Map of the Ashen Heart (P)</button> <small class="muted">${(p.obelisks || []).length} of ${Object.values(s.objects).filter(o => o.type === 'site' && o.kind === 'obelisk').length} obelisks read${G.s.grail.found ? ' · the Heart has been found' : ''}</small></p>` : ''}`,
     onMount: (wrap, close) => wrap.addEventListener('click', e => {
+      if (e.target.closest('[data-puzzle]')) { close(null); showPuzzle(); return; }
       const t = e.target.closest('[data-town]'), h = e.target.closest('[data-hero]');
       if (t) { close(null); openTown(G.s.objects[+t.dataset.town]); }
       if (h) { close(null); selectHero(G.s.heroes[+h.dataset.hero]); }
     }),
   });
 }
+
+// ---------------- the Ashen Heart ----------------
+function doDig() {
+  const h = selHero(); if (!h || ui.busy || !G.s || G.s.over) return;
+  const msg = Gm.dig(h); Audio.sfx('click'); toast(msg, /ASHEN HEART/.test(msg) ? 'good' : null); updateUI();
+}
+// the puzzle map: the land around the Heart, hidden under pieces that the obelisks remove one by one; the X marks the spot
+// faction puzzle windows (tools/puzzle_art.py): a frame with an empty screen and a cover picture cut into 5 x 3 pieces
+let PUZ = null;
+fetch('assets/ui/puzzle/puzzle.json').then(r => r.json()).then(j => { PUZ = j; }).catch(() => {});
+function showPuzzle() {
+  const s = G.s, p = s.players[VP()], gr = s.grail; if (!gr) return;
+  const total = Math.max(1, Object.values(s.objects).filter(o => o.type === 'site' && o.kind === 'obelisk').length), got = (p.obelisks || []).length;
+  const fac = PUZ && PUZ[p.faction] ? p.faction : null, P = fac && PUZ[fac];
+  const frame = fac ? `assets/ui/puzzle/${fac}_window.webp` : 'assets/ui/puzzle_frame.webp';
+  const box = P ? `left:${P.screen[0] / P.w * 100}%;top:${P.screen[1] / P.h * 100}%;width:${P.screen[2] / P.w * 100}%;height:${P.screen[3] / P.h * 100}%` : '';
+  const ar = P ? `${P.w} / ${P.h}` : '1376 / 768';
+  const cw = 1180, ch = P ? Math.round(cw * P.screen[3] / P.screen[2]) : 560;
+  return modal({ title: 'Puzzle Map · the Ashen Heart', cls: 'puzzle-win', buttons: [{ label: 'Close', value: null, primary: true, cancel: true }],
+    html: `<div class="pz" style="aspect-ratio:${ar}"><img class="pz-frame" src="${frame}" alt=""><canvas id="pz-cv" width="${cw}" height="${ch}" style="${box}"></canvas></div><p class="muted">${got} of ${total} obelisks read. Visit Relic Obelisks to remove more pieces, then stand on the X and Dig (G) with a full day's movement.</p>`,
+    onMount: wrap => {
+      const cv = wrap.querySelector('#pz-cv'), g = cv.getContext('2d'), VW = 40, VH = Math.max(12, Math.round(VW * ch / cw));
+      const LH = s.LH || s.H, x0 = Math.max(0, Math.min(s.W - VW, gr.x - VW / 2 + gr.ox)), y0 = Math.max(0, Math.min(LH - VH, gr.y - VH / 2 + gr.oy)), k = cv.width / VW, kh = cv.height / VH;
+      for (let y = 0; y < VH; y++) for (let x = 0; x < VW; x++) {
+        const T = s.tiles[(y0 + y) * s.W + x0 + x]; if (!T) continue;
+        g.fillStyle = T.road ? '#8a7a62' : T.t === 4 ? '#3a3026' : D.TERRAIN[T.t].base; g.fillRect(x * k, y * kh, k + 0.5, kh + 0.5);
+      }
+      g.fillStyle = fac ? 'rgba(10,30,40,0.25)' : 'rgba(70,50,30,0.35)'; g.fillRect(0, 0, cv.width, cv.height);
+      const X = (gr.x - x0 + 0.5) * k, Y = (gr.y - y0 + 0.5) * kh;
+      g.strokeStyle = '#b01818'; g.lineWidth = 6; g.beginPath(); g.moveTo(X - 14, Y - 14); g.lineTo(X + 14, Y + 14); g.moveTo(X + 14, Y - 14); g.lineTo(X - 14, Y + 14); g.stroke();
+      // the pieces still in place show the faction's picture
+      const PC = 5, PR = 3, n = PC * PR, rnd = mulberryLite(s.seed || 1), order = [...Array(n).keys()].sort(() => rnd() - 0.5);
+      const off = new Set(order.slice(0, Math.round(n * Math.min(1, got / total))));
+      const pw = cv.width / PC, ph = cv.height / PR;
+      const draw = img => { for (let i = 0; i < n; i++) { if (off.has(i)) continue; const cx = (i % PC) * pw, cy = Math.floor(i / PC) * ph;
+        if (img) { const sw = img.width / PC, sh = img.height / PR; g.drawImage(img, (i % PC) * sw, Math.floor(i / PC) * sh, sw, sh, cx, cy, pw, ph); }
+        else { const gg = g.createLinearGradient(cx, cy, cx + pw, cy + ph); gg.addColorStop(0, '#5a4630'); gg.addColorStop(1, '#3e2f20'); g.fillStyle = gg; g.fillRect(cx, cy, pw, ph); }
+        g.strokeStyle = 'rgba(0,0,0,.85)'; g.lineWidth = 3; g.strokeRect(cx + 1, cy + 1, pw - 2, ph - 2);
+        g.strokeStyle = 'rgba(255,255,255,.12)'; g.lineWidth = 1; g.strokeRect(cx + 3, cy + 3, pw - 6, ph - 6); } };
+      if (fac) { const img = new Image(); img.onload = () => draw(img); img.onerror = () => draw(null); img.src = `assets/ui/puzzle/${fac}_cover.webp`; } else draw(null);
+    } });
+}
+const mulberryLite = a => () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 
 // ---------------- menu ----------------
 function showHelp() {

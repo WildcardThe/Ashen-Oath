@@ -1,8 +1,8 @@
 // Adventure-layer game state and rules. UI talks to the player through the `io` hooks.
 import {
-  TERRAIN, UNITS, FACTIONS, BUILDINGS, RES_INFO, MINES, ARTIFACTS, PLAYER_COLORS, DAY_MP, TOWN_SIGHT,
+  PLAYABLE_FACTIONS, TERRAIN, UNITS, FACTIONS, BUILDINGS, RES_INFO, MINES, ARTIFACTS, PLAYER_COLORS, DAY_MP, TOWN_SIGHT,
   HIRE_COST, MAX_HEROES, MARKET, AI_LEVELS, ROAD_COST, RES, START_RES, unitValue, hstat, maxMana, maxMp, xpForLevel, buildingCost,
-  HERO_DEFS, SKILLS, MAX_SKILLS, SPELLS, SITES, KEY_COLORS, STAT_NAMES, artifactsByRarity, SLOTS, slotsFor, skillLevel, skillValue, heroSight, maxSpellLevel, equipped,
+  HERO_DEFS, SKILLS, MAX_SKILLS, learnableSkills, heroFaction, MACHINES, FORGE_SELLS, GRAILS, GRAIL_INCOME, SPELLS, SITES, KEY_COLORS, STAT_NAMES, artifactsByRarity, SLOTS, slotsFor, skillLevel, skillValue, heroSight, maxSpellLevel, equipped,
 } from './data.js';
 import { generateMap, Heap, DIRS8, mulberry32, TOWN_FOOT, MINE_FOOT } from './map.js';
 import { createBattle, autoBattle, finishBattle } from './combat.js';
@@ -77,13 +77,13 @@ export const HOME_GROUND = { concord: 0, hollow: 6, rustbound: 7, scrapjaw: 1, d
 // cfg.players: [{ faction, human, team, commander, bonus }] (row order = colour order); older calls pass a faction
 export function newGame(cfg) {
   let { faction, seed = (Math.random() * 1e9) | 0, template = 'duel', size = 'M', aiLevel = 1, monsters = 1, treasure = 1, terrain = 'mixed', startRes = 1, weekEvents = true, space = false, levels = 1 } = cfg;
-  const pick1 = a => a[Math.floor(rnd0() * a.length)], FKEYS = Object.keys(FACTIONS);
+  const pick1 = a => a[Math.floor(rnd0() * a.length)], FKEYS = PLAYABLE_FACTIONS;
   let cfgP = cfg.players;
   if (!cfgP) {   // the rival is one of the other factions
     const others = FKEYS.filter(f => f !== faction);
     cfgP = [{ faction, human: true, team: 0 }, { faction: pick1(others), human: false, team: 1 }];
   }
-  cfgP = cfgP.map((q, i) => ({ ...q, faction: FACTIONS[q.faction] ? q.faction : pick1(FKEYS), team: q.team ?? i }));
+  cfgP = cfgP.map((q, i) => ({ ...q, faction: FKEYS.includes(q.faction) ? q.faction : pick1(FKEYS), team: q.team ?? i }));
   // each homeland is the native ground of its faction
   const m = generateMap(seed, { template, size, players: cfgP.length, monsters, treasure, terrain, space, levels, homeGround: cfgP.map(q => HOME_GROUND[q.faction]) });
   const AL = AI_LEVELS[aiLevel] || AI_LEVELS[1];
@@ -91,16 +91,16 @@ export function newGame(cfg) {
   const mk = (id, q) => ({
     id, human: !!q.human, faction: q.faction, team: q.team, name: q.human ? q.name || 'You' : FACTIONS[q.faction].name, color: q.color || PLAYER_COLORS[id % PLAYER_COLORS.length],
     res: Object.fromEntries(Object.entries(START_RES).map(([k, v]) => [k, Math.round(v * startRes * (q.human ? 1 : AL.start))])),
-    explored: new Array(m.W * m.H).fill(0), pool: [...shuffle(FACTIONS[q.faction].heroes.slice()), ...shuffle(Object.values(FACTIONS).filter(F => F !== FACTIONS[q.faction]).flatMap(F => F.heroes))], retreated: [], alive: true,
+    explored: new Array(m.W * m.H).fill(0), pool: [...shuffle(FACTIONS[q.faction].heroes.slice()), ...shuffle(FKEYS.filter(k => k !== q.faction).flatMap(k => FACTIONS[k].heroes))], retreated: [], alive: true,
   });
   G.s = {
     version: 4, template, seed, W: m.W, H: m.H, LH: m.LH || m.H, levels: m.levels || 1, tiles: m.tiles, scenery: m.scenery, rivers: m.rivers || [], objects: {}, nextId: 1, heroes: {}, day: 1, current: 0, over: null,
-    aiLevel, weekEvents, players: cfgP.map((q, i) => mk(i, q)),
+    aiLevel, weekEvents, players: cfgP.map((q, i) => mk(i, q)), grail: m.grail ? { ...m.grail, found: false } : null,
   };
   objIndex.clear(); guardSet.clear();
   const rnd = mulberry32(seed ^ 0x5bd1e995);
   m.towns.forEach((t, i) => {
-    const f = t.owner === null ? Object.keys(FACTIONS)[Math.floor(rnd() * Object.keys(FACTIONS).length)] : G.s.players[t.owner].faction;
+    const f = t.owner === null ? PLAYABLE_FACTIONS[Math.floor(rnd() * PLAYABLE_FACTIONS.length)] : G.s.players[t.owner].faction;
     const names = FACTIONS[f].townNames;
     const town = addObj({
       type: 'town', x: t.x, y: t.y, owner: t.owner, faction: f, name: names[i % names.length],
@@ -208,7 +208,9 @@ export function reveal(pid, x, y, r) {
 }
 
 // ---------- economy ----------
-export const townIncome = t => (t.built.hall3 ? 2000 : t.built.hall2 ? 1000 : 500);
+export const townIncome = t => (t.built.hall3 ? 2000 : t.built.hall2 ? 1000 : 500) + (t.built.grail ? GRAIL_INCOME : 0);
+// factions whose Grail monument a lord holds (a captured town's monument still counts)
+export const grailsOf = pid => (pid == null ? [] : Object.values(G.s.objects).filter(o => o.type === 'town' && o.owner === pid && o.built.grail).map(o => o.faction));
 export function dailyIncome(pid) {
   const r = Object.fromEntries(RES.map(k => [k, 0]));
   for (const o of Object.values(G.s.objects)) {
@@ -229,7 +231,7 @@ export function dailyIncome(pid) {
 export function canAfford(res, cost, n = 1) { return Object.entries(cost).every(([k, v]) => res[k] >= v * n); }
 function pay(res, cost, n = 1) { for (const [k, v] of Object.entries(cost)) res[k] -= v * n; }
 
-export const growthMult = t => 1 + (t.built.depot ? 0.5 : 0) + (t.built.citadel ? 0.5 : 0) + (t.built.castle ? 0.5 : 0);
+export const growthMult = t => 1 + (t.built.depot ? 0.5 : 0) + (t.built.citadel ? 0.5 : 0) + (t.built.castle ? 0.5 : 0) + (t.built.grail ? 0.5 + (t.faction === 'rustbound' ? 0.5 : 0) : 0);
 function weeklyGrowth(t) {
   const us = FACTIONS[t.faction].units;
   for (let tier = 1; tier <= 5; tier++) {
@@ -239,9 +241,22 @@ function weeklyGrowth(t) {
     const ev = G.s.weekEvent;
     if (ev && ev.type === 'unit' && ev.unit === u) n += UNITS[u].tier >= 4 ? 2 : 5;
     if (ev && ev.type === 'famine') n = Math.ceil(n / 2);
+    // the Fourfold Covenant's Grail: its cult steals a fifth of every enemy town's growth for its own town
+    if (t.owner !== null) for (const c of Object.values(G.s.objects)) {
+      if (c.type !== 'town' || c === t || !c.built.grail || c.faction !== 'brood' || c.owner == null || !isEnemy(c.owner, t.owner)) continue;
+      const take = Math.floor(n / 5); if (!take) continue; n -= take;
+      const cu = FACTIONS[c.faction].units[tier - 1]; c.avail[cu] = (c.avail[cu] || 0) + Math.max(1, Math.round(take * UNITS[cu].growth / Math.max(1, UNITS[u].growth)));
+    }
     if (t.owner === null) addToArmy(t.garrison, u, n);
     else t.avail[u] = (t.avail[u] || 0) + n;
   }
+}
+// ---------- the Forge: war machines for a commander in the town ----------
+export const forgeSells = t => FORGE_SELLS[t.faction] || ['bombard', 'medicae'];
+export function buyMachine(t, h, key) {
+  const p = G.s.players[t.owner], U = UNITS[MACHINES[key]];
+  if (!t.built.forge || !h || h.owner !== t.owner || (h.machines || []).includes(key) || !canAfford(p.res, U.cost)) return false;
+  pay(p.res, U.cost); (h.machines = h.machines || []).push(key); return true;
 }
 
 export function buildStatus(t, id, res) {
@@ -368,6 +383,10 @@ export function stepCost(fromI, toI, h = null) {
   const diag = (fromI % s.W) !== (toI % s.W) && Math.floor(fromI / s.W) !== Math.floor(toI / s.W);
   let base = tf.road && tt.road ? ROAD_COST : TERRAIN[tt.t].pass ? TERRAIN[tt.t].cost : 125;
   if (flying(h)) base = Math.min(base, 100);
+  if (h && h.boat) {   // vessels sail further with Void Navigation, Abyss Lore, flagged Navigator Spires and the Pale Fang Grail
+    const spires = Object.values(s.objects).filter(o => o.type === 'site' && o.kind === 'navspire' && o.owner === h.owner).length;
+    base = base / (1 + skillValue(h, 'navigation') + 0.25 * skillLevel(h, 'abyss') + 0.33 * Math.min(2, spires) + (grailsOf(h.owner).includes('palefang') ? 1 : 0));
+  }
   if (base > 100) base = 100 + (base - 100) * (1 - roughCut(h));
   return Math.round(base * (diag ? 1.414 : 1));
 }
@@ -474,10 +493,36 @@ export function leaveVessel(h) {
 function enterOwnTown(h, t) {
   leaveVessel(h);
   h.x = t.x; h.y = t.y;
+  raiseGrail(h, t);
   const n = learnFromGuild(h, t);
   if (n && isHuman(h.owner)) message(`${h.name} learns ${n} new spell${n > 1 ? 's' : ''} at the Mage Guild.`, h.owner);
 }
 export function visitTown(h, t) { enterOwnTown(h, t); }
+
+// ---------- the Ashen Heart (Grail) ----------
+export const hasHeart = h => h.backpack.includes('ashenheart') || Object.values(h.equip || {}).includes('ashenheart');
+// dig where the commander stands: needs a full day's movement; the pit stays on the map
+export function dig(h) {
+  const s = G.s, i = h.y * s.W + h.x, T = s.tiles[i];
+  if (h.boat) return 'You cannot dig from a vessel.';
+  if (objAt(h.x, h.y)) return 'You cannot dig here.';
+  if (T.pit) return 'This ground has already been dug.';
+  if (h.mp < maxMp(h)) return `${h.name} needs a full day's movement to dig.`;
+  T.pit = true; h.mp = 0;
+  if (s.grail && !s.grail.found && s.grail.x === h.x && s.grail.y === h.y) {
+    s.grail.found = true; giveArtifact(h, 'ashenheart');
+    return `${h.name}'s diggers strike something buried deep: THE ASHEN HEART! Bring it to one of your towns to raise a Grail monument.`;
+  }
+  return `${h.name}'s diggers find nothing but ash and stone.`;
+}
+// bringing the Heart into one of your towns raises the faction's Grail monument there
+function raiseGrail(h, t) {
+  if (!hasHeart(h) || t.built.grail) return;
+  t.built.grail = true;
+  h.backpack = h.backpack.filter(a => a !== 'ashenheart'); for (const k in h.equip) if (h.equip[k] === 'ashenheart') h.equip[k] = null;
+  const g = GRAILS[t.faction];
+  message(`${h.name} sets the Ashen Heart into the earth of ${t.name}: the ${g.name} rises! ${g.desc} The town also earns ${GRAIL_INCOME} auramite a day and grows half again as many troops.`, h.owner);
+}
 
 // ---------- artifacts ----------
 export function giveArtifact(h, id) {
@@ -584,23 +629,34 @@ export async function interact(h, x, y) {
       reveal(h.owner, h.x, h.y, heroSight(h)); await io.boardFx?.(h);
       message(`${h.name} boards the void vessel.`, h.owner);
       break;
-    case 'dock': {   // the visitor raises their banner over the dock, and may build a vessel when none is moored beside it
+    case 'dock': {   // the visitor raises their banner over the dock; there a vessel can be boarded, or a new one built
       if (o.owner !== h.owner) { o.owner = h.owner; message(`${h.name} raises your banner over the Void Dock.`, h.owner); }
-      const near = Object.values(s.objects).some(q => q.type === 'vessel' && Math.max(Math.abs(q.x - o.x), Math.abs(q.y - o.y)) <= 2);
-      const spot = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]].map(([dx, dy]) => [o.x + dx, o.y + dy])
-        .find(([x, y]) => x >= 0 && y >= 0 && x < s.W && y < s.H && s.tiles[y * s.W + x].t === 11 && !s.tiles[y * s.W + x].ast && !objAt(x, y) && !heroAt(x, y));
-      if (near) { message('A void vessel is already moored at this dock.', h.owner); break; }
-      if (!spot) { message('There is no open space beside the dock to launch a vessel.', h.owner); break; }
+      const around = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]].map(([dx, dy]) => [o.x + dx, o.y + dy])
+        .filter(([x, y]) => x >= 0 && y >= 0 && x < s.W && y < s.H);
+      const moored = around.map(([x, y]) => objAt(x, y)).find(q => q && q.type === 'vessel');
+      // a launch spot: open space beside the dock; one that also touches open shore is preferred, so it can be boarded from land too
+      const openV = around.filter(([x, y]) => s.tiles[y * s.W + x].t === 11 && !s.tiles[y * s.W + x].ast && !objAt(x, y) && !heroAt(x, y));
+      const shore = ([x, y]) => [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]].some(([dx, dy]) => { const X = x + dx, Y = y + dy;
+        return X >= 0 && Y >= 0 && X < s.W && Y < s.H && (X !== o.x || Y !== o.y) && passable(s.tiles[Y * s.W + X]) && !objAt(X, Y); });
+      const spot = openV.find(shore) || openV[0];
+      const afford = p.res.auramite >= VESSEL_COST.auramite && p.res.adamantium >= VESSEL_COST.adamantium;
+      const board = v => { removeObj(v); h.x = v.x; h.y = v.y; h.boat = true; h.mp = 0; h.safe = false; setVesselDir(h, v.x - o.x, v.y - o.y); reveal(h.owner, h.x, h.y, heroSight(h)); };
+      const build = () => { p.res.auramite -= VESSEL_COST.auramite; p.res.adamantium -= VESSEL_COST.adamantium; return addObj({ type: 'vessel', x: spot[0], y: spot[1] }); };
       if (!human) {   // the AI launches one when it can spare the cost
-        if (p.res.auramite >= VESSEL_COST.auramite + 3000 && p.res.adamantium >= VESSEL_COST.adamantium + 5) {
-          p.res.auramite -= VESSEL_COST.auramite; p.res.adamantium -= VESSEL_COST.adamantium; addObj({ type: 'vessel', x: spot[0], y: spot[1] });
-        }
+        if (!moored && spot && p.res.auramite >= VESSEL_COST.auramite + 3000 && p.res.adamantium >= VESSEL_COST.adamantium + 5) build();
         break;
       }
-      if (p.res.auramite < VESSEL_COST.auramite || p.res.adamantium < VESSEL_COST.adamantium) { message(`A void vessel costs ${VESSEL_COST.auramite} auramite and ${VESSEL_COST.adamantium} adamantium.`, h.owner); break; }
-      if (await io.choose?.('Void Dock', `Build a void vessel for ${VESSEL_COST.auramite} auramite and ${VESSEL_COST.adamantium} adamantium?`, [{ label: 'Not now', value: false }, { label: 'Build', value: true, primary: true }])) {
-        p.res.auramite -= VESSEL_COST.auramite; p.res.adamantium -= VESSEL_COST.adamantium;
-        addObj({ type: 'vessel', x: spot[0], y: spot[1] }); message('A void vessel is launched and moored beside the dock.', h.owner);
+      const cost = `${VESSEL_COST.auramite} auramite and ${VESSEL_COST.adamantium} adamantium`;
+      const text = [moored ? 'A void vessel is moored at the dock.' : 'No vessel is moored here.',
+        spot ? (afford ? `A new vessel costs ${cost}.` : `A new vessel costs ${cost}, more than you have.`) : 'There is no open space beside the dock to launch another vessel.'].join(' ');
+      const buttons = [{ label: 'Leave', value: null }];
+      if (moored) buttons.push({ label: 'Board the vessel', value: 'board', primary: true });
+      if (spot && afford) { buttons.push({ label: 'Build a vessel', value: 'build', primary: !moored }); buttons.push({ label: 'Build and board', value: 'buildboard' }); }
+      const pick = await io.choose?.('Void Dock', text, buttons);
+      if (pick === 'board') { board(moored); await io.boardFx?.(h); message(`${h.name} goes aboard the void vessel.`, h.owner); }
+      else if (pick === 'build' || pick === 'buildboard') {
+        const v = build(); message('A void vessel is launched and moored beside the dock.', h.owner);
+        if (pick === 'buildboard') { board(v); await io.boardFx?.(h); }
       }
       break;
     }
@@ -629,6 +685,12 @@ export async function interact(h, x, y) {
       message('From the watchtower your scouts survey the wastes.', h.owner);
       break;
     case 'monster': {
+      const dip = skillValue(h, 'diplomacy');
+      if (dip && !o.noJoin && o.count * unitValue(o.unit) < armyStrength(h.army, h) * 0.5 && Math.random() < dip) {
+        const join = human ? await io.choose?.('Diplomacy', `The ${UNITS[o.unit].name} (${o.count}) offer to join ${h.name}'s army.`, [{ label: 'Fight them', value: false }, { label: 'Accept them', value: true, primary: true }]) : true;
+        if (join && addToArmy(h.army, o.unit, o.count)) { removeObj(o); message(`The ${UNITS[o.unit].name} join ${h.name}.`, h.owner); break; }
+        o.noJoin = true;
+      }
       if (human) { const ok = await io.confirmMonster(h, o); if (!ok) return; G.quickNext = ok === 'quick'; }
       await fightMonster(h, o);
       break;
@@ -648,16 +710,23 @@ export async function interact(h, x, y) {
 }
 
 // ---------- adventure-map structures ----------
+// where a commander arrives beside a gate: an unguarded tile if there is one, else a guarded one (its guard then attacks)
 function freeTileNear(x, y) {
-  const s = G.s;
-  const order = [[0, 1], [-1, 1], [1, 1], [-1, 0], [1, 0], [0, 2], [-2, 1], [2, 1], [-1, 2], [1, 2], [0, -1], [-2, 0], [2, 0]];
-  for (const [dx, dy] of order) {
+  const s = G.s, LH = s.LH || s.H, top = Math.floor(y / LH) * LH;
+  const order = [[0, 1], [-1, 1], [1, 1], [-1, 0], [1, 0], [0, 2], [-2, 1], [2, 1], [-1, 2], [1, 2], [0, -1], [-1, -1], [1, -1], [-2, 0], [2, 0],
+    [-2, 2], [2, 2], [0, 3], [-3, 1], [3, 1], [-2, -1], [2, -1], [0, -2], [-3, 0], [3, 0]];
+  for (const guarded of [false, true]) for (const [dx, dy] of order) {
     const nx = x + dx, ny = y + dy;
-    if (nx < 1 || ny < 1 || nx >= s.W - 1 || ny >= s.H - 1) continue;
+    if (nx < 1 || ny < top + 1 || nx >= s.W - 1 || ny >= Math.min(s.H, top + LH) - 1) continue;
     const i = ny * s.W + nx;
-    if (passable(s.tiles[i]) && !objAt(nx, ny) && !heroAt(nx, ny) && !isGuarded(i)) return { x: nx, y: ny };
+    if (passable(s.tiles[i]) && !objAt(nx, ny) && !heroAt(nx, ny) && isGuarded(i) === guarded) return { x: nx, y: ny };
   }
   return null;
+}
+// after arriving through a gate on a guarded tile, the guard attacks
+async function guardAttack(h) {
+  if (!isGuarded(h.y * G.s.W + h.x)) return;
+  const m = guardingMonster(h.x, h.y); if (m) await interact(h, m.x, m.y);
 }
 const pick = a => a[Math.floor(Math.random() * a.length)];
 
@@ -682,7 +751,7 @@ function learnSkill(h, k) {
   if (Object.keys(h.skills).length >= MAX_SKILLS) return false;
   h.skills[k] = 1; return true;
 }
-const freshSkills = h => Object.keys(h.skills).length < MAX_SKILLS ? Object.keys(SKILLS).filter(k => !h.skills[k]) : [];
+const freshSkills = h => Object.keys(h.skills).length < MAX_SKILLS ? learnableSkills(h).filter(k => !h.skills[k]) : [];
 // Temporary blessings last until the commander's next battle.
 function bless(h, morale = 0, luck = 0) { h.tmp = h.tmp || {}; h.tmp.morale = Math.max(h.tmp.morale || 0, morale); h.tmp.luck = Math.max(h.tmp.luck || 0, luck); }
 function unexplore(pid, x, y, r) {
@@ -724,6 +793,8 @@ function bankLoot(o) {
       return { res: Object.fromEntries(RARES.map(k => [k, 5])) };
     }
     case 'blastdoor': return { res: { auramite: 3000, [pick(RARES)]: 3 }, arts: [Math.random() < 0.5 ? 'M' : 'm'] };
+    case 'voidhulk': return { res: { auramite: 3000, plasteel: 3 }, arts: [Math.random() < 0.4 ? 'M' : 'm'] };
+    case 'titangrave': { const [a, b] = shuffle(RARES.slice()); return { res: { auramite: 15000, [a]: 8, [b]: 8 }, arts: ['R', 'M'] }; }
   }
   return { res: { auramite: 1000 } };
 }
@@ -877,8 +948,23 @@ async function visitSite0(h, o) {
     }
     case 'monolith': markHero(); await notice(S.name, `${h.name} reads the monolith's data-streams: +1,000 experience.`); await gainXp(h, 1000); return;
     case 'engine': { markHero(); const need = xpForLevel(h.level + 1) - h.xp; await notice(S.name, `The engine's cogitators teach ${h.name} a lifetime of lessons.`); await gainXp(h, need); return; }
+    case 'siren': {
+      let lost = 0;
+      for (let i = 0; i < h.army.length; i++) { const st = h.army[i]; if (!st) continue; const n = Math.floor(st.count * 0.3); if (n && st.count > 1) { st.count -= n; lost += n * UNITS[st.type].hp; } }
+      markHero(); const xp = lost * 4;
+      await notice(S.name, lost ? `The beacon's song draws a third of ${h.name}'s troops into the void. The survivors are hardened: +${xp} experience.` : `${h.name}'s troops resist the song.`);
+      if (xp) await gainXp(h, xp);
+      return;
+    }
+    case 'vchoir': markHeroWeek(); bless(h, 0, 1); say(`The astropaths sing over ${h.name}'s fleet: +1 luck for the next battle.`); return;
+    case 'navspire': if (o.owner !== h.owner) { o.owner = h.owner; say(`${h.name} flags the Navigator Spire: your vessels sail farther.`); } else say('The Navigator Spire already guides your vessels.'); return;
+    case 'vacademy': {
+      const k = !h.skills.navigation ? 'navigation' : pick(['logistics', 'scouting', 'offense', 'armorer', 'tactics'].filter(q => !h.skills[q])) || null;
+      if (!k || !learnSkill(h, k)) { markHero(); await notice(S.name, `The academy has nothing new to teach ${h.name}.`); return; }
+      markHero(); await notice(S.name, `The void-pilots of the academy teach ${h.name} Basic ${SKILLS[k].name}.`); return;
+    }
     case 'hermit': {
-      const k = o.skill && SKILLS[o.skill] ? o.skill : (o.skill = pick(Object.keys(SKILLS)));
+      const k = o.skill && SKILLS[o.skill] && !SKILLS[o.skill].faction ? o.skill : (o.skill = pick(Object.keys(SKILLS).filter(q => !SKILLS[q].faction)));
       if (h.skills[k]) { await notice(S.name, `The hermit teaches ${SKILLS[k].name}, which ${h.name} already knows.`); return; }
       if (!learnSkill(h, k)) { await notice(S.name, `${h.name} has no room to learn ${SKILLS[k].name}.`); return; }
       markHero(); await notice(S.name, `The hermit teaches ${h.name} Basic ${SKILLS[k].name}.`);
@@ -886,7 +972,7 @@ async function visitSite0(h, o) {
     }
     case 'academy': {
       const fresh = freshSkills(h);
-      if (!o.offer) o.offer = shuffle(Object.keys(SKILLS)).slice(0, 4);
+      if (!o.offer) o.offer = shuffle(Object.keys(SKILLS).filter(q => !SKILLS[q].faction)).slice(0, 4);
       const offer = o.offer.filter(k => fresh.includes(k));
       if (!offer.length) { await notice(S.name, `The academy has nothing new to teach ${h.name}.`); return; }
       if (p.res.auramite < 2000) { await notice(S.name, 'Each course costs 2,000 auramite. You cannot afford one.'); return; }
@@ -947,6 +1033,13 @@ async function visitSite0(h, o) {
     case 'auspex': reveal(h.owner, o.x, o.y, 15); say('The auspex array sweeps the wastes.'); return;
     case 'shroud': markWeek(); unexplore(h.owner, o.x, o.y, 10); say('The shroud generator hums: the land around it vanishes from enemy maps.'); return;
     case 'obelisk': {
+      // a piece of the map to the Ashen Heart
+      p.obelisks = p.obelisks || [];
+      const total = Object.values(s.objects).filter(q => q.type === 'site' && q.kind === 'obelisk').length;
+      if (s.grail && !p.obelisks.includes(o.id)) {
+        p.obelisks.push(o.id);
+        await notice(S.name, `The carvings hold a piece of the map to the Ashen Heart (${p.obelisks.length} of ${total}). Open the Puzzle Map from the Kingdom window (P) to see where it lies buried.`);
+      }
       const relics = Object.values(s.objects).filter(q => q.type === 'relic').sort((a, b) => 'TmMR'.indexOf(ARTIFACTS[b.relic].r) - 'TmMR'.indexOf(ARTIFACTS[a.relic].r));
       const t = relics.find(q => !p.explored[q.y * s.W + q.x]) || relics[0];
       if (!t) { say('The obelisk\'s carvings point to relics already taken.'); return; }
@@ -967,7 +1060,7 @@ async function visitSite0(h, o) {
       if (!spot) { say('The gate flickers but the far side is blocked.'); return; }
       h.x = spot.x; h.y = spot.y; reveal(h.owner, h.x, h.y, heroSight(h));
       say(`${h.name} steps through the Teleportarium Gate.`);
-      await io.step?.(h);
+      await io.step?.(h); await guardAttack(h);
       return;
     }
     case 'undergate': {   // down into the Undervoid, or back up to the surface
@@ -978,7 +1071,7 @@ async function visitSite0(h, o) {
       await io.gateFx?.(h);
       h.x = spot.x; h.y = spot.y; reveal(h.owner, h.x, h.y, heroSight(h));
       say(`${h.name} steps through the Rift Gate ${down ? 'down into the Undervoid' : 'back up to the surface'}.`);
-      await io.gateFx?.(h); await io.step?.(h);
+      await io.gateFx?.(h); await io.step?.(h); await guardAttack(h);
       return;
     }
     case 'keystation': {
@@ -1094,15 +1187,26 @@ function armyUnits(army) {
 async function runBattle(att, def, opts = {}) {
   const hs = isHuman(att.owner) ? 0 : isHuman(def.owner) ? 1 : -1;
   const hsAll = [att.owner, def.owner].map((o, i) => (isHuman(o) ? i : -1)).filter(i => i >= 0);   // hot-seat: both sides human
-  const b = createBattle(att, def, opts);
   // the ground of the battlefield: the defender's tile (town or monster), else where the attacker stands
-  const at = opts.at || att.hero; if (at) { const T = G.s.tiles[at.y * G.s.W + at.x]; b.terrain = T ? T.t : 0; }
+  const at = opts.at || att.hero; const Tg = at && G.s.tiles[at.y * G.s.W + at.x];
+  for (const sd of [att, def]) { sd.machines = sd.hero ? (sd.hero.machines || []).slice() : []; sd.grails = grailsOf(sd.owner); }
+  const b = createBattle(att, def, { ...opts, terrain: Tg ? Tg.t : 0 });
+  if (Tg) b.terrain = Tg.t;
   const before = [att, def].map(sd => sd.hero ? sd.hero.army.map(st => st && { ...st }) : null);
   if (hs >= 0 && G.quickNext) { G.quickNext = false; autoBattle(b); await io.quickResult?.(b, hs); }
   else if (hs >= 0) await io.battle(b, hsAll.length > 1 ? hsAll : hs); else autoBattle(b);
   const r = finishBattle(b);
+  // war machines destroyed in the fight are gone
+  [att, def].forEach((sd, i) => { if (sd.hero && r.machinesLost[i].length) { sd.hero.machines = (sd.hero.machines || []).filter(m => !r.machinesLost[i].includes(m)); message(`${sd.hero.name} lost ${r.machinesLost[i].map(m => UNITS[MACHINES[m]].name).join(' and ')} in the battle.`, sd.owner); } });
   // artifacts that bring back part of the fallen troops of the winning commander
   const ws = r.winner, wh = ws != null && [att, def][ws] && [att, def][ws].hero;
+  if (wh && r.retreated !== ws) {
+    const wp = G.s.players[wh.owner], lostHp = r.fallen[1 - ws] || 0;
+    const sv = skillLevel(wh, 'salvage'); if (sv && wp) { wp.res.adamantium += sv; message(`${wh.name}'s salvage crews strip ${sv} adamantium from the wreckage.`, wh.owner); }
+    const rv = skillValue(wh, 'reanimation');
+    if (rv && lostHp > 0) { const n = Math.floor(lostHp * rv / UNITS.husk.hp); if (n > 0 && addToArmy(wh.army, 'husk', n)) message(`${n} of the fallen rise as Tomb Husks to serve ${wh.name}.`, wh.owner); }
+    if (wp && grailsOf(wh.owner).includes('scrapjaw') && lostHp > 0) { const g = Math.min(5000, Math.round(lostHp * 0.5)); wp.res.auramite += g; message(`The Junk-Totem's boyz loot ${g} auramite from the battlefield.`, wh.owner); }
+  }
   if (wh && r.retreated !== ws) {
     const k = hstat(wh, 'raise');
     if (k > 0) {
@@ -1184,7 +1288,7 @@ function retreatHero(h) {
 }
 
 export async function gainXp(h, xp) {
-  h.xp += Math.round(xp);
+  h.xp += Math.round(xp * (1 + skillValue(h, 'learning')));
   while (h.xp >= xpForLevel(h.level + 1)) {
     h.level++;
     const w = h.cls === 'magic' ? { atk: 1, def: 1, pow: 3, know: 3 } : { atk: 3, def: 3, pow: 1, know: 1 };
@@ -1201,7 +1305,7 @@ export async function gainXp(h, xp) {
 // Level-up offers: one upgrade of a known skill and one new skill, when available.
 export function skillChoices(h) {
   const known = Object.keys(h.skills).filter(k => h.skills[k] < 3);
-  const fresh = Object.keys(h.skills).length < MAX_SKILLS ? Object.keys(SKILLS).filter(k => !h.skills[k]) : [];
+  const fresh = Object.keys(h.skills).length < MAX_SKILLS ? learnableSkills(h).filter(k => !h.skills[k]) : [];
   const out = [];
   if (known.length) out.push(shuffle(known)[0]);
   if (fresh.length) out.push(shuffle(fresh)[0]);

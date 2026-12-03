@@ -1,0 +1,262 @@
+ASHEN OATH — PROMPTS FOR THE NEXT FEATURES (see research_40k_homm3.txt for what each is for)
+=====================================================================================
+Name every picture with the code in [brackets]. Make 2 versions of anything that comes out wrong. Our own designs only:
+no existing emblems, symbols, faction names or characters.
+
+HOW THE PICTURES MUST LOOK (the same rules as before, so the game can cut them out cleanly)
+ - SINGLE ITEMS (machines, map objects, buildings, artifacts): ONE object alone on a plain flat medium grey background
+   (#808080) that reaches every edge. Crisp outline; NO glow haze, smoke, mist, sparks or light rays spreading onto the grey
+   (a glow may shine ON the object but must stop at its outline). No text, no frame, no other objects.
+ - SPRITE SHEETS: 5 columns x 5 rows = 25 frames, read left to right, top to bottom, the same figure at the same size and
+   on the same ground line in every cell, no grid lines, no text, plain flat medium grey background. Make the PICTURE
+   first and attach it as the reference for its sheets.
+ - If the generator paints a whole scene: start the prompt again with "Game sprite asset, one isolated object,
+   product shot on a plain grey studio background." Negative prompt (if your tool has one): landscape, scenery,
+   environment, sky, horizon, floor, multiple objects, frame, border, text, watermark, glow haze, fog, particles.
+
+
+PART 1 — WAR MACHINES (battle units bought at the Forge; all factions share them, so neutral gunmetal colours)
+--------------------------------------------------------------------------------------------------------------
+Battle view for all of them: three-quarter side view FACING RIGHT, seen from slightly above (about 20 degrees), soft
+light from the upper left, the machine standing on its own wheels or legs with a small soft contact shadow, the same
+scale as a large creature (about two battle hexes long).
+
+[wm_bombard]   — Bombard Platform (the Ballista): picture
+Isolated single game sprite: ONE heavy gothic war-machine for a grimdark sci-fi fantasy strategy game, alone in the centre
+of an empty plain flat medium grey (#808080) background, nothing else in the picture. A low armoured gun carriage of dark
+gunmetal and blackened bronze on four iron-spoked wheels, a long twin-barrelled bombard cannon with a ribbed muzzle brake,
+an ammunition drum on the side, a small servo-skull targeting lens on a crane arm above the breech, chains and riveted
+plates, no crew. Three-quarter side view facing right, about 20 degrees above, soft light from the upper left, small soft
+contact shadow. Fills about 75 percent of the picture width, centred. 1024 x 1024, painted grimdark digital art.
+Avoid: crew, people, landscape, ground plane, smoke, muzzle flash, text.
+
+[wm_bombard_fire]   — Bombard Platform: firing sheet (attach [wm_bombard])
+Sprite sheet for a game, 5 columns by 5 rows, 25 frames, one continuous FIRING cycle of the same war-machine in every frame
+(attach the picture as the reference): the twin barrels lift slightly, a bright muzzle flash bursts from both barrels in
+frames 7 to 10, the carriage recoils backward and rolls back into place, the barrels steam, the targeting lens blinks red.
+The flash stays small and close to the muzzle. Same size and ground line in every cell, three-quarter side view facing
+right, plain flat medium grey background, no grid lines, no text.
+
+[wm_medicae]   — Medicae Servitor (the First Aid Tent): picture
+Isolated single game sprite: ONE field-hospital machine for a grimdark sci-fi fantasy strategy game, alone in the centre of
+an empty plain flat medium grey (#808080) background, nothing else in the picture. A hunched cyborg servitor fused into a
+tracked medical cart: pale grey flesh, a brass breathing mask, four thin mechanical surgical arms with needles, saws and
+bone-staples, glass vials of green fluid in racks, a stained white cloth canopy with a red drop symbol (a simple drop, no
+cross), cables and tubes. Three-quarter side view facing right, about 20 degrees above, soft light from the upper left,
+small soft contact shadow. Fills about 65 percent of the picture width, centred. 1024 x 1024, painted grimdark digital art.
+Avoid: crosses, real medical logos, blood pools, people standing nearby, landscape, text.
+
+[wm_medicae_work]   — Medicae Servitor: working sheet (attach [wm_medicae])
+Sprite sheet for a game, 5 columns by 5 rows, 25 frames, one continuous HEALING cycle of the same machine in every frame
+(attach the picture): the surgical arms unfold and work busily in the air in front of it, a vial empties into a tube with a
+soft green glow that stays inside the glass, the arms fold back. Same size and ground line in every cell, three-quarter
+side view facing right, plain flat medium grey background, no grid lines, no text.
+
+[wm_hauler]   — Munitions Hauler (the Ammo Cart): picture
+Isolated single game sprite: ONE armoured supply crawler for a grimdark sci-fi fantasy strategy game, alone in the centre of
+an empty plain flat medium grey (#808080) background, nothing else in the picture. A squat six-legged mechanical walker of
+dark olive-green and gunmetal plates carrying stacked ammunition crates, shell belts and fuel drums lashed with chains on its
+back, a small crane arm, yellow-and-black hazard stripes, a dim red lamp. Three-quarter side view facing right, about 20
+degrees above, soft light from the upper left, small soft contact shadow. Fills about 70 percent of the picture width,
+centred. 1024 x 1024, painted grimdark digital art.
+Avoid: crew, people, landscape, text, logos.
+
+[wm_hauler_work]   — Munitions Hauler: working sheet (attach [wm_hauler])
+Sprite sheet for a game, 5 columns by 5 rows, 25 frames, one continuous IDLE-WORK cycle of the same walker in every frame
+(attach the picture): it shifts its weight from leg to leg, the crane arm swings a crate of shells up and down, the lamp
+blinks. Same size and ground line in every cell, three-quarter side view facing right, plain flat medium grey background,
+no grid lines, no text.
+
+[wm_earthshaker]   — Earthshaker Battery (HotA's Cannon): picture
+Isolated single game sprite: ONE colossal siege cannon for a grimdark sci-fi fantasy strategy game, alone in the centre of an
+empty plain flat medium grey (#808080) background, nothing else in the picture. A huge single-barrelled artillery piece on a
+tracked iron chassis, the barrel very long and thick with heat-sink rings, a gothic armoured shield plate with skull rivets,
+hydraulic recoil pistons, a shell hoist at the breech, blackened bronze and dark gunmetal. Three-quarter side view facing
+right, about 20 degrees above, soft light from the upper left, small soft contact shadow. Fills about 85 percent of the
+picture width, centred. 1024 x 1024, painted grimdark digital art.
+Avoid: crew, people, landscape, smoke clouds, text.
+
+[wm_earthshaker_fire]   — Earthshaker Battery: firing sheet (attach [wm_earthshaker])
+Sprite sheet for a game, 5 columns by 5 rows, 25 frames, one continuous FIRING cycle of the same cannon in every frame
+(attach the picture): the barrel tilts up, a large muzzle flash in frames 8 to 11 (kept close to the muzzle), the whole
+chassis rocks back on its pistons and settles, the barrel glows dull red and cools. Same size and ground line in every
+cell, three-quarter side view facing right, plain flat medium grey background, no grid lines, no text.
+
+
+PART 2 — THE FORGE IN EACH TOWN (sells the war machines; one per faction)
+--------------------------------------------------------------------------
+RULES FOR ALL NINE (exactly as the other town buildings):
+ - Attach that faction's town design picture to the prompt. One building alone on a plain flat medium grey background
+   (#808080), standing on a small patch of that town's own ground, the patch the size of a small plot. No other buildings,
+   no characters, no text.
+ - CAMERA: the same as the town picture: high three-quarter view about 30 degrees above the ground, light from the upper
+   left, the building facing the camera squarely, front face parallel to the bottom of the picture.
+ - 1376 x 1376, the building centred and filling about 70 percent of the width. A small building (about the size of the
+   town's tavern), with a war machine half-built in front of its open forge doors.
+ - The building must look like it belongs to that town: same materials, colours and shapes as the attached picture.
+
+Each prompt: "Single building for the town screen of a grimdark sci-fi fantasy strategy game, painted digital art with crisp
+gritty detail, isolated on a plain flat medium grey background (#808080), standing on a small patch of the town's ground,
+no other buildings, no text. CAMERA: high three-quarter view about 30 degrees above the ground, light from the upper left,
+the building facing the camera squarely. THE BUILDING: ..." followed by the description below.
+
+[concord_forge]   — Rune Forge (Iron Concord, attach the Iron Concord town design picture)
+Single building for the town screen of a grimdark sci-fi fantasy strategy game, painted digital art with crisp gritty detail, isolated on a plain flat medium grey background (#808080) that reaches every edge, standing on a small patch of the town's own ground as in the attached town picture, no other buildings, no characters, no text. CAMERA: the same as the attached town picture, a high three-quarter view about 30 degrees above the ground, light from the upper left, the building facing the camera squarely, its front face parallel to the bottom of the picture. SIZE: small: about the size of the town's tavern, filling about 70 percent of the picture width, centred, 1376 x 1376. THE BUILDING: a squat stone-and-timber forge hall with a steep snow-laden roof, rune-carved standing stones at its doors, glowing orange furnace mouths, a half-built bombard on a sledge before the doors, icicles, wolf pelts on racks. (Iron Concord: frozen nordic war-camp, grey stone, dark timber, bronze, wolf motifs, snow.) It must share the materials, colours and shapes of the attached Iron Concord town. Crisp outline, no glow haze, smoke or light rays spreading onto the grey.
+[hollow_forge]   — Hellforge Foundry (Hollow Host, attach the Hollow Host town design picture)
+Single building for the town screen of a grimdark sci-fi fantasy strategy game, painted digital art with crisp gritty detail, isolated on a plain flat medium grey background (#808080) that reaches every edge, standing on a small patch of the town's own ground as in the attached town picture, no other buildings, no characters, no text. CAMERA: the same as the attached town picture, a high three-quarter view about 30 degrees above the ground, light from the upper left, the building facing the camera squarely, its front face parallel to the bottom of the picture. SIZE: small: about the size of the town's tavern, filling about 70 percent of the picture width, centred, 1376 x 1376. THE BUILDING: a jagged black iron foundry with spiked chimneys belching red light, brass daemon faces on the furnace doors, chains and hooks, a half-built cannon on a cart of skulls. (Hollow Host: black iron, brass, blood red, eight-pointed star shapes, fire.) It must share the materials, colours and shapes of the attached Hollow Host town. Crisp outline, no glow haze, smoke or light rays spreading onto the grey.
+[rustbound_forge]   — Scrap Smelter (Rustbound, attach the Rustbound town design picture)
+Single building for the town screen of a grimdark sci-fi fantasy strategy game, painted digital art with crisp gritty detail, isolated on a plain flat medium grey background (#808080) that reaches every edge, standing on a small patch of the town's own ground as in the attached town picture, no other buildings, no characters, no text. CAMERA: the same as the attached town picture, a high three-quarter view about 30 degrees above the ground, light from the upper left, the building facing the camera squarely, its front face parallel to the bottom of the picture. SIZE: small: about the size of the town's tavern, filling about 70 percent of the picture width, centred, 1376 x 1376. THE BUILDING: a patched rust-red smelter built from bolted hull plates and pipes, leaking green coolant, a mutated crane, a half-built walker of junk in front. (Rustbound: rust, corroded steel, green mutagen glow.) It must share the materials, colours and shapes of the attached Rustbound town. Crisp outline, no glow haze, smoke or light rays spreading onto the grey.
+[scrapjaw_forge]   — Mek Shack (Scrapjaw Horde, attach the Scrapjaw Horde town design picture)
+Single building for the town screen of a grimdark sci-fi fantasy strategy game, painted digital art with crisp gritty detail, isolated on a plain flat medium grey background (#808080) that reaches every edge, standing on a small patch of the town's own ground as in the attached town picture, no other buildings, no characters, no text. CAMERA: the same as the attached town picture, a high three-quarter view about 30 degrees above the ground, light from the upper left, the building facing the camera squarely, its front face parallel to the bottom of the picture. SIZE: small: about the size of the town's tavern, filling about 70 percent of the picture width, centred, 1376 x 1376. THE BUILDING: a ramshackle workshop of scrap sheets nailed together, a crooked smokestack, glowing welding sparks contained inside the doorway, piles of gears, a half-built crude cannon painted with red teeth. (Scrapjaw: crude scrap, red paint, yellow-and-black checks, teeth.) It must share the materials, colours and shapes of the attached Scrapjaw Horde town. Crisp outline, no glow haze, smoke or light rays spreading onto the grey.
+[deathless_forge]   — Reconstruction Vault (Deathless Dynasty, attach the Deathless Dynasty town design picture)
+Single building for the town screen of a grimdark sci-fi fantasy strategy game, painted digital art with crisp gritty detail, isolated on a plain flat medium grey background (#808080) that reaches every edge, standing on a small patch of the town's own ground as in the attached town picture, no other buildings, no characters, no text. CAMERA: the same as the attached town picture, a high three-quarter view about 30 degrees above the ground, light from the upper left, the building facing the camera squarely, its front face parallel to the bottom of the picture. SIZE: small: about the size of the town's tavern, filling about 70 percent of the picture width, centred, 1376 x 1376. THE BUILDING: a sleek black stone vault with a glowing green doorway and floating metal shards being reassembled into a gun platform in front. (Deathless: black stone, dull silver, emerald green energy.) It must share the materials, colours and shapes of the attached Deathless Dynasty town. Crisp outline, no glow haze, smoke or light rays spreading onto the grey.
+[palefang_forge]   — Harpoon Foundry (Pale Fang Exiles, attach the Pale Fang Exiles town design picture)
+Single building for the town screen of a grimdark sci-fi fantasy strategy game, painted digital art with crisp gritty detail, isolated on a plain flat medium grey background (#808080) that reaches every edge, standing on a small patch of the town's own ground as in the attached town picture, no other buildings, no characters, no text. CAMERA: the same as the attached town picture, a high three-quarter view about 30 degrees above the ground, light from the upper left, the building facing the camera squarely, its front face parallel to the bottom of the picture. SIZE: small: about the size of the town's tavern, filling about 70 percent of the picture width, centred, 1376 x 1376. THE BUILDING: a barnacled dark-steel foundry on stilts over a pool of black water, harpoon guns on racks, chains, a half-built harpoon battery. (Pale Fang: dark sea-steel, bone-white, cold teal light, wet stone.) It must share the materials, colours and shapes of the attached Pale Fang Exiles town. Crisp outline, no glow haze, smoke or light rays spreading onto the grey.
+[thorn_forge]   — Bladesmith's Spire (Thorned Court, attach the Thorned Court town design picture)
+Single building for the town screen of a grimdark sci-fi fantasy strategy game, painted digital art with crisp gritty detail, isolated on a plain flat medium grey background (#808080) that reaches every edge, standing on a small patch of the town's own ground as in the attached town picture, no other buildings, no characters, no text. CAMERA: the same as the attached town picture, a high three-quarter view about 30 degrees above the ground, light from the upper left, the building facing the camera squarely, its front face parallel to the bottom of the picture. SIZE: small: about the size of the town's tavern, filling about 70 percent of the picture width, centred, 1376 x 1376. THE BUILDING: a narrow black glass workshop with blade-like buttresses and violet forge-light, a sleek half-built splinter-cannon on a hover sled. (Thorned Court: glossy black, violet, silver edges, hooks and thorns.) It must share the materials, colours and shapes of the attached Thorned Court town. Crisp outline, no glow haze, smoke or light rays spreading onto the grey.
+[silver_forge]   — Artificer's Chapel (Silver Wardens, attach the Silver Wardens town design picture)
+Single building for the town screen of a grimdark sci-fi fantasy strategy game, painted digital art with crisp gritty detail, isolated on a plain flat medium grey background (#808080) that reaches every edge, standing on a small patch of the town's own ground as in the attached town picture, no other buildings, no characters, no text. CAMERA: the same as the attached town picture, a high three-quarter view about 30 degrees above the ground, light from the upper left, the building facing the camera squarely, its front face parallel to the bottom of the picture. SIZE: small: about the size of the town's tavern, filling about 70 percent of the picture width, centred, 1376 x 1376. THE BUILDING: a white-and-silver stone chapel-forge with a tall arched furnace window glowing pale blue, sacred seals and parchment on the doors, a silver-plated bombard in front. (Silver Wardens: white marble, silver, pale blue psychic light, parchment seals.) It must share the materials, colours and shapes of the attached Silver Wardens town. Crisp outline, no glow haze, smoke or light rays spreading onto the grey.
+[brood_forge]   — Cult Machine Shop (Fourfold Covenant, attach the Fourfold Covenant town design picture)
+Single building for the town screen of a grimdark sci-fi fantasy strategy game, painted digital art with crisp gritty detail, isolated on a plain flat medium grey background (#808080) that reaches every edge, standing on a small patch of the town's own ground as in the attached town picture, no other buildings, no characters, no text. CAMERA: the same as the attached town picture, a high three-quarter view about 30 degrees above the ground, light from the upper left, the building facing the camera squarely, its front face parallel to the bottom of the picture. SIZE: small: about the size of the town's tavern, filling about 70 percent of the picture width, centred, 1376 x 1376. THE BUILDING: an industrial mining workshop of yellow-painted steel with a drilling rig, cult banners with a simple four-armed star sign, a half-built seismic cannon. (Fourfold Covenant: mining yellow, dark steel, purple cult cloth, rock dust.) It must share the materials, colours and shapes of the attached Fourfold Covenant town. Crisp outline, no glow haze, smoke or light rays spreading onto the grey.
+
+
+PART 3 — THE GRAIL: THE ASHEN HEART
+-----------------------------------
+[art_ashen_heart]   — the artifact (same style as the other artifacts)
+Single isolated object centred, three-quarter view: a fist-sized heart of black volcanic glass cracked open along golden
+seams, a slow ember-orange light inside the cracks, set in a broken gothic reliquary cage of tarnished gold with tiny
+chained saints' skulls, hanging from a snapped chain. Painterly realistic grimdark gothic sci-fi game artifact icon,
+dramatic rim light, worn and battle-scarred materials, plain flat mid-grey background, no text, no frame, no hands, no
+people, square 1:1.
+
+[map_dig_pit]   — the pit left where a commander digs (map object)
+Isolated single game sprite: ONE freshly dug pit in the ground with a heap of loose dark earth and broken stones beside it,
+a discarded spade-pick stuck in the heap, seen from a high three-quarter angle from the front-left about 45 degrees above,
+soft light from the upper left, alone in the centre of an empty plain flat medium grey (#808080) background, nothing else
+in the picture, about one map tile wide. 1024 x 1024, painted grimdark digital art. Avoid: landscape, grass, people, text.
+
+[ui_puzzle_frame]   — the frame of the puzzle map (shown when an obelisk is visited)
+Ornate rectangular frame for a game window, 1600 x 1000, landscape: heavy gothic bronze and iron frame with skull rivets,
+cogs in the corners and a small engraved relic-heart emblem at the top centre, the inside a plain flat dark parchment-brown
+area (the game draws the map pieces there), seen flat from the front, even light, no text. Avoid: pictures inside the frame,
+background scenery.
+
+GRAIL BUILDINGS — one per faction, the town's crowning monument. Same rules as the Forge (attach the town design picture,
+same camera, building facing the camera squarely), but LARGE: about the size of the town's Castle or Town Hall, tall and
+striking, 1376 x 1376, filling about 85 percent of the width. Use the prompt start from PART 2, then:
+
+[concord_grail]   — Beacon of the Undying Throne (Iron Concord, attach the Iron Concord town design picture)
+Single building for the town screen of a grimdark sci-fi fantasy strategy game, painted digital art with crisp gritty detail, isolated on a plain flat medium grey background (#808080) that reaches every edge, standing on a small patch of the town's own ground as in the attached town picture, no other buildings, no characters, no text. CAMERA: the same as the attached town picture, a high three-quarter view about 30 degrees above the ground, light from the upper left, the building facing the camera squarely, its front face parallel to the bottom of the picture. SIZE: LARGE: about the size of the town's Castle or Town Hall, tall and striking, filling about 85 percent of the picture width, centred, 1376 x 1376. THE BUILDING: a colossal stone beacon-tower crowned with a ring of golden fire, giant carved ancestor statues at its base holding up the tower, a vertical beam of pale gold light rising from the top (the beam stays a straight narrow column, no haze), snow and runes. It must share the materials, colours and shapes of the attached Iron Concord town. Crisp outline, no glow haze, smoke or light rays spreading onto the grey.
+[hollow_grail]   — Altar of the Eightfold Star (Hollow Host, attach the Hollow Host town design picture)
+Single building for the town screen of a grimdark sci-fi fantasy strategy game, painted digital art with crisp gritty detail, isolated on a plain flat medium grey background (#808080) that reaches every edge, standing on a small patch of the town's own ground as in the attached town picture, no other buildings, no characters, no text. CAMERA: the same as the attached town picture, a high three-quarter view about 30 degrees above the ground, light from the upper left, the building facing the camera squarely, its front face parallel to the bottom of the picture. SIZE: LARGE: about the size of the town's Castle or Town Hall, tall and striking, filling about 85 percent of the picture width, centred, 1376 x 1376. THE BUILDING: a towering black iron altar-spire shaped like an eight-pointed star standing on its point, molten red light running down its grooves, brass daemon faces, chains and spikes. It must share the materials, colours and shapes of the attached Hollow Host town. Crisp outline, no glow haze, smoke or light rays spreading onto the grey.
+[rustbound_grail]   — Maw-Throne Forge (Rustbound, attach the Rustbound town design picture)
+Single building for the town screen of a grimdark sci-fi fantasy strategy game, painted digital art with crisp gritty detail, isolated on a plain flat medium grey background (#808080) that reaches every edge, standing on a small patch of the town's own ground as in the attached town picture, no other buildings, no characters, no text. CAMERA: the same as the attached town picture, a high three-quarter view about 30 degrees above the ground, light from the upper left, the building facing the camera squarely, its front face parallel to the bottom of the picture. SIZE: LARGE: about the size of the town's Castle or Town Hall, tall and striking, filling about 85 percent of the picture width, centred, 1376 x 1376. THE BUILDING: a mountain of fused machinery around a giant iron throne with a gaping maw-shaped furnace mouth glowing green, pipes and mutated growths, smokestacks. It must share the materials, colours and shapes of the attached Rustbound town. Crisp outline, no glow haze, smoke or light rays spreading onto the grey.
+[scrapjaw_grail]   — Great Junk-Totem (Scrapjaw Horde, attach the Scrapjaw Horde town design picture)
+Single building for the town screen of a grimdark sci-fi fantasy strategy game, painted digital art with crisp gritty detail, isolated on a plain flat medium grey background (#808080) that reaches every edge, standing on a small patch of the town's own ground as in the attached town picture, no other buildings, no characters, no text. CAMERA: the same as the attached town picture, a high three-quarter view about 30 degrees above the ground, light from the upper left, the building facing the camera squarely, its front face parallel to the bottom of the picture. SIZE: LARGE: about the size of the town's Castle or Town Hall, tall and striking, filling about 85 percent of the picture width, centred, 1376 x 1376. THE BUILDING: a towering crooked totem of stacked scrap, engines, skulls of beasts and painted teeth, a huge crude idol face on top with glowing eyes, banners of red cloth, spotlights. It must share the materials, colours and shapes of the attached Scrapjaw Horde town. Crisp outline, no glow haze, smoke or light rays spreading onto the grey.
+[deathless_grail]   — Eternity Engine (Deathless Dynasty, attach the Deathless Dynasty town design picture)
+Single building for the town screen of a grimdark sci-fi fantasy strategy game, painted digital art with crisp gritty detail, isolated on a plain flat medium grey background (#808080) that reaches every edge, standing on a small patch of the town's own ground as in the attached town picture, no other buildings, no characters, no text. CAMERA: the same as the attached town picture, a high three-quarter view about 30 degrees above the ground, light from the upper left, the building facing the camera squarely, its front face parallel to the bottom of the picture. SIZE: LARGE: about the size of the town's Castle or Town Hall, tall and striking, filling about 85 percent of the picture width, centred, 1376 x 1376. THE BUILDING: a vast black step-pyramid with a floating ring of silver monoliths circling its flat top, emerald energy flowing up its steps into a hovering green crystal. It must share the materials, colours and shapes of the attached Deathless Dynasty town. Crisp outline, no glow haze, smoke or light rays spreading onto the grey.
+[palefang_grail]   — Abyssal Lighthouse (Pale Fang Exiles, attach the Pale Fang Exiles town design picture)
+Single building for the town screen of a grimdark sci-fi fantasy strategy game, painted digital art with crisp gritty detail, isolated on a plain flat medium grey background (#808080) that reaches every edge, standing on a small patch of the town's own ground as in the attached town picture, no other buildings, no characters, no text. CAMERA: the same as the attached town picture, a high three-quarter view about 30 degrees above the ground, light from the upper left, the building facing the camera squarely, its front face parallel to the bottom of the picture. SIZE: LARGE: about the size of the town's Castle or Town Hall, tall and striking, filling about 85 percent of the picture width, centred, 1376 x 1376. THE BUILDING: a tall bone-white lighthouse tower rising from a black pool, wrapped in giant pale tentacle-like roots, a cold teal lamp at the top, harpoon cannons on its galleries. It must share the materials, colours and shapes of the attached Pale Fang Exiles town. Crisp outline, no glow haze, smoke or light rays spreading onto the grey.
+[thorn_grail]   — Gallery of Exquisite Suffering (Thorned Court, attach the Thorned Court town design picture)
+Single building for the town screen of a grimdark sci-fi fantasy strategy game, painted digital art with crisp gritty detail, isolated on a plain flat medium grey background (#808080) that reaches every edge, standing on a small patch of the town's own ground as in the attached town picture, no other buildings, no characters, no text. CAMERA: the same as the attached town picture, a high three-quarter view about 30 degrees above the ground, light from the upper left, the building facing the camera squarely, its front face parallel to the bottom of the picture. SIZE: LARGE: about the size of the town's Castle or Town Hall, tall and striking, filling about 85 percent of the picture width, centred, 1376 x 1376. THE BUILDING: an impossibly slender black spire-palace of blades and silver hooks, violet light, empty gilded cages spiralling up around it, a huge pale crescent sculpture on the top. It must share the materials, colours and shapes of the attached Thorned Court town. Crisp outline, no glow haze, smoke or light rays spreading onto the grey.
+[silver_grail]   — Aegis of the Untouched (Silver Wardens, attach the Silver Wardens town design picture)
+Single building for the town screen of a grimdark sci-fi fantasy strategy game, painted digital art with crisp gritty detail, isolated on a plain flat medium grey background (#808080) that reaches every edge, standing on a small patch of the town's own ground as in the attached town picture, no other buildings, no characters, no text. CAMERA: the same as the attached town picture, a high three-quarter view about 30 degrees above the ground, light from the upper left, the building facing the camera squarely, its front face parallel to the bottom of the picture. SIZE: LARGE: about the size of the town's Castle or Town Hall, tall and striking, filling about 85 percent of the picture width, centred, 1376 x 1376. THE BUILDING: a domed white marble sanctum with a giant silver sword planted point-down in the dome, pale blue psychic light around the blade (kept on the blade), parchment seals fluttering on chains. It must share the materials, colours and shapes of the attached Silver Wardens town. Crisp outline, no glow haze, smoke or light rays spreading onto the grey.
+[brood_grail]   — Star-Child Beacon (Fourfold Covenant, attach the Fourfold Covenant town design picture)
+Single building for the town screen of a grimdark sci-fi fantasy strategy game, painted digital art with crisp gritty detail, isolated on a plain flat medium grey background (#808080) that reaches every edge, standing on a small patch of the town's own ground as in the attached town picture, no other buildings, no characters, no text. CAMERA: the same as the attached town picture, a high three-quarter view about 30 degrees above the ground, light from the upper left, the building facing the camera squarely, its front face parallel to the bottom of the picture. SIZE: LARGE: about the size of the town's Castle or Town Hall, tall and striking, filling about 85 percent of the picture width, centred, 1376 x 1376. THE BUILDING: a gigantic mining drill-tower converted into a cult temple, purple banners with the four-armed star, a huge cracked purple crystal geode at its top glowing faintly. It must share the materials, colours and shapes of the attached Fourfold Covenant town. Crisp outline, no glow haze, smoke or light rays spreading onto the grey.
+
+
+PART 4 — THE VOID: NEW OBJECTS AND MONSTERS
+-------------------------------------------
+Map objects: high three-quarter view from the front-left about 45 degrees above, soft light from the upper left, they float
+in space: no ground under them and no shadow, alone in the centre of an empty plain flat medium grey (#808080) background,
+1024 x 1024, painted grimdark digital art, crisp outline, no glow over the background.
+
+[void_hulk_bank]   — Derelict Hulk (creature bank, like the Shipwreck), about 3 tiles wide
+Isolated single game sprite: ONE enormous drifting derelict made of several fused ancient starship hulls, gothic spires, broken engines, a gaping torn hangar opening with faint purple light deep inside, small lit windows, hull plates peeling. Alone in the centre of an empty plain flat medium grey (#808080) background, nothing else in the picture, filling about 90 percent of the width. It floats in space: no ground under it and no shadow. High three-quarter view from the front-left about 45 degrees above, soft light from the upper left, crisp outline, 1024 x 1024, painted grimdark digital art.
+Avoid: stars, nebula, space background, planets, other ships, smoke, glow haze, particles, text.
+[void_siren]   — Siren Beacon (Sirens), about 1.5 tiles wide
+Isolated single game sprite: ONE tall slender beacon of black metal shaped like a singing veiled woman with arms raised, a ring of small antennae around her head, a faint violet light in her open mouth. Alone in the centre of an empty plain flat medium grey (#808080) background, nothing else in the picture. It floats in space: no ground under it and no shadow. High three-quarter view from the front-left about 45 degrees above, soft light from the upper left, crisp outline, 1024 x 1024, painted grimdark digital art.
+Avoid: stars, nebula, space background, planets, other ships or objects, glow haze, particles, text.
+[void_choir]   — Astropath Choir (Mermaids), about 2 tiles wide
+Isolated single game sprite: ONE small floating chapel-platform of pale stone with hooded blind singers carved into its walls, candles, a round stained-glass window with an abstract eye pattern. Alone in the centre of an empty plain flat medium grey (#808080) background, nothing else in the picture. It floats in space: no ground under it and no shadow. High three-quarter view from the front-left about 45 degrees above, soft light from the upper left, crisp outline, 1024 x 1024, painted grimdark digital art.
+Avoid: stars, nebula, space background, planets, other ships or objects, glow haze, particles, text.
+[void_navspire]   — Navigator Spire (Lighthouse), about 1.5 tiles wide
+Isolated single game sprite: ONE tall gothic spire-station with a rotating ring of brass lenses near the top and a cold white lamp, docking arms at its base. Alone in the centre of an empty plain flat medium grey (#808080) background, nothing else in the picture. It floats in space: no ground under it and no shadow. High three-quarter view from the front-left about 45 degrees above, soft light from the upper left, crisp outline, 1024 x 1024, painted grimdark digital art.
+Avoid: stars, nebula, space background, planets, other ships or objects, glow haze, particles, text.
+[void_academy]   — Void Academy (Seafaring Academy), about 2.5 tiles wide
+Isolated single game sprite: ONE orbital cloister: a ring-shaped stone and iron monastery station with a central bell tower, star charts engraved on its outer wall, small docked boats. Alone in the centre of an empty plain flat medium grey (#808080) background, nothing else in the picture. It floats in space: no ground under it and no shadow. High three-quarter view from the front-left about 45 degrees above, soft light from the upper left, crisp outline, 1024 x 1024, painted grimdark digital art.
+Avoid: stars, nebula, space background, planets, other ships or objects, glow haze, particles, text.
+
+Void monsters (roaming guards in space; picture + movement + attack sheet each, as the creatures were made). Battle view:
+three-quarter side view FACING RIGHT, they float (no ground, a faint shadow below), plain flat medium grey background.
+
+[mon_leviathan]   — Void Leviathan (strong, tier 5): picture
+Isolated single game sprite: ONE creature for a grimdark sci-fi fantasy strategy game, alone in the centre of an empty plain flat medium grey (#808080) background, nothing else in the picture: a colossal eyeless space-whale of dark blue-black armoured hide with glowing teal fissures, a huge jaw full of crystal teeth, long trailing fins like torn sails, barnacles of rock and wreckage. Three-quarter side view facing right, floating, no ground, a faint soft shadow below, soft light from the upper left, fills about 80 percent of the picture, 1024 x 1024, painted grimdark digital art.
+Avoid: landscape, scenery, sky, space background, stars, other creatures, glow haze, particles, text.
+[mon_leviathan_move]   — Void Leviathan (strong, tier 5): movement sheet (attach [mon_leviathan] as the reference)
+Sprite sheet for a game, 5 columns by 5 rows, 25 frames, one continuous looping MOVEMENT cycle of the same creature in every frame: a colossal eyeless space-whale of dark blue-black armoured hide with glowing teal fissures, a huge jaw full of crystal teeth, long trailing fins like torn sails, barnacles of rock and wreckage. A slow powerful swimming glide forward, the fins rippling, the body undulating. Same size and same position in every cell, three-quarter side view facing right, floating in empty space with a faint soft shadow below, painted grimdark digital art, plain flat medium grey background (#808080), no grid lines, no text, no glow or particles spreading onto the background.
+[mon_leviathan_attack]   — Void Leviathan (strong, tier 5): attack sheet (attach [mon_leviathan] as the reference)
+Sprite sheet for a game, 5 columns by 5 rows, 25 frames, one continuous ATTACK of the same creature in every frame: a colossal eyeless space-whale of dark blue-black armoured hide with glowing teal fissures, a huge jaw full of crystal teeth, long trailing fins like torn sails, barnacles of rock and wreckage. It rears its head and snaps its huge jaw forward in frames 9 to 14, then glides back. Same size and same position in every cell, three-quarter side view facing right, floating in empty space with a faint soft shadow below, painted grimdark digital art, plain flat medium grey background (#808080), no grid lines, no text, no glow or particles spreading onto the background.
+[mon_kraken]   — Star Kraken (tier 4): picture
+Isolated single game sprite: ONE creature for a grimdark sci-fi fantasy strategy game, alone in the centre of an empty plain flat medium grey (#808080) background, nothing else in the picture: a giant squid-like creature of mottled purple and black chitin with eight long tentacles tipped with hooked claws, a cluster of pale glowing eyes, a soft violet glow under the mantle. Three-quarter side view facing right, floating, no ground, a faint soft shadow below, soft light from the upper left, fills about 80 percent of the picture, 1024 x 1024, painted grimdark digital art.
+Avoid: landscape, scenery, sky, space background, stars, other creatures, glow haze, particles, text.
+[mon_kraken_move]   — Star Kraken (tier 4): movement sheet (attach [mon_kraken] as the reference)
+Sprite sheet for a game, 5 columns by 5 rows, 25 frames, one continuous looping MOVEMENT cycle of the same creature in every frame: a giant squid-like creature of mottled purple and black chitin with eight long tentacles tipped with hooked claws, a cluster of pale glowing eyes, a soft violet glow under the mantle. Tentacles pulse together and push it forward in a looping jet-swim. Same size and same position in every cell, three-quarter side view facing right, floating in empty space with a faint soft shadow below, painted grimdark digital art, plain flat medium grey background (#808080), no grid lines, no text, no glow or particles spreading onto the background.
+[mon_kraken_attack]   — Star Kraken (tier 4): attack sheet (attach [mon_kraken] as the reference)
+Sprite sheet for a game, 5 columns by 5 rows, 25 frames, one continuous ATTACK of the same creature in every frame: a giant squid-like creature of mottled purple and black chitin with eight long tentacles tipped with hooked claws, a cluster of pale glowing eyes, a soft violet glow under the mantle. The tentacles lash forward and grab in frames 8 to 15, then curl back. Same size and same position in every cell, three-quarter side view facing right, floating in empty space with a faint soft shadow below, painted grimdark digital art, plain flat medium grey background (#808080), no grid lines, no text, no glow or particles spreading onto the background.
+[mon_leech]   — Hull Leeches (tier 2, come in swarms): picture
+Isolated single game sprite: ONE creature for a grimdark sci-fi fantasy strategy game, alone in the centre of an empty plain flat medium grey (#808080) background, nothing else in the picture: a cluster of three fat grey segmented space-leeches with round rasping mouths of metal teeth, small rust-coloured spots, drifting together. Three-quarter side view facing right, floating, no ground, a faint soft shadow below, soft light from the upper left, fills about 80 percent of the picture, 1024 x 1024, painted grimdark digital art.
+Avoid: landscape, scenery, sky, space background, stars, other creatures, glow haze, particles, text.
+[mon_leech_move]   — Hull Leeches (tier 2, come in swarms): movement sheet (attach [mon_leech] as the reference)
+Sprite sheet for a game, 5 columns by 5 rows, 25 frames, one continuous looping MOVEMENT cycle of the same creature in every frame: a cluster of three fat grey segmented space-leeches with round rasping mouths of metal teeth, small rust-coloured spots, drifting together. The three leeches wriggle forward together in a looping crawl through empty space. Same size and same position in every cell, three-quarter side view facing right, floating in empty space with a faint soft shadow below, painted grimdark digital art, plain flat medium grey background (#808080), no grid lines, no text, no glow or particles spreading onto the background.
+[mon_leech_attack]   — Hull Leeches (tier 2, come in swarms): attack sheet (attach [mon_leech] as the reference)
+Sprite sheet for a game, 5 columns by 5 rows, 25 frames, one continuous ATTACK of the same creature in every frame: a cluster of three fat grey segmented space-leeches with round rasping mouths of metal teeth, small rust-coloured spots, drifting together. The front leech lunges and latches on with its round mouth in frames 8 to 14, the others follow. Same size and same position in every cell, three-quarter side view facing right, floating in empty space with a faint soft shadow below, painted grimdark digital art, plain flat medium grey background (#808080), no grid lines, no text, no glow or particles spreading onto the background.
+
+
+PART 5 — THE UNDERVOID: THE BIG BANK AND ITS MONSTERS
+------------------------------------------------------
+[under_titan_graveyard]   — Titan Graveyard (the richest bank, like Dragon Utopia), about 3.5 tiles wide, stands on ground:
+   Isolated single game sprite: ONE field of colossal fallen war-machines half sunk into cracked dark slate: the huge
+   broken head and torso of a giant gothic war-walker, a snapped cannon-arm, violet crystals growing through the armour,
+   golden treasure glinting in the cracks, a small patch of dark slate under it the same width, soft contact shadow, high
+   three-quarter view from the front-left about 45 degrees above, soft light from the upper left, alone on plain flat
+   medium grey (#808080), 1024 x 1024. Avoid: landscape, sky, horizon, other objects, text.
+
+Undervoid monsters (picture + movement + attack sheet each; battle view three-quarter side view FACING RIGHT, standing
+on the ground with a small contact shadow, plain flat medium grey background):
+[mon_crystal_horror]   — Crystal Horror (tier 3): picture
+Isolated single game sprite: ONE creature for a grimdark sci-fi fantasy strategy game, alone in the centre of an empty plain flat medium grey (#808080) background, nothing else in the picture: a hunched four-legged beast whose back and shoulders are overgrown with jagged violet crystal spikes, black stony hide, glowing violet eyes, a long crystal-tipped tail. Three-quarter side view facing right, standing, a small soft contact shadow under it, soft light from the upper left, fills about 80 percent of the picture, 1024 x 1024, painted grimdark digital art.
+Avoid: landscape, scenery, sky, space background, stars, other creatures, glow haze, particles, text.
+[mon_crystal_horror_move]   — Crystal Horror (tier 3): movement sheet (attach [mon_crystal_horror] as the reference)
+Sprite sheet for a game, 5 columns by 5 rows, 25 frames, one continuous looping MOVEMENT cycle of the same creature in every frame: a hunched four-legged beast whose back and shoulders are overgrown with jagged violet crystal spikes, black stony hide, glowing violet eyes, a long crystal-tipped tail. A heavy prowling walk forward, the crystals glinting. Same size and same ground line in every cell, three-quarter side view facing right, standing on the ground with a small soft contact shadow, painted grimdark digital art, plain flat medium grey background (#808080), no grid lines, no text, no glow or particles spreading onto the background.
+[mon_crystal_horror_attack]   — Crystal Horror (tier 3): attack sheet (attach [mon_crystal_horror] as the reference)
+Sprite sheet for a game, 5 columns by 5 rows, 25 frames, one continuous ATTACK of the same creature in every frame: a hunched four-legged beast whose back and shoulders are overgrown with jagged violet crystal spikes, black stony hide, glowing violet eyes, a long crystal-tipped tail. It rears up and smashes both crystal-clawed forelegs down in frames 9 to 14. Same size and same ground line in every cell, three-quarter side view facing right, standing on the ground with a small soft contact shadow, painted grimdark digital art, plain flat medium grey background (#808080), no grid lines, no text, no glow or particles spreading onto the background.
+[mon_tunnel_wyrm]   — Tunnel Wyrm (tier 4): picture
+Isolated single game sprite: ONE creature for a grimdark sci-fi fantasy strategy game, alone in the centre of an empty plain flat medium grey (#808080) background, nothing else in the picture: a giant segmented worm of grey-brown rock plates, a round mouth of spinning tooth-rings like a drill, dust falling from its body; the front half shown rising out of the ground. Three-quarter side view facing right, standing, a small soft contact shadow under it, soft light from the upper left, fills about 80 percent of the picture, 1024 x 1024, painted grimdark digital art.
+Avoid: landscape, scenery, sky, space background, stars, other creatures, glow haze, particles, text.
+[mon_tunnel_wyrm_move]   — Tunnel Wyrm (tier 4): movement sheet (attach [mon_tunnel_wyrm] as the reference)
+Sprite sheet for a game, 5 columns by 5 rows, 25 frames, one continuous looping MOVEMENT cycle of the same creature in every frame: a giant segmented worm of grey-brown rock plates, a round mouth of spinning tooth-rings like a drill, dust falling from its body; the front half shown rising out of the ground. It rears and sways, sliding forward with its body rippling. Same size and same ground line in every cell, three-quarter side view facing right, standing on the ground with a small soft contact shadow, painted grimdark digital art, plain flat medium grey background (#808080), no grid lines, no text, no glow or particles spreading onto the background.
+[mon_tunnel_wyrm_attack]   — Tunnel Wyrm (tier 4): attack sheet (attach [mon_tunnel_wyrm] as the reference)
+Sprite sheet for a game, 5 columns by 5 rows, 25 frames, one continuous ATTACK of the same creature in every frame: a giant segmented worm of grey-brown rock plates, a round mouth of spinning tooth-rings like a drill, dust falling from its body; the front half shown rising out of the ground. It lunges forward with its spinning tooth-ring mouth in frames 8 to 14, then pulls back. Same size and same ground line in every cell, three-quarter side view facing right, standing on the ground with a small soft contact shadow, painted grimdark digital art, plain flat medium grey background (#808080), no grid lines, no text, no glow or particles spreading onto the background.
+
+
+PART 6 — SKILL ICONS (optional: the skills are text only today)
+----------------------------------------------------------------
+One template, used for every skill: "Round game skill icon, 512 x 512: a heavy bronze-and-iron medallion with four rivets and
+a thin red enamel ring, inside it on a dark background a single bold emblem: [EMBLEM]. Flat front view, dramatic light from
+the upper left, painted grimdark style, the medallion filling the picture on a plain flat medium grey background, no text,
+no letters, no numbers."
+Make all of one batch together so they match. [EMBLEM] for each (file skill_<code>):
+ Existing: offense crossed swords | archery a drawn bow and bolt | armorer a battered breastplate | leadership a raised banner |
+   luck a four-leaf clover of iron | logistics a winged boot | pathfinding a compass on a map | scouting an eye in a spyglass |
+   wisdom an open book with a candle | intelligence a glowing brain-crystal | mysticism a blue flame over a hand |
+   estates a stack of gold coins | ballistics a catapult stone hitting a wall | fire a flame | earth a cracked boulder |
+   water a wave droplet | air a lightning bolt in a swirl
+ New: navigation a ship's wheel with a star | diplomacy two clasped gauntlets | tactics a battle map with arrows |
+   resistance a cracked spell-orb blocked by a shield | learning a scroll with a rising arrow | siphon an eye catching a spark |
+   sorcery a hand casting a burning star | medicae a surgical blade and a vial | artillery a cannon shell
+ Faction skills: faith a burning candle on an anvil | tithe a blood drop on a chalice | salvage a gear and wrench |
+   mob a horned helm with teeth | reanimation a rising skeletal hand in green light | abyss an anchor wrapped in a tentacle |
+   pain a thorned silver hook | seals a wax seal with parchment | infiltration a hooded four-armed shadow
+
+—— end of file ——

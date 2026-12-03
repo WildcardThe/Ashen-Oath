@@ -1,0 +1,140 @@
+ASHEN OATH — TOWN SCREENS AS ONE PAINTING, FOR THE OTHER FIVE FACTIONS
+========================================================================
+
+Same method as the Iron Concord test that worked: PICTURE 1 is the town with its eleven buildings painted into the
+landscape; PICTURE 2 is the same picture with the buildings removed (make it by EDITING picture 1, not as a new picture).
+I cut each building out of picture 1 where it stands, and the empty plots of picture 2 are the town before building.
+
+HOW TO MAKE THEM (for each faction)
+ 0. Attach the eleven building pictures named in its list as references (your earlier pictures, original file names).
+ 1. Make PICTURE 1 from the prompt. 2. Make PICTURE 2 by editing picture 1 with the second prompt. Same size: 16:9, 1376 x 768.
+
+
+########################################################################
+HOLLOW HOST
+########################################################################
+
+PICTURE 1 — the town with its eleven buildings
+Town screen panorama of a grimdark sci-fi fantasy strategy game, painted digital art with crisp gritty detail, in the style of a classic fantasy strategy town screen, 16:9, no text, no characters, no creatures. CAMERA: a fixed high three-quarter view looking slightly down onto the plateau, about 30 degrees above the ground, centred, horizon at about 22% from the top; every building faces the camera, nearer buildings lower and larger, farther buildings higher and smaller, all on the same ground with correct perspective and matching shadows from soft light at the upper left. THE LAND: a volcanic plateau of black basalt and ash terraces ringed by smoking volcanoes and rivers of lava, a red-orange smoky sky with falling ash; black ash and cinder paths connecting eleven flat building plots arranged in three rows. The eleven buildings of the Hollow Host, built from black iron and dark brass, red-hot glowing seams, spikes, chains and skulls. Copy each building's design, shape and colours from its reference picture, turned to fit this camera and perspective. Their places on the plots:
+BACK ROW (farthest, highest in the picture, ground line at about 38% of the height):
+ 1. Back left (about 15% across): MAGE GUILD, Mage guild 5 [reference picture: Towering_spire_with_fiery_rift_2cc84464.jpg] — a towering spire whose top opens into a swirling rift of red and violet fire, chains holding the rift open, burning runes orbiting it.
+ 2. Back centre (about 48% across, the biggest building): CASTLE, Gates of the Maw [reference picture: Colossal_fortress_wall_with_cannons_881f5d59.jpg] — a colossal fortress wall with three horned towers carrying hell-cannons, a giant gate shaped like a fanged maw full of fire, skull battlements and chained daemon statues.
+ 3. Back right (about 82% across): TIER 5 DWELLING, Pyre Cathedral [reference picture: Cathedral_building_for_strategy_#U2026_c3571570.jpg] — a towering cathedral of brass and black stone with burning spires, a rose window of fire and giant skull censers hanging from chains.
+MIDDLE ROW (ground line at about 60% of the height):
+ 4. Middle far left (about 13% across): TOWN HALL, Citadel of the Ninefold [reference picture: Towering_citadel_with_brass_spires_a0d56588.jpg] — a towering black and crimson citadel crowned by nine brass horned spires, a colossal skull gate breathing fire, rivers of molten brass running down its walls — the largest building in town.
+ 5. Middle centre left (about 37% across): RECRUITMENT OFFICE, Hall of the Forsworn [reference picture: Crimson_stone_hall_strategy_buil#U2026_9f77c4fb.jpg] — A dark crimson stone hall with a brass-studded door, a board of bounty skulls by the entrance, braziers, iron cages and red firelight leaking from barred windows.
+ 6. Middle centre right (about 59% across): TIER 3 DWELLING, Pyre Eyrie [reference picture: Grimdark_sci_fi_tower_upgrade_32a8121b.jpg] — a taller tower with fire pouring from vents, twin-turbine jump-packs racked on its balconies and burning braziers on every ledge.
+ 7. Middle far right (about 84% across): TIER 4 DWELLING, Hellstorm Armoury [reference picture: Hell-forge_armoury_building_design_57acb0bc.jpg] — a huge hell-forge armoury with glowing furnaces, mechanical loader cranes, bigger cannons on display and fire pouring from brass vents.
+FRONT ROW (nearest, lowest in the picture, ground line at about 88% of the height):
+ 8. Front far left (about 12% across): TIER 2 DWELLING, Hellfire Armory [reference picture: Grimdark_armoury_building_digita#U2026_71de1e8c.jpg] — an armoury with a glowing forge, brass furnace chimneys venting fire and racks of burning mauls.
+ 9. Front centre left (about 35% across): TRADE EXCHANGE, Bone Bazaar [reference picture: Grimdark_sci-fi_fantasy_market_b#U2026_25bd22ef.jpg] — A grim open market under spiked brass awnings: stalls of weapons, skulls, chains and glowing relics, slaves' cages, a brass scale held by a chained statue, red lanterns.
+ 10. Front centre right (about 62% across): SUPPLY DEPOT, Plunder Vaults [reference picture: Fortified_building_with_glowing_#U2026_446c93cf.jpg] — A fortified compound of black stone vaults with brass doors, piles of looted crates, armour and weapons, fuel tanks glowing red and a spiked crane.
+ 11. Front far right (about 86% across): TIER 1 DWELLING, Runescarred Pits [reference picture: Upgraded_building_for_strategy_game_8d9855d8.jpg] — a deeper arena with branding forges glowing along its walls, glowing red runes carved into the stone and a brass gate shaped like a horned skull.
+Each building stands fully on its own plot, none overlapping another; a little ground shows between neighbours so the town looks well filled but not crowded.
+
+PICTURE 2 — the same landscape, empty (edit picture 1)
+Remove all eleven buildings and everything that belongs to them (banners, crates, vehicles, fences, smoke and light from them). In their place leave eleven empty, flat, levelled building plots exactly where the buildings stood, each the size of its building's footprint. Keep EVERYTHING else exactly the same: the camera, the horizon, the sky, the paths, the light and the colours. Nothing moves; nothing new is added.
+
+
+########################################################################
+RUSTBOUND
+########################################################################
+
+PICTURE 1 — the town with its eleven buildings
+Town screen panorama of a grimdark sci-fi fantasy strategy game, painted digital art with crisp gritty detail, in the style of a classic fantasy strategy town screen, 16:9, no text, no characters, no creatures. CAMERA: a fixed high three-quarter view looking slightly down onto the plateau, about 30 degrees above the ground, centred, horizon at about 22% from the top; every building faces the camera, nearer buildings lower and larger, farther buildings higher and smaller, all on the same ground with correct perspective and matching shadows from soft light at the upper left. THE LAND: a terraced industrial wasteland of cracked grey concrete and rust-red dust under a hazy yellow-brown sky, ruined smokestacks and cranes on the horizon; cracked concrete roads connecting eleven flat building plots arranged in three rows. The eleven buildings of the Rustbound, built from rusted riveted steel, pipes, gauges, smokestacks and a cog emblem. Copy each building's design, shape and colours from its reference picture, turned to fit this camera and perspective. Their places on the plots:
+BACK ROW (farthest, highest in the picture, ground line at about 38% of the height):
+ 1. Back left (about 15% across): MAGE GUILD, Mage Guild [reference picture: Mage Guild level 5.jpg] — a towering rusted spire of pipes and antennae crackling with sickly green energy at its top.
+ 2. Back centre (about 48% across, the biggest building): CASTLE, Castle [reference picture: Castle.jpg] — a massive wall of riveted rust-brown steel plates with three smokestack gun towers and a great iron gate.
+ 3. Back right (about 82% across): TIER 5 DWELLING, Archon Throne [reference picture: Archon Throne.jpg] — a towering industrial cathedral of rusted iron with a glowing red sanctum and a throne visible inside.
+MIDDLE ROW (ground line at about 60% of the height):
+ 4. Middle far left (about 13% across): TOWN HALL, Capitol [reference picture: Capitol.jpg] — a tall rusted administrative tower with pipes, gantries, smokestacks and a great cog emblem.
+ 5. Middle centre left (about 37% across): RECRUITMENT OFFICE, Recruitment Office [reference picture: Recruitment Office.jpg] — a squat corrugated-steel hall with lamps, a painted sign and crates outside.
+ 6. Middle centre right (about 59% across): TIER 3 DWELLING, Warlord Pit [reference picture: Warlord Pit.jpg] — a fortified fighting pit of scrap steel and chains with spotlights and banners.
+ 7. Middle far right (about 84% across): TIER 4 DWELLING, Revenant Crypt [reference picture: Revenant Crypt.jpg] — a heavy steel crypt-bunker with void-blue light leaking from its sealed doors.
+FRONT ROW (nearest, lowest in the picture, ground line at about 88% of the height):
+ 8. Front far left (about 12% across): TIER 2 DWELLING, Warboss Stronghold [reference picture: Warboss Stronghold.jpg] — a blocky stronghold of riveted plates with gun slits, spikes and a raider banner.
+ 9. Front centre left (about 35% across): TRADE EXCHANGE, Trade Exchange [reference picture: Trade Exchange.jpg] — an open trading yard under rusted awnings with crates, a crane and a weighing scale.
+ 10. Front centre right (about 62% across): SUPPLY DEPOT, Supply Depot [reference picture: Supply Depot.jpg] — a fenced yard of storage tanks, fuel drums and stacked containers.
+ 11. Front far right (about 86% across): TIER 1 DWELLING, Overseer Foundry [reference picture: Overseer Foundry.jpg] — a working foundry with furnaces, chimneys and a glowing molten channel.
+Each building stands fully on its own plot, none overlapping another; a little ground shows between neighbours so the town looks well filled but not crowded.
+
+PICTURE 2 — the same landscape, empty (edit picture 1)
+Remove all eleven buildings and everything that belongs to them (banners, crates, vehicles, fences, smoke and light from them). In their place leave eleven empty, flat, levelled building plots exactly where the buildings stood, each the size of its building's footprint. Keep EVERYTHING else exactly the same: the camera, the horizon, the sky, the paths, the light and the colours. Nothing moves; nothing new is added.
+
+
+########################################################################
+SCRAPJAW HORDE
+########################################################################
+
+PICTURE 1 — the town with its eleven buildings
+Town screen panorama of a grimdark sci-fi fantasy strategy game, painted digital art with crisp gritty detail, in the style of a classic fantasy strategy town screen, 16:9, no text, no characters, no creatures. CAMERA: a fixed high three-quarter view looking slightly down onto the plateau, about 30 degrees above the ground, centred, horizon at about 22% from the top; every building faces the camera, nearer buildings lower and larger, farther buildings higher and smaller, all on the same ground with correct perspective and matching shadows from soft light at the upper left. THE LAND: terraced red-dirt plateaus among towering junk heaps and wrecked vehicles under a dusty orange sky with black smoke; red dirt tracks with tyre marks connecting eleven flat building plots arranged in three rows. The eleven buildings of the Scrapjaw Horde, built from crude welded scrap plates, red and yellow paint, tyres, spikes and jagged skull glyphs. Copy each building's design, shape and colours from its reference picture, turned to fit this camera and perspective. Their places on the plots:
+BACK ROW (farthest, highest in the picture, ground line at about 38% of the height):
+ 1. Back left (about 15% across): MAGE GUILD, Mage guild 5 [reference picture: Scrap_spire_with_lightning_tower_f9f1dc15.jpg] — a towering scrap spire crowned by a giant iron jaw that crackles with a constant column of green lightning reaching into the sky.
+ 2. Back centre (about 48% across, the biggest building): CASTLE, Da Big Wall [reference picture: Fortress_wall_of_welded_tanks_8b30b241.jpg] — a huge layered fortress wall of welded tank hulls with three gun towers, rocket racks on top, searchlights and huge painted jaw-glyph banners.
+ 3. Back right (about 82% across): TIER 5 DWELLING, Junkgod Temple-Forge [reference picture: Towering_temple_forge_building_d#U2026_012951f3.jpg] — a towering temple-forge, a giant iron head with glowing green eyes over a furnace mouth, cranes and scaffolds around it, sparks and smoke pouring out.
+MIDDLE ROW (ground line at about 60% of the height):
+ 4. Middle far left (about 13% across): TOWN HALL, Big Boss Palace [reference picture: Towering_scrap_metal_building_pa#U2026_4f3cdc23.jpg] — a towering palace of welded tank turrets and starship plating, a giant iron jaw-gate as the entrance, three smoking towers, flood lights, chains and banners everywhere — the largest building in town.
+ 5. Middle centre left (about 37% across): RECRUITMENT OFFICE, Grub Hall [reference picture: Scrap_metal_drinking_hall_building_e8677639.jpg] — A rowdy drinking hall made of corrugated scrap metal with a big painted sign of a foaming mug, barrels stacked outside, a smoking cooking pit, swinging lanterns and a crude notice board of wanted posters.
+ 6. Middle centre right (about 59% across): TIER 3 DWELLING, Ironjaw Pits [reference picture: Upgraded_sci-fi_strategy_buildin#U2026_b13ad647.jpg] — the pit becomes a roaring arena with tiered scrap stands, a forge for armour plates and a tall spiked gate tower.
+ 7. Middle far right (about 84% across): TIER 4 DWELLING, Boomkrak Works [reference picture: Scrapmetal_vehicle_works_building_557c9451.jpg] — a big smoky vehicle works with a rocket test ramp, a crane, scorch marks everywhere and a giant painted rocket sign on the roof.
+FRONT ROW (nearest, lowest in the picture, ground line at about 88% of the height):
+ 8. Front far left (about 12% across): TIER 2 DWELLING, Big Gun Shack [reference picture: Upgraded_gun_workshop_digital_art_f4e2db06.jpg] — a fortified gun workshop with a rooftop turret, belts of huge bullets hanging like garlands and a big lathe spitting sparks.
+ 9. Front centre left (about 35% across): TRADE EXCHANGE, Teef Market [reference picture: Scrap_market_building_in_game_542f1972.jpg] — A noisy open scrap market: stalls under patched tarpaulins piled with guns, gears, engine parts and jars, a big crane hanging a car wreck, a giant set of scales made of an oil drum and a girder.
+ 10. Front centre right (about 62% across): SUPPLY DEPOT, Loot Pile [reference picture: Junk_depot_strategy_game_building_19a70c4e.jpg] — A huge fenced junk depot: mountains of looted crates, fuel drums and engine blocks, a crude crane, a rusty truck being loaded, scrap fences with spikes.
+ 11. Front far right (about 86% across): TIER 1 DWELLING, Looter Huts [reference picture: Upgraded_building_digital_art_acf5fab8.jpg] — the huts are stacked into a tottering tower of junk with ladders and rope bridges, a looted searchlight on top and stolen loot piled high.
+Each building stands fully on its own plot, none overlapping another; a little ground shows between neighbours so the town looks well filled but not crowded.
+
+PICTURE 2 — the same landscape, empty (edit picture 1)
+Remove all eleven buildings and everything that belongs to them (banners, crates, vehicles, fences, smoke and light from them). In their place leave eleven empty, flat, levelled building plots exactly where the buildings stood, each the size of its building's footprint. Keep EVERYTHING else exactly the same: the camera, the horizon, the sky, the paths, the light and the colours. Nothing moves; nothing new is added.
+
+
+########################################################################
+DEATHLESS DYNASTY
+########################################################################
+
+PICTURE 1 — the town with its eleven buildings
+Town screen panorama of a grimdark sci-fi fantasy strategy game, painted digital art with crisp gritty detail, in the style of a classic fantasy strategy town screen, 16:9, no text, no characters, no creatures. CAMERA: a fixed high three-quarter view looking slightly down onto the plateau, about 30 degrees above the ground, centred, horizon at about 22% from the top; every building faces the camera, nearer buildings lower and larger, farther buildings higher and smaller, all on the same ground with correct perspective and matching shadows from soft light at the upper left. THE LAND: terraced plateaus of black sand and dark volcanic glass with black pyramids and obelisks on the horizon under a dark teal night sky with a green aurora; black stone causeways inlaid with thin gold lines connecting eleven flat building plots arranged in three rows. The eleven buildings of the Deathless Dynasty, built from black polished stone and dark metal, gold bands, angular glyphs and emerald-green glow. Copy each building's design, shape and colours from its reference picture, turned to fit this camera and perspective. Their places on the plots:
+BACK ROW (farthest, highest in the picture, ground line at about 38% of the height):
+ 1. Back left (about 15% across): MAGE GUILD, Mage guild 5 [reference picture: Towering_obelisk_emitting_green_#U2026_cfa218e2.jpg] — a towering obelisk whose top splits open around a hovering green star of energy, time-ripples and floating glyphs circling the whole spire.
+ 2. Back centre (about 48% across, the biggest building): CASTLE, Eternity Wall [reference picture: Fortress_wall_firing_green_light#U2026_b931e269.jpg] — a huge seamless fortress wall of living metal with three crescent pylon towers firing beams of green lightning between them, floating obelisks guarding the gate.
+ 3. Back right (about 82% across): TIER 5 DWELLING, Ascension Prism [reference picture: Building_upgraded_for_strategy_game_8470ec6e.jpg] — a towering open prism, its walls split apart and floating, a blazing white-gold star of light hovering trapped inside a cage of green energy.
+MIDDLE ROW (ground line at about 60% of the height):
+ 4. Middle far left (about 13% across): TOWN HALL, Throne of the Phaeron [reference picture: Colossal_pyramid-palace_standing#U2026_bf0e999f.jpg] — a colossal pyramid-palace with a hovering ring of black obelisks around the floating capstone, a beam of green light shooting into the sky, giant statues of skeletal kings at the stairs — the largest building in town.
+ 5. Middle centre left (about 37% across): RECRUITMENT OFFICE, Hall of Records [reference picture: Dark_stone_building_with_sarcophagi_6a998143.jpg] — A long low dark stone building with a pillared front, inside rows of tall glass sarcophagi with sleeping metal lords lit in green, a gold-trimmed doorway with circle glyphs.
+ 6. Middle centre right (about 59% across): TIER 3 DWELLING, Hex Hives [reference picture: Upgraded_building_for_strategy_game_7a14afa3.jpg] — a taller pyramid of hexagonal cells with a floating golden ring and a stream of glowing beetles pouring in and out.
+ 7. Middle far right (about 84% across): TIER 4 DWELLING, Eclipse Cradle [reference picture: Upgraded_building_with_green_beam_c42c6362.jpg] — the cradle is larger with three arms and gold trim, a beam of green light crackling up from it and floating construction slabs around it.
+FRONT ROW (nearest, lowest in the picture, ground line at about 88% of the height):
+ 8. Front far left (about 12% across): TIER 2 DWELLING, Undying Halls [reference picture: Upgraded_sci-fi_strategy_building_995acca8.jpg] — it grows a pillared gold-trimmed front, a pair of obelisks and a hovering glyph above the doors.
+ 9. Front centre left (about 35% across): TRADE EXCHANGE, Transmutation Vault [reference picture: Stone_vault_with_floating_pyramid_0354c85b.jpg] — A square dark stone vault with an open roof where a floating golden pyramid slowly turns above a ring of pedestals, green light streaming down onto heaps of glowing metal ingots.
+ 10. Front centre right (about 62% across): SUPPLY DEPOT, Stasis Vaults [reference picture: Tomb_doors_in_sand_dune_97e20734.jpg] — A row of huge sealed tomb doors set into a sand dune, each with a glowing green circle glyph, floating cargo slabs and metal crates outside.
+ 11. Front far right (about 86% across): TIER 1 DWELLING, Gilded Crypts [reference picture: Upgraded_sci-fi_strategy_building_abb3e9e6.jpg] — the crypt is rebuilt with gold-trimmed walls, a pair of skeletal guardian statues and a green beam rising from the roof.
+Each building stands fully on its own plot, none overlapping another; a little ground shows between neighbours so the town looks well filled but not crowded.
+
+PICTURE 2 — the same landscape, empty (edit picture 1)
+Remove all eleven buildings and everything that belongs to them (banners, crates, vehicles, fences, smoke and light from them). In their place leave eleven empty, flat, levelled building plots exactly where the buildings stood, each the size of its building's footprint. Keep EVERYTHING else exactly the same: the camera, the horizon, the sky, the paths, the light and the colours. Nothing moves; nothing new is added.
+
+
+########################################################################
+PALE FANG EXILES
+########################################################################
+
+PICTURE 1 — the town with its eleven buildings
+Town screen panorama of a grimdark sci-fi fantasy strategy game, painted digital art with crisp gritty detail, in the style of a classic fantasy strategy town screen, 16:9, no text, no characters, no creatures. CAMERA: a fixed high three-quarter view looking slightly down onto the plateau, about 30 degrees above the ground, centred, horizon at about 22% from the top; every building faces the camera, nearer buildings lower and larger, farther buildings higher and smaller, all on the same ground with correct perspective and matching shadows from soft light at the upper left. THE LAND: terraced plateaus of wet black shale on a stormy coast, a dark churning sea and sea stacks behind, a cold grey night sky with a pale moon; wet slate paths connecting eleven flat building plots arranged in three rows. The eleven buildings of the Pale Fang Exiles, built from weathered gunmetal hull plates, chains, shark jawbones, frost and cold blue lanterns. Copy each building's design, shape and colours from its reference picture, turned to fit this camera and perspective. Their places on the plots:
+BACK ROW (farthest, highest in the picture, ground line at about 38% of the height):
+ 1. Back left (about 15% across): MAGE GUILD, Mage guild 5 [reference picture: Towering_metal_spire_with_vortex_d0de8a7e.jpg] — a towering spire of black metal whose top opens into a whirling vortex of dark water and blue lightning.
+ 2. Back centre (about 48% across, the biggest building): CASTLE, Maw of the Deep [reference picture: Massive_fortress_wall_with_towers_0df15336.jpg] — a massive fortress wall of ship hulls with three gun towers, a colossal open shark-jaw gate and white teeth painted along the whole wall.
+ 3. Back right (about 82% across): TIER 5 DWELLING, Leviathan Dock [reference picture: Flooded_dry-dock_with_war-walker#U2026_7c789f4c.jpg] — a huge dock with a colossal walker standing in it, water pouring off its hull, spotlights on it.
+MIDDLE ROW (ground line at about 60% of the height):
+ 4. Middle far left (about 13% across): TOWN HALL, Throne of the Exile [reference picture: Towering_sci-fi_fortress_building_34f32553.jpg] — a towering fortress made of a beached void-ship's bow, a colossal shark-jaw gate, spotlights sweeping the sky — the largest building in town.
+ 5. Middle centre left (about 37% across): RECRUITMENT OFFICE, Silent Mess [reference picture: Grimdark_sci_fi_mess_hall_43ac7ba0.jpg] — A dark low mess hall in an upturned hull section, lamplight from portholes, harpoons racked by the door, trophy teeth nailed above it.
+ 6. Middle centre right (about 59% across): TIER 3 DWELLING, Deep Harpoon Battery [reference picture: Building_loaded_with_giant_harpoons_24010994.jpg] — a heavy battery with a crane loading giant harpoons and blue-lit targeting lamps.
+ 7. Middle far right (about 84% across): TIER 4 DWELLING, Abyss Vault [reference picture: Upgraded_building_for_strategy_game_b96e01a3.jpg] — a towering vault with a ring of crackling teleport pylons and white teeth painted around its gate.
+FRONT ROW (nearest, lowest in the picture, ground line at about 88% of the height):
+ 8. Front far left (about 12% across): TIER 2 DWELLING, Blood Reaver Pens [reference picture: Fortified_armoury_with_glowing_f#U2026_0ae8a4de.jpg] — a fortified armoury with a forge glowing red and trophies of enemy helmets on spikes.
+ 9. Front centre left (about 35% across): TRADE EXCHANGE, Salvage Dock [reference picture: Sci-fi_fantasy_strategy_game_bui#U2026_66588eeb.jpg] — A dock with cranes and hanging nets full of salvage, crates and engine parts stacked on a pier, a scale made from an anchor and chains.
+ 10. Front centre right (about 62% across): SUPPLY DEPOT, Hold Stores [reference picture: Sci-fi_fantasy_strategy_building_c79c5b65.jpg] — A fenced dock of stacked cargo containers and fuel tanks under salt crust, a heavy crane and coiled chains.
+ 11. Front far right (about 86% across): TIER 1 DWELLING, Reiver Hold [reference picture: Upgraded_sci-fi_strategy_game_bu#U2026_4d4a938c.jpg] — a bigger hull barracks with a lookout mast, nets of trophies and a boarding ramp.
+Each building stands fully on its own plot, none overlapping another; a little ground shows between neighbours so the town looks well filled but not crowded.
+
+PICTURE 2 — the same landscape, empty (edit picture 1)
+Remove all eleven buildings and everything that belongs to them (banners, crates, vehicles, fences, smoke and light from them). In their place leave eleven empty, flat, levelled building plots exactly where the buildings stood, each the size of its building's footprint. Keep EVERYTHING else exactly the same: the camera, the horizon, the sky, the paths, the light and the colours. Nothing moves; nothing new is added.

@@ -1,0 +1,33 @@
+ASHEN OATH — PROMPT: COMMANDER SILHOUETTE COLOUR MASK
+=======================================================
+
+WHAT IT IS FOR
+On the commander screen the green hologram figure would light up part by part: each body part glows in the colour of
+the artifact worn there (its rarity colour), and parts with nothing equipped stay plain green. To know exactly where
+each part is, I need a mask: the SAME figure, at the SAME size and position, with every part filled in one flat colour.
+
+HOW TO MAKE IT
+Edit the commander screen picture itself (ui_commander.jpg, the green terminal with the hologram warrior; send me a
+screenshot of the commander screen if you no longer have it). Use image editing ("edit image", image-to-image), not a
+new picture, so the figure keeps exactly the same outline, size and position. Keep the size of the original picture.
+
+Prompt
+Edit this picture. Keep the exact same canvas size and keep the hologram warrior figure exactly where it is, with exactly
+the same outline, pose, size and position, including his sword and cloak. Turn EVERYTHING that is not the figure into
+pure flat black (#000000): the terminal frame, the screen, the slots, the text, the background glow. Then fill each part
+of the figure with ONE flat solid colour, no shading, no texture, no outlines, no glow, no gradients, sharp clean edges
+between the parts:
+ - head and helmet: pure red (#FF0000)
+ - neck and gorget / collar: orange (#FF8000)
+ - chest and body armour, including the shoulder pads, belly and upper legs' armour skirt: blue (#0000FF)
+ - cloak (everything of the cloak that is visible behind and beside him): purple (#8000FF)
+ - the sword (blade, guard and grip): yellow (#FFFF00)
+ - his left arm and hand (the side away from the sword, where a shield would be held): cyan (#00FFFF)
+ - his sword arm and hand: green (#00FF00)
+ - lower legs, knees and boots: magenta (#FF00FF)
+ - the belt / waist: white (#FFFFFF)
+Every pixel of the figure must be one of these colours; every pixel outside it pure black. Flat poster colours only.
+
+WHAT EACH COLOUR WILL SHOW
+red = head slot · orange = neck slot · blue = armour slot · purple = cloak slot · yellow = weapon slot ·
+cyan = shield slot · green = rings (the hand wearing them) · magenta = boots slot · white = trinkets (worn on the belt)

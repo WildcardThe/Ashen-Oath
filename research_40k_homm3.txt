@@ -1,0 +1,192 @@
+ASHEN OATH — WHAT TO ADD NEXT: A STUDY OF HEROES III (WITH HORN OF THE ABYSS) AND THE GRIMDARK SCI-FI SETTING
+==========================================================================================================
+December 2026. Compares what Ashen Oath has today with Heroes of Might and Magic III and its fan expansion Horn of the
+Abyss (HotA, latest 1.8.0, 31 Dec 2025, which added the Bulwark town and the first faction-only skill, Runes), and picks
+the setting's themes that fit each missing piece. The prompts for the art are in prompts_next_features.txt.
+
+A note on names: the game is inspired by the 40k setting but must stay its own. Everything below uses original names and
+designs (no trademarked factions, characters, emblems or unit names), the same way the nine factions already do. A few
+existing names lean close to the source (Exterminatus, Blood-God, Warp); worth renaming before any public release.
+
+
+1. WHERE ASHEN OATH STANDS
+--------------------------
+Already in the game (HoMM3 parity or close):
+ - 9 factions, 5 creature tiers each with upgrades, commanders with classes, specialties, primary stats and levels
+ - 17 secondary skills (combat, magic schools, logistics, estates, ballistics...), 61 spells in 4 schools, mage guild
+ - artifacts with body slots and sets, morale and luck, sieges with walls, moat, towers and a siege engine
+ - town hall and fort chain, tavern with rumours, market, 5-level mage guild, dwellings with growth, supply depot
+ - adventure map: zone templates, ~60 kinds of structures (banks, shrines, stat boosters, keymaster and border gates, prison,
+   seer-hut style quests, obelisks, teleports), mines, guarded treasure, weekly events, fog, rivers, roads
+ - the Void (space as sea) with docks, vessels, rifts, cargo, beacons; the Undervoid (underground) with Rift Gates
+ - sea maps up to Colossal (128), AI that sails and uses gates, hot-seat multiplayer, Windows and Android builds
+
+Missing compared with HoMM3 / HotA (the gaps that players notice):
+ a) War machines and the Blacksmith (Ballista, First Aid Tent, Ammo Cart; HotA also adds the Cannon)
+ b) The Grail: buried treasure found through obelisk puzzles, a unique Grail building in each town
+ c) Victory and loss conditions other than "defeat everyone" (capture a town, defeat a commander, gather resources,
+    hold the Grail, survive N days, lose your home town...) and a scenario/campaign layer
+ d) 12 of HoMM3's 28 secondary skills: Navigation, Diplomacy, Necromancy-style raising, Tactics, Resistance, Learning,
+    Eagle Eye, Sorcery, Scholar, First Aid, Artillery, Interference (HotA); plus HotA's faction-only skill idea (Runes)
+ e) Tiers 6 and 7: every HoMM3 town has 7 creature levels; Ashen Oath has 5
+ f) Town special buildings: each HoMM3 town has 2-4 unique buildings (Stables, Library, Portal of Glory, Hall of Valhalla...)
+    and horde buildings (+growth); also the Resource Silo and the Shipyard on coastal towns
+ g) Sea content: sea monsters, Shipwrecks, Sea Chests, Sirens, Mermaids, Lighthouse, Whirlpool (have), Seafaring Academy (HotA)
+ h) Underground content: underground towns and the big underground banks (Dragon Utopia style)
+ i) Spell mastery levels per school (basic/advanced/expert effects), map editor
+
+
+2. THEMES FROM THE SETTING THAT FIT HOMM3 MECHANICS
+----------------------------------------------------
+ Setting theme                          | Natural HoMM3 slot                  | Ashen Oath form (original)
+ ---------------------------------------|-------------------------------------|-----------------------------------------------
+ Titans, gargants, monoliths, knights   | Tier 7 creatures                    | one colossal war-engine or monster per faction
+ Super-heavy tanks, artillery batteries | War machines                        | Bombard (Ballista), Earthshaker (Cannon)
+ Medics, servitors, munitions haulers   | First Aid Tent, Ammo Cart           | Medicae Servitor, Munitions Hauler
+ Relics of a fallen god-king           | The Grail                           | the Ashen Heart, a star-fallen relic
+ Navigators guiding ships through warp  | Navigation skill, Lighthouse        | Void Navigation skill, Navigator Spire
+ Space hulks, boarding actions          | Shipwreck (sea bank)                | Derelict Hulk bank in the Void
+ Warp storms, daemon incursions         | Weekly/monthly events (Plague)      | Month of the Warp Storm: no casting, rifts open
+ Perils of the warp (psychic backfire)  | (new) risk on spell casting         | low-skill casters can suffer Perils
+ Faith, litanies, acts of devotion      | Faction skill (HotA Runes)          | a faction-only skill for each of the nine
+ Orbital bombardment                    | Grail building / Expert spell       | Iron Concord Grail: lance strike each battle
+ Reanimation of fallen machine-warriors | Necromancy                          | Deathless "Reanimation Protocols" faction skill
+ Bounties, inquisitors, quests          | Seer's Hut, Quest Guard             | already: Confessor's Outpost; add Bounty Board
+ Planetary sieges, fortress worlds      | Victory: capture/hold town          | "Hold the Fortress World" victory condition
+ Orbital drop pods                      | Town portal / Dimension Door        | already have; add a Drop Assault town building
+
+
+3. RECOMMENDATIONS, IN ORDER (value first, then effort)
+---------------------------------------------------------
+Effort: S = mostly code, a few pictures; M = a dozen pictures; L = many pictures and animation sheets.
+
+PHASE 1 — the classic systems players expect
+
+ 1. WAR MACHINES AND THE FORGE (M)
+    HoMM3: every town builds a Blacksmith selling one war machine per faction; they sit at the battle edge.
+    Ashen Oath:
+     - Bombard Platform (Ballista): shoots every round for the commander; skill Artillery aims it and adds a 2nd shot.
+     - Medicae Servitor (First Aid Tent): heals the top creature of one stack each round; skill Field Medicae.
+     - Munitions Hauler (Ammo Cart): unlimited shots for every shooter in the army.
+     - Earthshaker Battery (HotA's Cannon): slow heavy shot that also damages walls in sieges; bought, not built.
+     Each faction's Forge sells two of them (as in HoMM3), and the War Engine Forge structure on the map already exists
+     as a seller of bigger units. Pictures: 4 machines (picture + firing/working sheet), the Forge building in each
+     town's style (9). Machines are shared by all factions, painted in neutral gunmetal so they fit everyone.
+
+ 2. THE GRAIL: THE ASHEN HEART (M)
+    HoMM3: obelisks reveal pieces of a puzzle map; the commander digs at the spot; taking it home builds the Grail
+    building (+5,000 gold a day, +50% growth, and one strong unique effect per town).
+    Ashen Oath: the Relic Obelisks already exist. Add a puzzle view (the map revealed piece by piece), a Dig action
+    (ends the day, a pit is left on the map), and the Ashen Heart artifact. Nine Grail buildings, each with an effect
+    from the faction's theme (examples, all tunable):
+     - Iron Concord — Beacon of the Undying Throne: every battle begins with an orbital lance strike on the enemy.
+     - Hollow Host — Altar of the Eightfold Star: +2 attack to all Hollow creatures, and blood frenzy: no retreat penalty.
+     - Rustbound — Maw-Throne Forge: every week each dwelling also grows one upgraded creature for free.
+     - Scrapjaw Horde — Great Junk-Totem: the whole army gets +2 morale; a fight won gives 10% of the enemy's gold.
+     - Deathless Dynasty — Eternity Engine: one fallen stack per battle stands back up at full strength.
+     - Pale Fang Exiles — Abyssal Lighthouse: the Void and the Undervoid's abyss cost nothing to cross for its vessels.
+     - Thorned Court — Gallery of Exquisite Suffering: enemy morale -2 in every battle.
+     - Silver Wardens — Aegis of the Untouched: enemy spells cost double; the town cannot be targeted by enemy spells.
+     - Fourfold Covenant — Star-Child Beacon: each week a random enemy town loses a part of its growth to the cult.
+    Pictures: the Ashen Heart (artifact + map pit), the puzzle frame, 9 Grail buildings.
+
+ 3. VICTORY AND LOSS CONDITIONS (S, code only)
+    New-game options: Conquest (today), Capture the Capital (a marked neutral fortress), Slay the Warlord (a marked enemy
+    commander), Hoard (gather N of a resource), Ashen Heart (build the Grail building), Survive the Siege (hold out
+    N months). Loss: lose your home town / your first commander / time runs out. Shown in the setup and the Kingdom window.
+
+ 4. MISSING SECONDARY SKILLS (S code, optional icons)
+    Add 9, each in HoMM3's three levels:
+     - Void Navigation (Navigation): +50/100/150% movement aboard a vessel; matters now that maps have big seas.
+     - Diplomacy (Diplomacy): roaming creatures may offer to join or let you pass; cheaper surrender.
+     - Tactics (Tactics): place your stacks before the fight in a wider deployment zone.
+     - Null Discipline (Resistance): 5/10/20% chance to shrug off a hostile spell.
+     - Learning (Learning): +5/10/15% experience.
+     - Psychic Siphon (Eagle Eye): chance to learn spells the enemy casts.
+     - Warp Mastery (Sorcery): +5/10/15% damage from your spells.
+     - Field Medicae (First Aid) and Artillery: work with the new war machines.
+    HotA idea: a faction-only skill for each faction (like Bulwark's Runes), only its own commanders can learn it:
+     Concord "Litanies of Faith" (morale can't drop below 0), Hollow "Blood Tithe" (kills restore mana), Rustbound
+     "Scrap Salvage" (battles give adamantium), Scrapjaw "Mob Rule" (big stacks get attack), Deathless "Reanimation
+     Protocols" (a share of fallen enemies rise as Tomb Husks: the Necromancy slot), Pale Fang "Abyss Lore" (sea and
+     Undervoid bonuses), Thorned Court "Pain Tithe" (enemy losses raise your morale), Silver Wardens "Purity Seals"
+     (immune to curses), Fourfold Covenant "Infiltration" (start battles with a hidden stack on the enemy side).
+    Pictures: optional round skill icons (17 existing + 9 + 9 faction skills).
+
+ 5. MONTH OF THE WARP STORM AND PERILS (S)
+    HoMM3 has months of plague and creature months. Add rare setting events: Month of the Warp Storm (rifts open on the
+    map and spill daemon stacks; spells cost +50%), Month of Fortune, Month of the Great Migration. Perils of the Warp:
+    casting a spell above your mastery has a small chance to backfire (damage to your own stack, the caster loses mana).
+    Pictures: none needed (an event banner illustration optional).
+
+
+PHASE 2 — make the new seas and the Undervoid rich
+
+ 6. SEA (VOID) CONTENT (M)
+    HoMM3's sea objects, in the Void:
+     - Derelict Hulk (Shipwreck): a creature bank inside a drifting wreck: brood stalkers, void wraiths; artifacts inside.
+     - Drift Supply Pod (Sea Chest): already have cargo; add the "artifact or gold" choice.
+     - Siren Beacon (Sirens): lose 30% of every stack, gain experience.
+     - Astropath Choir (Mermaids): +1 luck for the next battle.
+     - Navigator Spire (Lighthouse): owner's vessels +500 movement.
+     - Void Academy (HotA Seafaring Academy): learn Void Navigation or a combat skill.
+     - Shipyard as a town building on towns by the Void.
+     - Void monsters: Void Leviathan (tier 6), Star Krakens and Hull Leeches as roaming guards in space.
+    Pictures: 5 map objects, 3 monsters (picture + movement + attack sheets).
+
+ 7. UNDERVOID CONTENT (M)
+     - The Titan Graveyard (Dragon Utopia): the richest bank, guarded by Star-God Shards and Ash Drakes.
+     - Undervoid creatures: Crystal Horrors and Tunnel Wyrms as the local roaming guards.
+     - Neutral underground towns already appear; give them their own Undervoid garrison.
+    Pictures: 1 big bank, 2 monsters.
+
+ 8. TOWN SPECIAL BUILDINGS AND HORDES (M per faction)
+    One or two unique buildings per faction, like HoMM3's (examples):
+     - Concord: Wolf Kennels (+growth Frostwolf Riders), Hall of Ancestors (+1 morale to defenders)
+     - Hollow: Blood Pit (sacrifice creatures for experience, like Altar of Sacrifice)
+     - Rustbound: Gene-Vats (+growth Mutant Brutes), Scrap Market (resources for creatures)
+     - Scrapjaw: Fighting Pit (commanders gain +1 attack once), Loot Pile (+gold each week from won fights)
+     - Deathless: Reanimation Crypt (+Reanimation Protocols effect, like Necromancy Amplifier)
+     - Pale Fang: Harpoon Docks (Shipyard + discount vessels)
+     - Thorned Court: Slave Markets (sell prisoners: creatures for gold)
+     - Silver Wardens: Librarium Sanctum (+1 spell at each guild level, like the Library)
+     - Fourfold Covenant: Brood Nest (+growth Brood Stalkers), Cult Network (see enemy towns)
+    Note: today every town picture holds 11 buildings with no free plot. New buildings need either a new row in the
+    landscape or replacements; this should be previewed per faction before anything is placed, as before.
+
+
+PHASE 3 — the big one
+
+ 9. TIER 6 AND TIER 7 CREATURES (L)
+    The setting's signature is its colossal war machines and monsters, exactly what HoMM3's level 7 creatures are.
+    Ashen Oath's tier 5 already holds big units (Stormhammer Guard, Junkgod Colossi, Warden Colossus...). Proposal: one
+    new apex creature per faction as tier 6 (basic + upgrade), the size of a building, 1-2 per week, with a dwelling.
+     - Concord: Rune Titan (giant armoured walker with a storm-hammer arm)
+     - Hollow: Hellforge Lord (daemon-possessed engine with a molten maw)
+     - Rustbound: The Maw Leviathan (mutant behemoth)
+     - Scrapjaw: Junk Idol Gargant (a walking scrap-metal war idol)
+     - Deathless: Star Monolith (floating black pyramid that teleports its warriors)
+     - Pale Fang: Abyss Kraken-Rider (tentacled sea titan with a war tower)
+     - Thorned Court: Night Leviathan (a living void-ship of blades)
+     - Silver Wardens: Grand Warden Knight (towering silver war-knight)
+     - Fourfold Covenant: Star Child (the cult's colossal four-armed god-beast)
+    That is 9 x 2 pictures + 9 x 2 x 2 sheets + 9 dwellings: the largest job, best done one faction at a time.
+
+ 10. CAMPAIGN AND MAP EDITOR (L, mostly code)
+    A short campaign per faction (3-4 linked scenarios with story screens) would use the new victory conditions; a map
+    editor would let players make Tides-of-War-style maps by hand.
+
+
+4. SUGGESTED ORDER
+------------------
+ 1. War machines + Forge   2. Victory conditions   3. Grail + 9 Grail buildings   4. Skills (+ faction skills)
+ 5. Void and Undervoid objects and monsters   6. Events and Perils   7. Special buildings   8. Apex creatures
+Phase 1 (1-4) mostly needs code plus about 25 pictures; the prompts for it come first in prompts_next_features.txt.
+
+
+5. SOURCES
+----------
+ - Horn of the Abyss release notes (1.8.0, 31.12.2025: Bulwark town, Runes faction skill): https://www.gogdb.org/product/1718139055/releasenotes
+ - Grail buildings incl. HotA Cove (Lodestar) and Factory (Lightning Rod): https://heroes.shoutwiki.com/wiki/Grail
+ - Grail building overview: https://mightandmagic.fandom.com/wiki/Grail_building
+ - Heroes III skills, objects and war machines: general knowledge of the game; the Heroes wiki (heroes.shoutwiki.com) has the full lists.

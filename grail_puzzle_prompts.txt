@@ -1,0 +1,106 @@
+ASHEN OATH — GRAIL PUZZLE PROMPTS (one set per faction)
+========================================================
+How it works (as in HoMM3): the buried Ashen Heart is shown on a puzzle map. The land around it is hidden under
+15 pieces (5 columns x 3 rows) of a picture in your faction's theme; every Relic Obelisk you read removes pieces, until the
+X where the Heart lies can be seen. The window is a digital screen in your faction's style.
+
+Two pictures per faction:
+  [<faction>_puzzle_window]  the window: a digital screen device with an EMPTY inner screen (the game draws the map there)
+  [<faction>_puzzle_cover]   the cover picture: ONE artwork the game cuts into the 15 pieces (it draws the jigsaw edges itself)
+Rules: no text, no letters, no numbers anywhere. The inner screen of the window must be one flat, even, very dark colour
+(#0b0f14) with nothing drawn on it. The cover must be detailed EVENLY across its whole surface (every one of the 15 pieces
+needs something on it), with no single tiny focal point and nothing important exactly on the dividing lines (at 20%, 40%,
+60%, 80% across and 33%, 66% down).
+
+
+----------------------------------------------------------------------------------------------------
+THE IRON CONCORD  (concord)
+----------------------------------------------------------------------------------------------------
+
+[concord_puzzle_window]
+User-interface window for a grimdark sci-fi fantasy strategy game, seen flat from the front, landscape, 1600 x 1000: an ancestral rune-stone tablet styled as a digital screen device — a heavy ornate frame of grey stone, bronze and frost, pale-blue rune light around a large rectangular inner screen. The inner screen fills the middle of the picture (from 10% to 90% across and 15% to 85% down) and is one flat, even, very dark colour (#0b0f14) with nothing on it: no map, no glow, no reflections. On the frame: small details in the faction's style (rivets, glyph-like abstract shapes, small status lamps, cables), and one small faction emblem centred on the top edge. Even lighting, painted digital art, no text, no letters, no numbers, plain flat medium grey (#808080) outside the frame.
+
+[concord_puzzle_cover]
+Wide artwork for a puzzle in a grimdark sci-fi fantasy strategy game, landscape, 1500 x 900, seen flat from the front, filling the whole picture edge to edge: a carved ancestral war-scene: a giant armoured wolf-warrior jarl raising a storm-hammer under a ring of golden fire, wolves at his feet, runes around the edges. Rendered as a glowing digital image on a screen, with faint scan-lines and a subtle holographic shimmer, in grey stone, bronze and frost, pale-blue rune light. Detailed evenly across the entire surface so every part of it has interesting detail, no large empty areas, nothing important exactly on the lines at 20%, 40%, 60%, 80% across or 33%, 66% down. No frame, no border, no jigsaw lines (the game adds them), no text, no letters, no numbers.
+
+----------------------------------------------------------------------------------------------------
+THE HOLLOW HOST  (hollow)
+----------------------------------------------------------------------------------------------------
+
+[hollow_puzzle_window]
+User-interface window for a grimdark sci-fi fantasy strategy game, seen flat from the front, landscape, 1600 x 1000: an infernal data-altar styled as a digital screen device — a heavy ornate frame of black iron, brass and molten red light around a large rectangular inner screen. The inner screen fills the middle of the picture (from 10% to 90% across and 15% to 85% down) and is one flat, even, very dark colour (#0b0f14) with nothing on it: no map, no glow, no reflections. On the frame: small details in the faction's style (rivets, glyph-like abstract shapes, small status lamps, cables), and one small faction emblem centred on the top edge. Even lighting, painted digital art, no text, no letters, no numbers, plain flat medium grey (#808080) outside the frame.
+
+[hollow_puzzle_cover]
+Wide artwork for a puzzle in a grimdark sci-fi fantasy strategy game, landscape, 1500 x 900, seen flat from the front, filling the whole picture edge to edge: a stained-glass-like infernal scene: an eight-pointed star of molten iron above a burning cathedral, horned warriors kneeling, chains and skulls. Rendered as a glowing digital image on a screen, with faint scan-lines and a subtle holographic shimmer, in black iron, brass and molten red light. Detailed evenly across the entire surface so every part of it has interesting detail, no large empty areas, nothing important exactly on the lines at 20%, 40%, 60%, 80% across or 33%, 66% down. No frame, no border, no jigsaw lines (the game adds them), no text, no letters, no numbers.
+
+----------------------------------------------------------------------------------------------------
+THE RUSTBOUND  (rustbound)
+----------------------------------------------------------------------------------------------------
+
+[rustbound_puzzle_window]
+User-interface window for a grimdark sci-fi fantasy strategy game, seen flat from the front, landscape, 1600 x 1000: a cracked industrial cogitator screen styled as a digital screen device — a heavy ornate frame of rust, corroded steel and toxic green light around a large rectangular inner screen. The inner screen fills the middle of the picture (from 10% to 90% across and 15% to 85% down) and is one flat, even, very dark colour (#0b0f14) with nothing on it: no map, no glow, no reflections. On the frame: small details in the faction's style (rivets, glyph-like abstract shapes, small status lamps, cables), and one small faction emblem centred on the top edge. Even lighting, painted digital art, no text, no letters, no numbers, plain flat medium grey (#808080) outside the frame.
+
+[rustbound_puzzle_cover]
+Wide artwork for a puzzle in a grimdark sci-fi fantasy strategy game, landscape, 1500 x 900, seen flat from the front, filling the whole picture edge to edge: a rusted propaganda mural: a giant fanged maw-throne belching green fire over a factory skyline, scrap servitors marching. Rendered as a glowing digital image on a screen, with faint scan-lines and a subtle holographic shimmer, in rust, corroded steel and toxic green light. Detailed evenly across the entire surface so every part of it has interesting detail, no large empty areas, nothing important exactly on the lines at 20%, 40%, 60%, 80% across or 33%, 66% down. No frame, no border, no jigsaw lines (the game adds them), no text, no letters, no numbers.
+
+----------------------------------------------------------------------------------------------------
+THE SCRAPJAW HORDE  (scrapjaw)
+----------------------------------------------------------------------------------------------------
+
+[scrapjaw_puzzle_window]
+User-interface window for a grimdark sci-fi fantasy strategy game, seen flat from the front, landscape, 1600 x 1000: a crude scrap-metal loot map styled as a digital screen device — a heavy ornate frame of scrap metal, red paint, yellow-and-black checks around a large rectangular inner screen. The inner screen fills the middle of the picture (from 10% to 90% across and 15% to 85% down) and is one flat, even, very dark colour (#0b0f14) with nothing on it: no map, no glow, no reflections. On the frame: small details in the faction's style (rivets, glyph-like abstract shapes, small status lamps, cables), and one small faction emblem centred on the top edge. Even lighting, painted digital art, no text, no letters, no numbers, plain flat medium grey (#808080) outside the frame.
+
+[scrapjaw_puzzle_cover]
+Wide artwork for a puzzle in a grimdark sci-fi fantasy strategy game, landscape, 1500 x 900, seen flat from the front, filling the whole picture edge to edge: a crude painted war-banner: a grinning toothy idol face on a junk totem, rockets, checker patterns and scribbled flames. Rendered as a glowing digital image on a screen, with faint scan-lines and a subtle holographic shimmer, in scrap metal, red paint, yellow-and-black checks. Detailed evenly across the entire surface so every part of it has interesting detail, no large empty areas, nothing important exactly on the lines at 20%, 40%, 60%, 80% across or 33%, 66% down. No frame, no border, no jigsaw lines (the game adds them), no text, no letters, no numbers.
+
+----------------------------------------------------------------------------------------------------
+THE DEATHLESS DYNASTY  (deathless)
+----------------------------------------------------------------------------------------------------
+
+[deathless_puzzle_window]
+User-interface window for a grimdark sci-fi fantasy strategy game, seen flat from the front, landscape, 1600 x 1000: a living-metal glyph tablet styled as a digital screen device — a heavy ornate frame of black stone, dull gold and emerald light around a large rectangular inner screen. The inner screen fills the middle of the picture (from 10% to 90% across and 15% to 85% down) and is one flat, even, very dark colour (#0b0f14) with nothing on it: no map, no glow, no reflections. On the frame: small details in the faction's style (rivets, glyph-like abstract shapes, small status lamps, cables), and one small faction emblem centred on the top edge. Even lighting, painted digital art, no text, no letters, no numbers, plain flat medium grey (#808080) outside the frame.
+
+[deathless_puzzle_cover]
+Wide artwork for a puzzle in a grimdark sci-fi fantasy strategy game, landscape, 1500 x 900, seen flat from the front, filling the whole picture edge to edge: an ancient dynastic mural: a black step-pyramid under a ringed planet, a floating green crystal and ranks of gilded warriors, abstract glyph bands. Rendered as a glowing digital image on a screen, with faint scan-lines and a subtle holographic shimmer, in black stone, dull gold and emerald light. Detailed evenly across the entire surface so every part of it has interesting detail, no large empty areas, nothing important exactly on the lines at 20%, 40%, 60%, 80% across or 33%, 66% down. No frame, no border, no jigsaw lines (the game adds them), no text, no letters, no numbers.
+
+----------------------------------------------------------------------------------------------------
+THE PALE FANG EXILES  (palefang)
+----------------------------------------------------------------------------------------------------
+
+[palefang_puzzle_window]
+User-interface window for a grimdark sci-fi fantasy strategy game, seen flat from the front, landscape, 1600 x 1000: a barnacled sonar screen styled as a digital screen device — a heavy ornate frame of bone-white, dark sea-steel and cold teal light around a large rectangular inner screen. The inner screen fills the middle of the picture (from 10% to 90% across and 15% to 85% down) and is one flat, even, very dark colour (#0b0f14) with nothing on it: no map, no glow, no reflections. On the frame: small details in the faction's style (rivets, glyph-like abstract shapes, small status lamps, cables), and one small faction emblem centred on the top edge. Even lighting, painted digital art, no text, no letters, no numbers, plain flat medium grey (#808080) outside the frame.
+
+[palefang_puzzle_cover]
+Wide artwork for a puzzle in a grimdark sci-fi fantasy strategy game, landscape, 1500 x 900, seen flat from the front, filling the whole picture edge to edge: a scrimshaw-style sea scene carved in bone: a leviathan rising from black waves around a pale lighthouse, harpoons and chains. Rendered as a glowing digital image on a screen, with faint scan-lines and a subtle holographic shimmer, in bone-white, dark sea-steel and cold teal light. Detailed evenly across the entire surface so every part of it has interesting detail, no large empty areas, nothing important exactly on the lines at 20%, 40%, 60%, 80% across or 33%, 66% down. No frame, no border, no jigsaw lines (the game adds them), no text, no letters, no numbers.
+
+----------------------------------------------------------------------------------------------------
+THE THORNED COURT  (thorn)
+----------------------------------------------------------------------------------------------------
+
+[thorn_puzzle_window]
+User-interface window for a grimdark sci-fi fantasy strategy game, seen flat from the front, landscape, 1600 x 1000: a black glass scrying mirror styled as a digital screen device — a heavy ornate frame of glossy black, violet and silver around a large rectangular inner screen. The inner screen fills the middle of the picture (from 10% to 90% across and 15% to 85% down) and is one flat, even, very dark colour (#0b0f14) with nothing on it: no map, no glow, no reflections. On the frame: small details in the faction's style (rivets, glyph-like abstract shapes, small status lamps, cables), and one small faction emblem centred on the top edge. Even lighting, painted digital art, no text, no letters, no numbers, plain flat medium grey (#808080) outside the frame.
+
+[thorn_puzzle_cover]
+Wide artwork for a puzzle in a grimdark sci-fi fantasy strategy game, landscape, 1500 x 900, seen flat from the front, filling the whole picture edge to edge: an elegant cruel tapestry: a slender black spire-palace under an eclipsed moon, wreathed in thorns with violet blossoms, silver hooks and cages. Rendered as a glowing digital image on a screen, with faint scan-lines and a subtle holographic shimmer, in glossy black, violet and silver. Detailed evenly across the entire surface so every part of it has interesting detail, no large empty areas, nothing important exactly on the lines at 20%, 40%, 60%, 80% across or 33%, 66% down. No frame, no border, no jigsaw lines (the game adds them), no text, no letters, no numbers.
+
+----------------------------------------------------------------------------------------------------
+THE SILVER WARDENS  (silver)
+----------------------------------------------------------------------------------------------------
+
+[silver_puzzle_window]
+User-interface window for a grimdark sci-fi fantasy strategy game, seen flat from the front, landscape, 1600 x 1000: a holy auspex reliquary screen styled as a digital screen device — a heavy ornate frame of white marble, silver, pale blue light and red wax around a large rectangular inner screen. The inner screen fills the middle of the picture (from 10% to 90% across and 15% to 85% down) and is one flat, even, very dark colour (#0b0f14) with nothing on it: no map, no glow, no reflections. On the frame: small details in the faction's style (rivets, glyph-like abstract shapes, small status lamps, cables), and one small faction emblem centred on the top edge. Even lighting, painted digital art, no text, no letters, no numbers, plain flat medium grey (#808080) outside the frame.
+
+[silver_puzzle_cover]
+Wide artwork for a puzzle in a grimdark sci-fi fantasy strategy game, landscape, 1500 x 900, seen flat from the front, filling the whole picture edge to edge: an illuminated holy manuscript page: a silver knight planting a great sword before a domed sanctum, rays of pale blue light, red wax seals in the margins. Rendered as a glowing digital image on a screen, with faint scan-lines and a subtle holographic shimmer, in white marble, silver, pale blue light and red wax. Detailed evenly across the entire surface so every part of it has interesting detail, no large empty areas, nothing important exactly on the lines at 20%, 40%, 60%, 80% across or 33%, 66% down. No frame, no border, no jigsaw lines (the game adds them), no text, no letters, no numbers.
+
+----------------------------------------------------------------------------------------------------
+THE FOURFOLD COVENANT  (brood)
+----------------------------------------------------------------------------------------------------
+
+[brood_puzzle_window]
+User-interface window for a grimdark sci-fi fantasy strategy game, seen flat from the front, landscape, 1600 x 1000: a mining survey tablet styled as a digital screen device — a heavy ornate frame of yellow steel, hazard stripes and purple glow around a large rectangular inner screen. The inner screen fills the middle of the picture (from 10% to 90% across and 15% to 85% down) and is one flat, even, very dark colour (#0b0f14) with nothing on it: no map, no glow, no reflections. On the frame: small details in the faction's style (rivets, glyph-like abstract shapes, small status lamps, cables), and one small faction emblem centred on the top edge. Even lighting, painted digital art, no text, no letters, no numbers, plain flat medium grey (#808080) outside the frame.
+
+[brood_puzzle_cover]
+Wide artwork for a puzzle in a grimdark sci-fi fantasy strategy game, landscape, 1500 x 900, seen flat from the front, filling the whole picture edge to edge: a cult icon painted over a mining map: a four-armed star above a giant purple crystal geode, a drill tower and kneeling miners, purple alien growths at the edges. Rendered as a glowing digital image on a screen, with faint scan-lines and a subtle holographic shimmer, in yellow steel, hazard stripes and purple glow. Detailed evenly across the entire surface so every part of it has interesting detail, no large empty areas, nothing important exactly on the lines at 20%, 40%, 60%, 80% across or 33%, 66% down. No frame, no border, no jigsaw lines (the game adds them), no text, no letters, no numbers.
+
+—— end of file ——

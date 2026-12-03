@@ -922,7 +922,7 @@ export function drawScenery(g, sc, TS) {
 
 // Structures and mines: painted pictures anchored at their entrance tile, mirrored toward the road,
 // with a flickering additive glow layer (fire, beams, crystals) where the picture has one.
-const SITE_W = { gate_surface: 1.9, gladiator_pit: 2.9, atmospheric_processor: 2.4, penal_stockade: 2.8, fallen_cathedral_treasury: 2.8, wyrm_sanctum: 2.9,
+const SITE_W = { titan_graveyard: 3.3, gate_surface: 1.9, gladiator_pit: 2.9, atmospheric_processor: 2.4, penal_stockade: 2.8, fallen_cathedral_treasury: 2.8, wyrm_sanctum: 2.9,
   crashed_frigate: 2.9, data_monolith: 2.0, relic_obelisk: 2.0, watch_eye: 1.8, rally_standard: 1.8, weapons_proving_ground: 2.1, bastion_watchtower: 2.3,
   kite_rookery: 2.2, void_font: 2.1, medicae_fountain: 2.2, auspex_array: 2.3, alien_tomb_pyramid: 2.8, sanctuary_basilica: 2.8, grand_librarium: 2.5 };
 const FACES_RIGHT = new Set(['smuggler_s_den', 'geothermal_tap']);
@@ -1250,6 +1250,10 @@ export function drawVoidObject(g, name, cx, cy, ts, time, seed = 0, color = null
     if (name !== 'void_dock') { g.globalAlpha = 0.35; g.fillStyle = 'rgba(80,110,200,0.5)'; g.beginPath(); g.ellipse(cx, cy + ts * 0.5, w * 0.32, ts * 0.08, 0, 0, Math.PI * 2); g.fill(); g.globalAlpha = 1; }
     g.drawImage(im, cx - w / 2, bottom - h, w, h);
     // the dock flies its owner's banners (neutral grey until a commander claims it) from the chapel spire and the crane
+    if (name === 'void_navspire' && color) {
+      const k = ts / 48 * 0.7; g.save(); g.translate(cx + w * 0.02, bottom - h * 0.97); g.scale(k, k);
+      g.lineWidth = 1.5; g.strokeStyle = 'rgba(10,8,6,.9)'; flag(g, 0, -30, color, time); g.restore();
+    }
     if (name === 'void_dock' && color) {
       const k = ts / 48 * 0.8;
       for (const [fx, fy] of [[0.367, 0.03], [0.74, 0.08]]) {

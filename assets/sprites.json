@@ -123,7 +123,7 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 4175,
+  "x": 6467,
   "y": 3202
  },
  "unit_levy_u": {
@@ -133,8 +133,8 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 6169,
-  "y": 3202
+  "x": 484,
+  "y": 3464
  },
  "unit_knight": {
   "kind": "unit",
@@ -168,7 +168,7 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 1459,
+  "x": 1829,
   "y": 2940
  },
  "unit_stormhammer_u": {
@@ -178,7 +178,7 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 4222,
+  "x": 5282,
   "y": 2940
  },
  "river_strip": {
@@ -369,7 +369,7 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 4945,
+  "x": 7237,
   "y": 3202
  },
  "unit_desecrator_u": {
@@ -379,7 +379,7 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 6834,
+  "x": 7214,
   "y": 2678
  },
  "anim_desecrator_shoot": {
@@ -400,7 +400,7 @@
   "atlas": "atlas_an_1",
   "aext": "webp",
   "x": 0,
-  "y": 3146
+  "y": 3388
  },
  "unit_zealot": {
   "kind": "unit",
@@ -409,7 +409,7 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 3118,
+  "x": 5144,
   "y": 3202
  },
  "unit_zealot_u": {
@@ -487,7 +487,7 @@
   "atlas": "atlas_an_2",
   "aext": "webp",
   "x": 0,
-  "y": 2662
+  "y": 3146
  },
  "unit_servitor": {
   "kind": "unit",
@@ -496,8 +496,8 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 7782,
-  "y": 3202
+  "x": 2335,
+  "y": 3464
  },
  "anim_servitor_move": {
   "kind": "anim",
@@ -514,7 +514,7 @@
   "atlas": "atlas_an_5",
   "aext": "webp",
   "x": 0,
-  "y": 1210
+  "y": 1936
  },
  "anim_servitor_attack": {
   "kind": "anim",
@@ -532,7 +532,7 @@
   "atlas": "atlas_an_4",
   "aext": "webp",
   "x": 0,
-  "y": 2420
+  "y": 2904
  },
  "unit_scuttler": {
   "kind": "unit",
@@ -559,7 +559,7 @@
   "atlas": "atlas_an_1",
   "aext": "webp",
   "x": 0,
-  "y": 968
+  "y": 1210
  },
  "anim_scuttler_attack": {
   "kind": "anim",
@@ -582,8 +582,8 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 7994,
-  "y": 3202
+  "x": 2547,
+  "y": 3464
  },
  "anim_raider_move": {
   "kind": "anim",
@@ -600,7 +600,7 @@
   "atlas": "atlas_an_4",
   "aext": "webp",
   "x": 0,
-  "y": 726
+  "y": 1210
  },
  "anim_raider_shoot": {
   "kind": "anim",
@@ -620,7 +620,7 @@
   "atlas": "atlas_an_1",
   "aext": "webp",
   "x": 0,
-  "y": 2420
+  "y": 2662
  },
  "unit_stalker": {
   "kind": "unit",
@@ -666,7 +666,7 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 3656,
+  "x": 5948,
   "y": 3202
  },
  "anim_brute_move": {
@@ -684,7 +684,7 @@
   "atlas": "atlas_an_4",
   "aext": "webp",
   "x": 0,
-  "y": 2904
+  "y": 3388
  },
  "anim_brute_attack": {
   "kind": "anim",
@@ -702,7 +702,7 @@
   "atlas": "atlas_an_3",
   "aext": "webp",
   "x": 0,
-  "y": 1452
+  "y": 1936
  },
  "unit_wraith": {
   "kind": "unit",
@@ -711,7 +711,7 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 2289,
+  "x": 4040,
   "y": 3202
  },
  "anim_wraith_move": {
@@ -729,7 +729,7 @@
   "atlas": "atlas_an_4",
   "aext": "webp",
   "x": 0,
-  "y": 2662
+  "y": 3146
  },
  "anim_wraith_attack": {
   "kind": "anim",
@@ -747,7 +747,7 @@
   "atlas": "atlas_an_1",
   "aext": "webp",
   "x": 0,
-  "y": 1452
+  "y": 1694
  },
  "unit_hulk": {
   "kind": "unit",
@@ -774,7 +774,7 @@
   "atlas": "atlas_an_2",
   "aext": "webp",
   "x": 0,
-  "y": 2904
+  "y": 3388
  },
  "anim_hulk_attack": {
   "kind": "anim",
@@ -871,7 +871,7 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 3391,
+  "x": 5683,
   "y": 3202
  },
  "anim_servitor_e_move": {
@@ -889,7 +889,7 @@
   "atlas": "atlas_an_5",
   "aext": "webp",
   "x": 3971,
-  "y": 1452
+  "y": 2178
  },
  "anim_servitor_e_attack": {
   "kind": "anim",
@@ -907,7 +907,7 @@
   "atlas": "atlas_an_1",
   "aext": "webp",
   "x": 0,
-  "y": 1936
+  "y": 2178
  },
  "unit_scuttler_e": {
   "kind": "unit",
@@ -945,10 +945,10 @@
   "hit": 8,
   "src": 212,
   "ext": "webp",
-  "atlas": "atlas_an_2",
+  "atlas": "atlas_an_3",
   "aext": "webp",
   "x": 0,
-  "y": 3630
+  "y": 242
  },
  "unit_raider_e": {
   "kind": "unit",
@@ -957,8 +957,8 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 6408,
-  "y": 3202
+  "x": 961,
+  "y": 3464
  },
  "anim_raider_e_move": {
   "kind": "anim",
@@ -972,10 +972,10 @@
   "body": 0.9056,
   "src": 233,
   "ext": "webp",
-  "atlas": "atlas_an_4",
+  "atlas": "atlas_an_5",
   "aext": "webp",
   "x": 0,
-  "y": 3630
+  "y": 242
  },
  "anim_raider_e_shoot": {
   "kind": "anim",
@@ -1037,7 +1037,7 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 4689,
+  "x": 6981,
   "y": 3202
  },
  "anim_brute_e_move": {
@@ -1055,7 +1055,7 @@
   "atlas": "atlas_an_1",
   "aext": "webp",
   "x": 0,
-  "y": 484
+  "y": 726
  },
  "anim_brute_e_attack": {
   "kind": "anim",
@@ -1115,8 +1115,8 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 7583,
-  "y": 2678
+  "x": 0,
+  "y": 2940
  },
  "anim_hulk_e_move": {
   "kind": "anim",
@@ -1147,7 +1147,7 @@
   "atlas": "atlas_an_4",
   "aext": "webp",
   "x": 0,
-  "y": 968
+  "y": 1452
  },
  "unit_mawprince_e": {
   "kind": "unit",
@@ -1174,7 +1174,7 @@
   "atlas": "atlas_an_2",
   "aext": "webp",
   "x": 0,
-  "y": 968
+  "y": 1210
  },
  "anim_mawprince_e_attack": {
   "kind": "anim",
@@ -3872,7 +3872,7 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 871,
+  "x": 2049,
   "y": 3202
  },
  "anim_mawspawn_move": {
@@ -3890,7 +3890,7 @@
   "atlas": "atlas_an_1",
   "aext": "webp",
   "x": 0,
-  "y": 2904
+  "y": 3146
  },
  "anim_mawspawn_attack": {
   "kind": "anim",
@@ -3987,7 +3987,7 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 4552,
+  "x": 5612,
   "y": 2940
  },
  "anim_mawspawn_e_move": {
@@ -4005,7 +4005,7 @@
   "atlas": "atlas_an_1",
   "aext": "webp",
   "x": 0,
-  "y": 1210
+  "y": 1452
  },
  "anim_mawspawn_e_attack": {
   "kind": "anim",
@@ -5011,7 +5011,7 @@
   "atlas": "atlas_an_5",
   "aext": "webp",
   "x": 0,
-  "y": 3000
+  "y": 3726
  },
  "cmd_valerian_map_mask": {
   "kind": "mask",
@@ -5162,7 +5162,7 @@
   "atlas": "atlas_an_5",
   "aext": "webp",
   "x": 0,
-  "y": 2088
+  "y": 2814
  },
  "cmd_abaddor_map_mask": {
   "kind": "mask",
@@ -5411,7 +5411,7 @@
   "atlas": "atlas_an_5",
   "aext": "webp",
   "x": 0,
-  "y": 2696
+  "y": 3422
  },
  "cmd_kalgarax_map_mask": {
   "kind": "mask",
@@ -5494,7 +5494,7 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 1445,
+  "x": 3196,
   "y": 3202
  },
  "anim_scrapling_move": {
@@ -5513,7 +5513,7 @@
   "atlas": "atlas_an_2",
   "aext": "webp",
   "x": 0,
-  "y": 1452
+  "y": 1694
  },
  "anim_scrapling_attack": {
   "kind": "anim",
@@ -5536,8 +5536,8 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 7562,
-  "y": 3202
+  "x": 2115,
+  "y": 3464
  },
  "anim_scrapling_u_move": {
   "kind": "anim",
@@ -5574,7 +5574,7 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 0,
+  "x": 1178,
   "y": 3202
  },
  "anim_blastgob_move": {
@@ -5614,8 +5614,8 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 7623,
-  "y": 2940
+  "x": 886,
+  "y": 3202
  },
  "anim_blastgob_u_move": {
   "kind": "anim",
@@ -5633,7 +5633,7 @@
   "atlas": "atlas_an_5",
   "aext": "webp",
   "x": 0,
-  "y": 484
+  "y": 1210
  },
  "anim_blastgob_u_shoot": {
   "kind": "anim",
@@ -5658,7 +5658,7 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 2165,
+  "x": 2885,
   "y": 2940
  },
  "anim_choppa_move": {
@@ -5814,7 +5814,7 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 370,
+  "x": 740,
   "y": 2940
  },
  "anim_junkgod_move": {
@@ -5852,7 +5852,7 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 1103,
+  "x": 1473,
   "y": 2940
  },
  "anim_junkgod_u_move": {
@@ -5871,7 +5871,7 @@
   "atlas": "atlas_an_3",
   "aext": "webp",
   "x": 0,
-  "y": 2904
+  "y": 3388
  },
  "anim_junkgod_u_attack": {
   "kind": "anim",
@@ -5889,7 +5889,7 @@
   "atlas": "atlas_an_1",
   "aext": "webp",
   "x": 0,
-  "y": 242
+  "y": 484
  },
  "unit_husk": {
   "kind": "unit",
@@ -5898,8 +5898,8 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 6643,
-  "y": 3202
+  "x": 1196,
+  "y": 3464
  },
  "anim_husk_move": {
   "kind": "anim",
@@ -5917,7 +5917,7 @@
   "atlas": "atlas_an_5",
   "aext": "webp",
   "x": 0,
-  "y": 0
+  "y": 726
  },
  "anim_husk_attack": {
   "kind": "anim",
@@ -5940,8 +5940,8 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 6875,
-  "y": 3202
+  "x": 1428,
+  "y": 3464
  },
  "anim_husk_u_move": {
   "kind": "anim",
@@ -5956,10 +5956,10 @@
   "src": 142,
   "hit": 13,
   "ext": "webp",
-  "atlas": "atlas_an_1",
+  "atlas": "atlas_an_2",
   "aext": "webp",
   "x": 0,
-  "y": 3630
+  "y": 0
  },
  "anim_husk_u_attack": {
   "kind": "anim",
@@ -5982,8 +5982,8 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 7030,
-  "y": 2940
+  "x": 0,
+  "y": 3202
  },
  "anim_dwarrior_move": {
   "kind": "anim",
@@ -5998,10 +5998,10 @@
   "src": 149,
   "hit": 9,
   "ext": "webp",
-  "atlas": "atlas_an_2",
+  "atlas": "atlas_an_3",
   "aext": "webp",
   "x": 0,
-  "y": 3388
+  "y": 0
  },
  "anim_dwarrior_shoot": {
   "kind": "anim",
@@ -6026,7 +6026,7 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 2844,
+  "x": 4870,
   "y": 3202
  },
  "anim_dwarrior_u_move": {
@@ -6045,7 +6045,7 @@
   "atlas": "atlas_an_2",
   "aext": "webp",
   "x": 0,
-  "y": 0
+  "y": 242
  },
  "anim_dwarrior_u_shoot": {
   "kind": "anim",
@@ -6127,7 +6127,7 @@
   "atlas": "atlas_an_2",
   "aext": "webp",
   "x": 0,
-  "y": 1694
+  "y": 1936
  },
  "anim_scarab_u_attack": {
   "kind": "anim",
@@ -6230,7 +6230,7 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 3882,
+  "x": 4602,
   "y": 2940
  },
  "anim_shard_move": {
@@ -6268,7 +6268,7 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 739,
+  "x": 1109,
   "y": 2940
  },
  "anim_shard_u_move": {
@@ -6287,7 +6287,7 @@
   "atlas": "atlas_an_1",
   "aext": "webp",
   "x": 0,
-  "y": 0
+  "y": 242
  },
  "anim_shard_u_attack": {
   "kind": "anim",
@@ -6368,7 +6368,7 @@
   "atlas": "atlas_an_5",
   "aext": "webp",
   "x": 0,
-  "y": 3152
+  "y": 3878
  },
  "cmd_skargul_map_mask": {
   "kind": "mask",
@@ -6467,10 +6467,10 @@
   "body0": 0.9167,
   "banner": true,
   "ext": "webp",
-  "atlas": "atlas_an_5",
+  "atlas": "atlas_an_6",
   "aext": "webp",
   "x": 0,
-  "y": 3456
+  "y": 152
  },
  "cmd_orumesh_map_mask": {
   "kind": "mask",
@@ -6557,7 +6557,7 @@
   "atlas": "atlas_an_3",
   "aext": "webp",
   "x": 0,
-  "y": 1936
+  "y": 2420
  },
  "anim_levy_shoot": {
   "kind": "anim",
@@ -6591,7 +6591,7 @@
   "atlas": "atlas_an_4",
   "aext": "webp",
   "x": 0,
-  "y": 1452
+  "y": 1936
  },
  "anim_levy_u_shoot": {
   "kind": "anim",
@@ -6616,7 +6616,7 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 0,
+  "x": 370,
   "y": 2940
  },
  "anim_warden_move": {
@@ -6654,7 +6654,7 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 1814,
+  "x": 2184,
   "y": 2940
  },
  "anim_warden_u_move": {
@@ -6673,7 +6673,7 @@
   "atlas": "atlas_an_3",
   "aext": "webp",
   "x": 0,
-  "y": 3146
+  "y": 3630
  },
  "anim_warden_u_attack": {
   "kind": "anim",
@@ -6705,7 +6705,7 @@
   "atlas": "atlas_an_3",
   "aext": "webp",
   "x": 0,
-  "y": 968
+  "y": 1452
  },
  "anim_knight_u_move": {
   "kind": "anim",
@@ -6742,7 +6742,7 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 2856,
+  "x": 3576,
   "y": 2940
  },
  "anim_walker_move": {
@@ -6761,7 +6761,7 @@
   "atlas": "atlas_an_4",
   "aext": "webp",
   "x": 0,
-  "y": 242
+  "y": 726
  },
  "anim_walker_shoot": {
   "kind": "anim",
@@ -6786,7 +6786,7 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 5194,
+  "x": 6254,
   "y": 2940
  },
  "anim_walker_u_move": {
@@ -6805,7 +6805,7 @@
   "atlas": "atlas_an_4",
   "aext": "webp",
   "x": 0,
-  "y": 1694
+  "y": 2178
  },
  "anim_walker_u_shoot": {
   "kind": "anim",
@@ -6839,7 +6839,7 @@
   "atlas": "atlas_an_5",
   "aext": "webp",
   "x": 0,
-  "y": 1694
+  "y": 2420
  },
  "anim_stormhammer_attack": {
   "kind": "anim",
@@ -6871,7 +6871,7 @@
   "atlas": "atlas_an_5",
   "aext": "webp",
   "x": 0,
-  "y": 242
+  "y": 968
  },
  "anim_stormhammer_u_attack": {
   "kind": "anim",
@@ -6903,7 +6903,7 @@
   "atlas": "atlas_an_4",
   "aext": "webp",
   "x": 0,
-  "y": 3146
+  "y": 3630
  },
  "anim_zealot_u_move": {
   "kind": "anim",
@@ -6940,8 +6940,8 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 7105,
-  "y": 3202
+  "x": 1658,
+  "y": 3464
  },
  "anim_turncoat_move": {
   "kind": "anim",
@@ -6956,10 +6956,10 @@
   "src": 149,
   "hit": 9,
   "ext": "webp",
-  "atlas": "atlas_an_3",
+  "atlas": "atlas_an_4",
   "aext": "webp",
   "x": 0,
-  "y": 3630
+  "y": 242
  },
  "anim_turncoat_shoot": {
   "kind": "anim",
@@ -6998,7 +6998,7 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 5818,
+  "x": 6878,
   "y": 2940
  },
  "anim_turncoat_u_move": {
@@ -7052,7 +7052,7 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 2513,
+  "x": 3233,
   "y": 2940
  },
  "anim_flayer_move": {
@@ -7128,7 +7128,7 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 2009,
+  "x": 3760,
   "y": 3202
  },
  "anim_hellforge_move": {
@@ -7168,7 +7168,7 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 1728,
+  "x": 3479,
   "y": 3202
  },
  "anim_hellforge_u_move": {
@@ -7187,7 +7187,7 @@
   "atlas": "atlas_an_4",
   "aext": "webp",
   "x": 0,
-  "y": 2178
+  "y": 2662
  },
  "anim_hellforge_u_shoot": {
   "kind": "anim",
@@ -7221,7 +7221,7 @@
   "atlas": "atlas_an_4",
   "aext": "webp",
   "x": 0,
-  "y": 1936
+  "y": 2420
  },
  "anim_desecrator_attack": {
   "kind": "anim",
@@ -7253,7 +7253,7 @@
   "atlas": "atlas_an_2",
   "aext": "webp",
   "x": 0,
-  "y": 3146
+  "y": 3630
  },
  "cmd_hrodmar_map": {
   "kind": "anim",
@@ -7271,7 +7271,7 @@
   "atlas": "atlas_an_5",
   "aext": "webp",
   "x": 0,
-  "y": 2240
+  "y": 2966
  },
  "cmd_hrodmar_map_mask": {
   "kind": "mask",
@@ -7324,7 +7324,7 @@
   "atlas": "atlas_an_5",
   "aext": "webp",
   "x": 0,
-  "y": 1936
+  "y": 2662
  },
  "cmd_skaldi_map_mask": {
   "kind": "mask",
@@ -7377,7 +7377,7 @@
   "atlas": "atlas_an_5",
   "aext": "webp",
   "x": 0,
-  "y": 2392
+  "y": 3118
  },
  "cmd_ylva_map_mask": {
   "kind": "mask",
@@ -7430,7 +7430,7 @@
   "atlas": "atlas_an_5",
   "aext": "webp",
   "x": 0,
-  "y": 2544
+  "y": 3270
  },
  "cmd_vharkul_map_mask": {
   "kind": "mask",
@@ -7483,7 +7483,7 @@
   "atlas": "atlas_an_5",
   "aext": "webp",
   "x": 0,
-  "y": 2848
+  "y": 3574
  },
  "cmd_kaedrin_map_mask": {
   "kind": "mask",
@@ -7590,7 +7590,7 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 539,
+  "x": 3277,
   "y": 3464
  },
  "anim_thrall_move": {
@@ -7609,7 +7609,7 @@
   "atlas": "atlas_an_3",
   "aext": "webp",
   "x": 0,
-  "y": 726
+  "y": 1210
  },
  "anim_thrall_attack": {
   "kind": "anim",
@@ -7624,10 +7624,10 @@
   "src": 209,
   "hit": 13,
   "ext": "webp",
-  "atlas": "atlas_an_4",
+  "atlas": "atlas_an_5",
   "aext": "webp",
   "x": 0,
-  "y": 3388
+  "y": 0
  },
  "unit_thrall_u": {
   "kind": "unit",
@@ -7636,7 +7636,7 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 190,
+  "x": 2928,
   "y": 3464
  },
  "anim_thrall_u_move": {
@@ -7655,7 +7655,7 @@
   "atlas": "atlas_an_1",
   "aext": "webp",
   "x": 0,
-  "y": 726
+  "y": 968
  },
  "anim_thrall_u_attack": {
   "kind": "anim",
@@ -7673,7 +7673,7 @@
   "atlas": "atlas_an_3",
   "aext": "webp",
   "x": 0,
-  "y": 2662
+  "y": 3146
  },
  "unit_fangreaver": {
   "kind": "unit",
@@ -7682,8 +7682,8 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 5685,
-  "y": 3202
+  "x": 0,
+  "y": 3464
  },
  "anim_fangreaver_move": {
   "kind": "anim",
@@ -7715,7 +7715,7 @@
   "atlas": "atlas_an_3",
   "aext": "webp",
   "x": 0,
-  "y": 2420
+  "y": 2904
  },
  "unit_fangreaver_u": {
   "kind": "unit",
@@ -7724,8 +7724,8 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 5927,
-  "y": 3202
+  "x": 242,
+  "y": 3464
  },
  "anim_fangreaver_u_move": {
   "kind": "anim",
@@ -7743,7 +7743,7 @@
   "atlas": "atlas_an_2",
   "aext": "webp",
   "x": 0,
-  "y": 2178
+  "y": 2662
  },
  "anim_fangreaver_u_attack": {
   "kind": "anim",
@@ -7761,7 +7761,7 @@
   "atlas": "atlas_an_3",
   "aext": "webp",
   "x": 0,
-  "y": 1210
+  "y": 1694
  },
  "unit_harpooner": {
   "kind": "unit",
@@ -7770,8 +7770,8 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 7328,
-  "y": 2940
+  "x": 298,
+  "y": 3202
  },
  "anim_harpooner_move": {
   "kind": "anim",
@@ -7789,7 +7789,7 @@
   "atlas": "atlas_an_3",
   "aext": "webp",
   "x": 0,
-  "y": 242
+  "y": 726
  },
  "anim_harpooner_shoot": {
   "kind": "anim",
@@ -7814,7 +7814,7 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 6122,
+  "x": 7182,
   "y": 2940
  },
  "anim_harpooner_u_move": {
@@ -7833,7 +7833,7 @@
   "atlas": "atlas_an_3",
   "aext": "webp",
   "x": 0,
-  "y": 1694
+  "y": 2178
  },
  "anim_harpooner_u_shoot": {
   "kind": "anim",
@@ -7858,8 +7858,8 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 7334,
-  "y": 3202
+  "x": 1887,
+  "y": 3464
  },
  "anim_striker_move": {
   "kind": "anim",
@@ -7877,7 +7877,7 @@
   "atlas": "atlas_an_4",
   "aext": "webp",
   "x": 0,
-  "y": 0
+  "y": 484
  },
  "anim_striker_attack": {
   "kind": "anim",
@@ -7895,7 +7895,7 @@
   "atlas": "atlas_an_3",
   "aext": "webp",
   "x": 0,
-  "y": 0
+  "y": 484
  },
  "unit_striker_u": {
   "kind": "unit",
@@ -7904,7 +7904,7 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 2568,
+  "x": 4319,
   "y": 3202
  },
  "anim_striker_u_move": {
@@ -7923,7 +7923,7 @@
   "atlas": "atlas_an_3",
   "aext": "webp",
   "x": 0,
-  "y": 484
+  "y": 968
  },
  "anim_striker_u_attack": {
   "kind": "anim",
@@ -7941,7 +7941,7 @@
   "atlas": "atlas_an_2",
   "aext": "webp",
   "x": 0,
-  "y": 242
+  "y": 484
  },
  "unit_drowned": {
   "kind": "unit",
@@ -7950,7 +7950,7 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 5193,
+  "x": 7485,
   "y": 3202
  },
  "anim_drowned_move": {
@@ -7969,7 +7969,7 @@
   "atlas": "atlas_an_4",
   "aext": "webp",
   "x": 0,
-  "y": 484
+  "y": 968
  },
  "anim_drowned_attack": {
   "kind": "anim",
@@ -7987,7 +7987,7 @@
   "atlas": "atlas_an_2",
   "aext": "webp",
   "x": 0,
-  "y": 484
+  "y": 726
  },
  "unit_drowned_u": {
   "kind": "unit",
@@ -7996,7 +7996,7 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 4432,
+  "x": 6724,
   "y": 3202
  },
  "anim_drowned_u_move": {
@@ -8012,10 +8012,10 @@
   "src": 181,
   "hit": 13,
   "ext": "webp",
-  "atlas": "atlas_an_3",
+  "atlas": "atlas_an_4",
   "aext": "webp",
   "x": 0,
-  "y": 3388
+  "y": 0
  },
  "anim_drowned_u_attack": {
   "kind": "anim",
@@ -8033,7 +8033,7 @@
   "atlas": "atlas_an_2",
   "aext": "webp",
   "x": 0,
-  "y": 1210
+  "y": 1452
  },
  "cmd_vosk_map": {
   "kind": "anim",
@@ -8048,10 +8048,10 @@
   "body0": 0.9451,
   "banner": true,
   "ext": "webp",
-  "atlas": "atlas_an_5",
+  "atlas": "atlas_an_6",
   "aext": "webp",
   "x": 0,
-  "y": 3304
+  "y": 0
  },
  "cmd_vosk_map_mask": {
   "kind": "mask",
@@ -8105,10 +8105,10 @@
   "body0": 0.9257,
   "banner": true,
   "ext": "webp",
-  "atlas": "atlas_an_5",
+  "atlas": "atlas_an_6",
   "aext": "webp",
   "x": 4277,
-  "y": 3304
+  "y": 0
  },
  "cmd_maela_map_mask": {
   "kind": "mask",
@@ -9483,19 +9483,19 @@
   "body0": 0.8669,
   "banner": true,
   "ext": "webp",
-  "atlas": "atlas_an_5",
+  "atlas": "atlas_an_6",
   "aext": "webp",
   "x": 3242,
-  "y": 3456
+  "y": 152
  },
  "cmd_halveth_map_mask": {
   "kind": "mask",
   "w": 3150,
   "h": 150,
-  "atlas": "atlas_an_5",
+  "atlas": "atlas_an_6",
   "aext": "webp",
   "x": 0,
-  "y": 3608
+  "y": 304
  },
  "cmd_halveth_idle": {
   "kind": "anim",
@@ -9585,19 +9585,19 @@
   "body0": 0.9337,
   "banner": true,
   "ext": "webp",
-  "atlas": "atlas_an_5",
+  "atlas": "atlas_an_6",
   "aext": "webp",
   "x": 3152,
-  "y": 3608
+  "y": 304
  },
  "cmd_cassian_map_mask": {
   "kind": "mask",
   "w": 3100,
   "h": 150,
-  "atlas": "atlas_an_5",
+  "atlas": "atlas_an_6",
   "aext": "webp",
   "x": 0,
-  "y": 3760
+  "y": 456
  },
  "cmd_cassian_idle": {
   "kind": "anim",
@@ -9730,7 +9730,7 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 371,
+  "x": 3109,
   "y": 3464
  },
  "anim_covminer_move": {
@@ -9749,7 +9749,7 @@
   "atlas": "atlas_an_2",
   "aext": "webp",
   "x": 0,
-  "y": 726
+  "y": 968
  },
  "anim_covminer_shoot": {
   "kind": "anim",
@@ -9774,7 +9774,7 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 697,
+  "x": 3435,
   "y": 3464
  },
  "anim_covminer_u_move": {
@@ -9793,7 +9793,7 @@
   "atlas": "atlas_an_4",
   "aext": "webp",
   "x": 0,
-  "y": 1210
+  "y": 1694
  },
  "anim_covminer_u_shoot": {
   "kind": "anim",
@@ -9818,7 +9818,7 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 291,
+  "x": 1469,
   "y": 3202
  },
  "anim_hybrid_move": {
@@ -9856,7 +9856,7 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 6457,
+  "x": 6837,
   "y": 2678
  },
  "anim_hybrid_u_move": {
@@ -10088,7 +10088,7 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 7209,
+  "x": 7589,
   "y": 2678
  },
  "anim_behemoth_u_move": {
@@ -10126,7 +10126,7 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 5441,
+  "x": 7733,
   "y": 3202
  },
  "anim_corsair_move": {
@@ -10145,7 +10145,7 @@
   "atlas": "atlas_an_1",
   "aext": "webp",
   "x": 0,
-  "y": 1694
+  "y": 1936
  },
  "anim_corsair_shoot": {
   "kind": "anim",
@@ -10165,7 +10165,7 @@
   "atlas": "atlas_an_2",
   "aext": "webp",
   "x": 0,
-  "y": 2420
+  "y": 2904
  },
  "unit_corsair_u": {
   "kind": "unit",
@@ -10174,7 +10174,7 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 5510,
+  "x": 6570,
   "y": 2940
  },
  "anim_corsair_u_move": {
@@ -10193,7 +10193,7 @@
   "atlas": "atlas_an_3",
   "aext": "webp",
   "x": 0,
-  "y": 2178
+  "y": 2662
  },
  "anim_corsair_u_shoot": {
   "kind": "anim",
@@ -10213,7 +10213,7 @@
   "atlas": "atlas_an_5",
   "aext": "webp",
   "x": 0,
-  "y": 726
+  "y": 1452
  },
  "unit_fury": {
   "kind": "unit",
@@ -10222,7 +10222,7 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 6728,
+  "x": 7788,
   "y": 2940
  },
  "anim_fury_move": {
@@ -10260,7 +10260,7 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 1159,
+  "x": 2624,
   "y": 3202
  },
  "anim_fury_u_move": {
@@ -10522,10 +10522,10 @@
   "src": 158,
   "hit": 13,
   "ext": "webp",
-  "atlas": "atlas_an_0",
+  "atlas": "atlas_an_1",
   "aext": "webp",
   "x": 0,
-  "y": 3726
+  "y": 0
  },
  "unit_initiate": {
   "kind": "unit",
@@ -10534,7 +10534,7 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 3198,
+  "x": 3918,
   "y": 2940
  },
  "anim_initiate_move": {
@@ -10572,7 +10572,7 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 3540,
+  "x": 4260,
   "y": 2940
  },
  "anim_initiate_u_move": {
@@ -10591,7 +10591,7 @@
   "atlas": "atlas_an_1",
   "aext": "webp",
   "x": 0,
-  "y": 3388
+  "y": 3630
  },
  "anim_initiate_u_attack": {
   "kind": "anim",
@@ -10614,7 +10614,7 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 0,
+  "x": 2738,
   "y": 3464
  },
  "anim_purger_move": {
@@ -10633,7 +10633,7 @@
   "atlas": "atlas_an_5",
   "aext": "webp",
   "x": 0,
-  "y": 1452
+  "y": 2178
  },
  "anim_purger_shoot": {
   "kind": "anim",
@@ -10658,7 +10658,7 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 3917,
+  "x": 6209,
   "y": 3202
  },
  "anim_purger_u_move": {
@@ -10717,7 +10717,7 @@
   "atlas": "atlas_an_1",
   "aext": "webp",
   "x": 0,
-  "y": 2662
+  "y": 2904
  },
  "anim_paladin_attack": {
   "kind": "anim",
@@ -10735,7 +10735,7 @@
   "atlas": "atlas_an_2",
   "aext": "webp",
   "x": 0,
-  "y": 1936
+  "y": 2178
  },
  "unit_paladin_u": {
   "kind": "unit",
@@ -10744,7 +10744,7 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 4877,
+  "x": 5937,
   "y": 2940
  },
  "anim_paladin_u_move": {
@@ -10763,7 +10763,7 @@
   "atlas": "atlas_an_5",
   "aext": "webp",
   "x": 0,
-  "y": 968
+  "y": 1694
  },
  "anim_paladin_u_attack": {
   "kind": "anim",
@@ -10866,7 +10866,7 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 6425,
+  "x": 7485,
   "y": 2940
  },
  "anim_colossus_move": {
@@ -10885,7 +10885,7 @@
   "atlas": "atlas_an_1",
   "aext": "webp",
   "x": 0,
-  "y": 2178
+  "y": 2420
  },
  "anim_colossus_attack": {
   "kind": "anim",
@@ -10908,7 +10908,7 @@
   "ext": "webp",
   "atlas": "atlas_an_0",
   "aext": "webp",
-  "x": 582,
+  "x": 1760,
   "y": 3202
  },
  "anim_colossus_u_move": {
@@ -19820,5 +19820,416 @@
   "body": 0.6101,
   "body0": 0.3797,
   "ext": "webp"
+ },
+ "unit_wm_bombard": {
+  "kind": "unit",
+  "w": 378,
+  "h": 260,
+  "ext": "webp",
+  "atlas": "atlas_an_0",
+  "aext": "webp",
+  "x": 6457,
+  "y": 2678
+ },
+ "anim_wm_bombard_move": {
+  "kind": "anim",
+  "w": 349,
+  "h": 240,
+  "n": 1,
+  "fw": 349,
+  "fh": 240,
+  "ax": 0.3989,
+  "ay": 1.0,
+  "body": 1.0,
+  "src": 633,
+  "ext": "webp",
+  "atlas": "atlas_an_5",
+  "aext": "webp",
+  "x": 3077,
+  "y": 2420
+ },
+ "anim_wm_bombard_shoot": {
+  "kind": "anim",
+  "w": 10100,
+  "h": 240,
+  "n": 25,
+  "fw": 404,
+  "fh": 240,
+  "ax": 0.4183,
+  "ay": 1.0,
+  "body": 0.825,
+  "src": 142,
+  "fire": 7,
+  "mx": 0.9749,
+  "my": 0.3979,
+  "ext": "webp"
+ },
+ "unit_wm_earthshaker": {
+  "kind": "unit",
+  "w": 348,
+  "h": 260,
+  "ext": "webp",
+  "atlas": "atlas_an_0",
+  "aext": "webp",
+  "x": 2535,
+  "y": 2940
+ },
+ "anim_wm_earthshaker_move": {
+  "kind": "anim",
+  "w": 322,
+  "h": 240,
+  "n": 1,
+  "fw": 322,
+  "fh": 240,
+  "ax": 0.403,
+  "ay": 1.0,
+  "body": 1.0,
+  "src": 665,
+  "ext": "webp",
+  "atlas": "atlas_an_5",
+  "aext": "webp",
+  "x": 3428,
+  "y": 2420
+ },
+ "anim_wm_earthshaker_shoot": {
+  "kind": "anim",
+  "w": 9625,
+  "h": 240,
+  "n": 25,
+  "fw": 385,
+  "fh": 240,
+  "ax": 0.3636,
+  "ay": 1.0,
+  "body": 0.675,
+  "src": 144,
+  "fire": 7,
+  "mx": 0.8831,
+  "my": 0.1458,
+  "ext": "webp"
+ },
+ "unit_wm_medicae": {
+  "kind": "unit",
+  "w": 264,
+  "h": 260,
+  "ext": "webp",
+  "atlas": "atlas_an_0",
+  "aext": "webp",
+  "x": 5417,
+  "y": 3202
+ },
+ "anim_wm_medicae_move": {
+  "kind": "anim",
+  "w": 243,
+  "h": 240,
+  "n": 1,
+  "fw": 243,
+  "fh": 240,
+  "ax": 0.4574,
+  "ay": 1.0,
+  "body": 1.0,
+  "src": 800,
+  "ext": "webp",
+  "atlas": "atlas_an_5",
+  "aext": "webp",
+  "x": 4066,
+  "y": 2420
+ },
+ "anim_wm_medicae_attack": {
+  "kind": "anim",
+  "w": 5300,
+  "h": 240,
+  "n": 20,
+  "fw": 265,
+  "fh": 240,
+  "ax": 0.43,
+  "ay": 1.0,
+  "body": 0.9292,
+  "src": 181,
+  "hit": 8,
+  "ext": "webp",
+  "atlas": "atlas_an_5",
+  "aext": "webp",
+  "x": 0,
+  "y": 484
+ },
+ "unit_wm_hauler": {
+  "kind": "unit",
+  "w": 338,
+  "h": 260,
+  "ext": "webp",
+  "atlas": "atlas_an_0",
+  "aext": "webp",
+  "x": 4942,
+  "y": 2940
+ },
+ "anim_wm_hauler_move": {
+  "kind": "anim",
+  "w": 312,
+  "h": 240,
+  "n": 1,
+  "fw": 312,
+  "fh": 240,
+  "ax": 0.504,
+  "ay": 1.0,
+  "body": 1.0,
+  "src": 668,
+  "ext": "webp",
+  "atlas": "atlas_an_5",
+  "aext": "webp",
+  "x": 3752,
+  "y": 2420
+ },
+ "anim_wm_hauler_attack": {
+  "kind": "anim",
+  "w": 9275,
+  "h": 240,
+  "n": 25,
+  "fw": 371,
+  "fh": 240,
+  "ax": 0.4715,
+  "ay": 1.0,
+  "body": 0.9625,
+  "src": 145,
+  "hit": 10,
+  "ext": "webp"
+ },
+ "unit_voidleviathan": {
+  "kind": "unit",
+  "w": 284,
+  "h": 260,
+  "ext": "webp",
+  "atlas": "atlas_an_0",
+  "aext": "webp",
+  "x": 2910,
+  "y": 3202
+ },
+ "anim_voidleviathan_move": {
+  "kind": "anim",
+  "w": 9200,
+  "h": 240,
+  "n": 20,
+  "fw": 460,
+  "fh": 240,
+  "ax": 0.4767,
+  "ay": 1.0,
+  "body": 1.0,
+  "src": 146,
+  "ext": "webp"
+ },
+ "anim_voidleviathan_attack": {
+  "kind": "anim",
+  "w": 12000,
+  "h": 240,
+  "n": 25,
+  "fw": 480,
+  "fh": 240,
+  "ax": 0.4924,
+  "ay": 1.0,
+  "body": 1.1145,
+  "src": 131,
+  "hit": 12,
+  "ext": "webp"
+ },
+ "unit_starkraken": {
+  "kind": "unit",
+  "w": 291,
+  "h": 260,
+  "ext": "webp",
+  "atlas": "atlas_an_0",
+  "aext": "webp",
+  "x": 593,
+  "y": 3202
+ },
+ "anim_starkraken_move": {
+  "kind": "anim",
+  "w": 10300,
+  "h": 240,
+  "n": 25,
+  "fw": 412,
+  "fh": 240,
+  "ax": 0.5877,
+  "ay": 1.0,
+  "body": 1.0,
+  "src": 137,
+  "ext": "webp"
+ },
+ "anim_starkraken_attack": {
+  "kind": "anim",
+  "w": 9925,
+  "h": 240,
+  "n": 25,
+  "fw": 397,
+  "fh": 240,
+  "ax": 0.6386,
+  "ay": 1.0,
+  "body": 0.9448,
+  "src": 145,
+  "hit": 11,
+  "ext": "webp"
+ },
+ "unit_hullleech": {
+  "kind": "unit",
+  "w": 273,
+  "h": 260,
+  "ext": "webp",
+  "atlas": "atlas_an_0",
+  "aext": "webp",
+  "x": 4595,
+  "y": 3202
+ },
+ "anim_hullleech_move": {
+  "kind": "anim",
+  "w": 11100,
+  "h": 240,
+  "n": 25,
+  "fw": 444,
+  "fh": 240,
+  "ax": 0.2973,
+  "ay": 1.0,
+  "body": 0.9833,
+  "src": 120,
+  "ext": "webp"
+ },
+ "anim_hullleech_attack": {
+  "kind": "anim",
+  "w": 11025,
+  "h": 240,
+  "n": 25,
+  "fw": 441,
+  "fh": 240,
+  "ax": 0.3661,
+  "ay": 1.0,
+  "body": 0.9672,
+  "src": 122,
+  "hit": 11,
+  "ext": "webp"
+ },
+ "unit_crystalhorror": {
+  "kind": "unit",
+  "w": 285,
+  "h": 260,
+  "ext": "webp",
+  "atlas": "atlas_an_0",
+  "aext": "webp",
+  "x": 2337,
+  "y": 3202
+ },
+ "anim_crystalhorror_move": {
+  "kind": "anim",
+  "w": 7060,
+  "h": 240,
+  "n": 20,
+  "fw": 353,
+  "fh": 240,
+  "ax": 0.5931,
+  "ay": 1.0,
+  "body": 0.9553,
+  "src": 179,
+  "ext": "webp",
+  "atlas": "atlas_an_2",
+  "aext": "webp",
+  "x": 0,
+  "y": 2420
+ },
+ "anim_crystalhorror_attack": {
+  "kind": "anim",
+  "w": 8175,
+  "h": 240,
+  "n": 25,
+  "fw": 327,
+  "fh": 240,
+  "ax": 0.5526,
+  "ay": 1.0,
+  "body": 0.9661,
+  "src": 177,
+  "hit": 12,
+  "ext": "webp",
+  "atlas": "atlas_an_0",
+  "aext": "webp",
+  "x": 0,
+  "y": 3726
+ },
+ "unit_tunnelwyrm": {
+  "kind": "unit",
+  "w": 236,
+  "h": 260,
+  "ext": "webp",
+  "atlas": "atlas_an_0",
+  "aext": "webp",
+  "x": 723,
+  "y": 3464
+ },
+ "anim_tunnelwyrm_move": {
+  "kind": "anim",
+  "w": 8625,
+  "h": 240,
+  "n": 25,
+  "fw": 345,
+  "fh": 240,
+  "ax": 0.4381,
+  "ay": 1.0,
+  "body": 0.7603,
+  "src": 146,
+  "ext": "webp"
+ },
+ "anim_tunnelwyrm_attack": {
+  "kind": "anim",
+  "w": 10325,
+  "h": 240,
+  "n": 25,
+  "fw": 413,
+  "fh": 240,
+  "ax": 0.3678,
+  "ay": 1.0,
+  "body": 0.8409,
+  "src": 132,
+  "hit": 11,
+  "ext": "webp"
+ },
+ "art_ashenheart": {
+  "kind": "artifact",
+  "w": 256,
+  "h": 429
+ },
+ "dig_pit": {
+  "kind": "decor",
+  "tiles": 1.1,
+  "w": 160,
+  "h": 124
+ },
+ "void_hulk_bank": {
+  "kind": "decor",
+  "tiles": 3.0,
+  "w": 450,
+  "h": 329
+ },
+ "void_siren": {
+  "kind": "decor",
+  "tiles": 1.5,
+  "w": 225,
+  "h": 484
+ },
+ "void_choir": {
+  "kind": "decor",
+  "tiles": 2.0,
+  "w": 300,
+  "h": 358
+ },
+ "void_navspire": {
+  "kind": "decor",
+  "tiles": 1.7,
+  "w": 255,
+  "h": 415
+ },
+ "void_academy": {
+  "kind": "decor",
+  "tiles": 2.6,
+  "w": 390,
+  "h": 356
+ },
+ "site_titan_graveyard": {
+  "kind": "site",
+  "w": 360,
+  "h": 280
  }
 }

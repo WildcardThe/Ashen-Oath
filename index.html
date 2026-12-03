@@ -1124,6 +1124,31 @@ html.mobile #side > .adv-lists { grid-area: lists; min-height: 0; overflow: auto
 html.mobile #side > #hero-card { grid-area: card; min-height: 0; }
 html.mobile #side > .side-actions { grid-area: act; }
 html.mobile .btn { min-height: 34px; }
+
+/* the Forge window */
+.modal.forge-win { width: min(900px, 94vw) !important; max-width: none !important; }
+.forge-win .fg { display: grid; gap: 10px; }
+.fg-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.fg-card { display: grid; grid-template-columns: 150px 1fr; gap: 12px; align-items: center; background: rgba(6,14,22,.6); border: 1px solid rgba(214,170,80,.5); padding: 10px; }
+.fg-card img { width: 150px; height: 120px; object-fit: contain; filter: drop-shadow(0 4px 6px #000); }
+.fg-card h4 { margin: 0 0 4px; font-family: 'Cinzel', serif; color: #f0d78c; }
+.fg-card p { margin: 0 0 6px; font-size: 13px; color: #cdbf9f; }
+.fg-cost { margin-bottom: 6px; }
+.fg-who { margin: 0; color: #e8dfcf; }
+
+/* the puzzle map */
+.modal.puzzle-win { width: min(1240px, 94vw) !important; max-width: none !important; }
+.puzzle-win .pz { position: relative; width: 100%; aspect-ratio: 1376 / 768; }
+.puzzle-win .pz-frame { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2; }
+.puzzle-win #pz-cv { position: absolute; left: 11%; top: 15.5%; width: 78%; height: 70%; z-index: 1; }
+
+/* skill medallions */
+.sk-ico { display: inline-block; flex: none; width: 24px; height: 24px; background-image: url(assets/ui/skills.webp); background-repeat: no-repeat; vertical-align: middle; filter: drop-shadow(0 1px 2px #000); }
+.t-skill .sk-ico { width: 1.9cqw; height: 1.9cqw; }
+.sk-ico.big { width: 72px; height: 72px; }
+.lvl-skills { display: flex; gap: 14px; justify-content: center; margin: 6px 0 4px; }
+.lvl-sk { display: grid; justify-items: center; gap: 4px; max-width: 200px; text-align: center; }
+.lvl-sk small { color: #cdbf9f; font-size: 12px; }
 </style>
 
 <div id="app">

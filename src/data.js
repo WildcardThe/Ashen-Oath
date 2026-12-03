@@ -125,6 +125,26 @@ export const UNITS = {
     look: { sprite: 'unit_kite', face: 1, scale: 1.3, anim: { move: 'anim_kite_move', attack: 'anim_kite_attack', idle: 'move', face: 1, scale: 0.72, fps: { move: 18, attack: 22 } } }, desc: "Rot-feathered scavenger birds with hooked iron beaks, circling every battlefield." },
   basilisk: { name: 'Basilisks', faction: 'neutral', tier: 4, hp: 110, atk: 14, def: 13, min: 12, max: 20, spd: 5, shots: 0, ab: ['petrify'], cost: { auramite: 1400 }, growth: 0,
     big: true, look: { sprite: 'unit_basilisk', face: 1, scale: 1.25, anim: { move: 'anim_basilisk_move', attack: 'anim_basilisk_attack', idle: 'move', face: 1, scale: 1.25, fps: { move: 18, attack: 22 } } }, desc: "Stone-hided lizards whose gaze stiffens flesh to rock before their jaws close." },
+  // ---- war machines (bought at a town's Forge; they stand at the back of the army and act on their own) ----
+  wm_bombard: { name: 'Bombard Platform', faction: 'machine', tier: 0, machine: 'bombard', hp: 250, atk: 10, def: 10, min: 14, max: 24, spd: 1, shots: 99, ab: ['noRetal'], cost: { auramite: 2500 }, growth: 0,
+    big: false, look: { sprite: 'unit_wm_bombard', face: 1, scale: 1.6, anim: { move: 'anim_wm_bombard_move', shoot: 'anim_wm_bombard_shoot', idle: 'move', face: 1, scale: 1.6, fps: { move: 16, attack: 22, shoot: 22 } } }, desc: 'A twin-barrelled bombard on an iron carriage. Fires on the enemy every round; the Artillery skill aims it and adds shots.' },
+  wm_earthshaker: { name: 'Earthshaker Battery', faction: 'machine', tier: 0, machine: 'earthshaker', hp: 400, atk: 14, def: 12, min: 30, max: 50, spd: 1, shots: 99, ab: ['noRetal'], cost: { auramite: 4000, adamantium: 10 }, growth: 0,
+    big: false, look: { sprite: 'unit_wm_earthshaker', face: 1, scale: 1.75, anim: { move: 'anim_wm_earthshaker_move', shoot: 'anim_wm_earthshaker_shoot', idle: 'move', face: 1, scale: 1.75, fps: { move: 16, attack: 22, shoot: 22 } } }, desc: 'A colossal siege cannon. A slow, crushing shot every round; in a siege it pounds the walls.' },
+  wm_medicae: { name: 'Medicae Servitor', faction: 'machine', tier: 0, machine: 'medicae', hp: 75, atk: 0, def: 0, min: 0, max: 0, spd: 1, shots: 0, ab: ['noRetal'], cost: { auramite: 750 }, growth: 0,
+    big: false, look: { sprite: 'unit_wm_medicae', face: 1, scale: 1.45, anim: { move: 'anim_wm_medicae_move', attack: 'anim_wm_medicae_attack', idle: 'move', face: 1, scale: 1.45, fps: { move: 16, attack: 22, shoot: 22 } } }, desc: 'A field-surgery servitor. Each round it mends the wounds of one friendly stack; Field Medicae makes it better.' },
+  wm_hauler: { name: 'Munitions Hauler', faction: 'machine', tier: 0, machine: 'hauler', hp: 100, atk: 0, def: 5, min: 0, max: 0, spd: 1, shots: 0, ab: ['noRetal'], cost: { auramite: 1000 }, growth: 0,
+    big: false, look: { sprite: 'unit_wm_hauler', face: 1, scale: 1.55, anim: { move: 'anim_wm_hauler_move', attack: 'anim_wm_hauler_attack', idle: 'move', face: 1, scale: 1.55, fps: { move: 16, attack: 22, shoot: 22 } } }, desc: 'A six-legged ammunition walker. While it stands, every shooter in the army has unlimited shots.' },
+  // ---- the Void's monsters and the Undervoid's ----
+  hullleech: { name: 'Hull Leeches', faction: 'neutral', tier: 2, hp: 18, atk: 6, def: 5, min: 3, max: 5, spd: 6, shots: 0, ab: ['flyer', 'lifeDrain'], cost: { auramite: 180 }, growth: 0,
+    look: { sprite: 'unit_hullleech', face: 1, scale: 1.25, anim: { move: 'anim_hullleech_move', attack: 'anim_hullleech_attack', idle: 'move', face: 1, scale: 1.25, fps: { move: 16, attack: 22, shoot: 22 } } }, desc: 'Fat space-leeches that latch onto hulls and armour and drain what is inside.' },
+  crystalhorror: { name: 'Crystal Horrors', faction: 'neutral', tier: 3, hp: 45, atk: 11, def: 12, min: 6, max: 10, spd: 6, shots: 0, ab: [], cost: { auramite: 520 }, growth: 0,
+    look: { sprite: 'unit_crystalhorror', face: 1, scale: 1.15, anim: { move: 'anim_crystalhorror_move', attack: 'anim_crystalhorror_attack', idle: 'move', face: 1, scale: 1.15, fps: { move: 16, attack: 22, shoot: 22 } } }, desc: 'Hunched beasts of the Undervoid, their backs grown over with violet crystal.' },
+  starkraken: { name: 'Star Krakens', faction: 'neutral', tier: 4, hp: 120, atk: 15, def: 13, min: 12, max: 20, spd: 8, shots: 0, ab: ['flyer', 'doubleStrike'], cost: { auramite: 1500 }, growth: 0,
+    big: true, look: { sprite: 'unit_starkraken', face: 1, scale: 1.25, anim: { move: 'anim_starkraken_move', attack: 'anim_starkraken_attack', idle: 'move', face: 1, scale: 1.25, fps: { move: 16, attack: 22, shoot: 22 } } }, desc: 'Squid-like hunters of the open Void. Their hooked tentacles strike twice.' },
+  tunnelwyrm: { name: 'Tunnel Wyrms', faction: 'neutral', tier: 4, hp: 150, atk: 16, def: 14, min: 14, max: 24, spd: 5, shots: 0, ab: [], cost: { auramite: 1700 }, growth: 0,
+    big: true, look: { sprite: 'unit_tunnelwyrm', face: 1, scale: 1.3, anim: { move: 'anim_tunnelwyrm_move', attack: 'anim_tunnelwyrm_attack', idle: 'move', face: 1, scale: 1.3, fps: { move: 16, attack: 22, shoot: 22 } } }, desc: 'Giant rock-plated worms that bore through the Undervoid with spinning tooth-rings.' },
+  voidleviathan: { name: 'Void Leviathans', faction: 'neutral', tier: 5, hp: 320, atk: 24, def: 20, min: 34, max: 50, spd: 9, shots: 0, ab: ['flyer'], cost: { auramite: 5000 }, growth: 0,
+    big: true, look: { sprite: 'unit_voidleviathan', face: 1, scale: 1.35, anim: { move: 'anim_voidleviathan_move', attack: 'anim_voidleviathan_attack', idle: 'move', face: 1, scale: 1.35, fps: { move: 16, attack: 22, shoot: 22 } } }, desc: 'Eyeless space-whales the size of cathedrals, with jaws of crystal.' },
 };
 // ---- New factions: the Scrapjaw Horde and the Deathless Dynasty (basic and upgraded, own sprites) ----
 const NEW_UNITS = [
@@ -532,7 +552,33 @@ export const SKILLS = {
   earth: { name: 'Geomancy', v: [1, 2, 3], desc: v => `Earth spells ${25 * v}% stronger and last ${v} round${v > 1 ? 's' : ''} longer.`, school: 'earth' },
   water: { name: 'Hydromancy', v: [1, 2, 3], desc: v => `Water spells ${25 * v}% stronger and last ${v} round${v > 1 ? 's' : ''} longer.`, school: 'water' },
   air: { name: 'Aeromancy', v: [1, 2, 3], desc: v => `Air spells ${25 * v}% stronger and last ${v} round${v > 1 ? 's' : ''} longer.`, school: 'air' },
+  navigation: { name: 'Void Navigation', v: [0.5, 1, 1.5], desc: v => `Movement aboard a void vessel +${v * 100}%.` },
+  diplomacy: { name: 'Diplomacy', v: [0.25, 0.5, 0.75], desc: v => `Weaker roaming creatures may offer to join (${v * 100}% of the time); surrender costs ${v * 40}% less.` },
+  tactics: { name: 'Tactics', v: [1, 2, 3], desc: v => `Your stacks deploy up to ${v + 1} columns forward at the start of a battle.` },
+  resistance: { name: 'Null Discipline', v: [0.05, 0.1, 0.2], desc: v => `Each stack has a ${v * 100}% chance to shrug off a hostile rite.` },
+  learning: { name: 'Learning', v: [0.05, 0.1, 0.15], desc: v => `Experience +${v * 100}%.` },
+  siphon: { name: 'Psychic Siphon', v: [0.4, 0.5, 0.6], desc: v => `${v * 100}% chance to learn a rite the enemy casts (up to level ${[2, 3, 4][Math.round((v - 0.4) * 10)]}).` },
+  sorcery: { name: 'Warp Mastery', v: [0.05, 0.1, 0.15], desc: v => `Damage from your rites +${v * 100}%.` },
+  medicae: { name: 'Field Medicae', v: [1, 2, 3], desc: v => `The Medicae Servitor mends ${25 + 25 * v} health a round and you control it.` },
+  artillery: { name: 'Artillery', v: [1, 2, 3], desc: v => `Bombard and Earthshaker hit harder${v > 1 ? ' and fire twice' : ''}${v > 2 ? ', always for full damage' : ''}.` },
+  // faction-only skills: only that faction's commanders can learn them
+  faith: { name: 'Litanies of Faith', faction: 'concord', v: [1, 2, 3], desc: v => `Troop morale never drops below 0 and +${v} morale in defence of a town.` },
+  tithe: { name: 'Blood Tithe', faction: 'hollow', v: [1, 2, 3], desc: v => `Every enemy stack your army destroys restores ${v * 2} mana.` },
+  salvage: { name: 'Scrap Salvage', faction: 'rustbound', v: [1, 2, 3], desc: v => `Every won battle yields ${v} adamantium from the wreckage.` },
+  mob: { name: 'Mob Rule', faction: 'scrapjaw', v: [1, 2, 3], desc: v => `Stacks of 20 or more fight with +${v} attack.` },
+  reanimation: { name: 'Reanimation Protocols', faction: 'deathless', v: [0.05, 0.1, 0.15], desc: v => `After a won battle ${v * 100}% of the enemy's fallen rise as Tomb Husks.` },
+  abyss: { name: 'Abyss Lore', faction: 'palefang', v: [1, 2, 3], desc: v => `Movement aboard a vessel +${v * 25}% and +${v} luck in the Void and the Undervoid.` },
+  pain: { name: 'Pain Tithe', faction: 'thorn', v: [1, 2, 3], desc: v => `Each enemy stack destroyed raises your army's morale by 1, up to +${v}.` },
+  seals: { name: 'Purity Seals', faction: 'silver', v: [1, 2, 3], desc: v => `Your troops ignore ${['curses', 'curses and slows', 'every hostile rite'][v - 1]}.` },
+  infiltration: { name: 'Infiltration', faction: 'brood', v: [1, 2, 3], desc: v => `Cult agents weaken the enemy: their first ${v} stack${v > 1 ? 's' : ''} start the battle at -2 defence.` },
 };
+// the commander's own faction (from the factions' commander lists)
+// factions kept out of play until their town art is delivered (the data stays for old saves)
+export const HIDDEN_FACTIONS = new Set(['brood']);
+export const PLAYABLE_FACTIONS = Object.keys(FACTIONS).filter(k => !HIDDEN_FACTIONS.has(k));
+export function heroFaction(name) { for (const [k, f] of Object.entries(FACTIONS)) if (f.heroes.includes(name)) return k; return null; }
+// skills a commander may be offered: faction-only skills only for their own faction's commanders
+export function learnableSkills(h) { const f = heroFaction(h.name); return Object.keys(SKILLS).filter(k => !SKILLS[k].faction || SKILLS[k].faction === f); }
 export const MAX_SKILLS = 8;
 export const skillLevel = (h, id) => (h.skills && h.skills[id]) || 0;
 export function skillValue(h, id) {
@@ -543,6 +589,25 @@ export function skillValue(h, id) {
   return v;
 }
 
+// war machines: the unit each one is, and the two each faction's Forge sells
+export const MACHINES = { bombard: 'wm_bombard', earthshaker: 'wm_earthshaker', medicae: 'wm_medicae', hauler: 'wm_hauler' };
+export const FORGE_SELLS = { concord: ['bombard', 'medicae'], hollow: ['earthshaker', 'hauler'], rustbound: ['hauler', 'medicae'], scrapjaw: ['bombard', 'hauler'],
+  deathless: ['earthshaker', 'medicae'], palefang: ['bombard', 'hauler'], thorn: ['bombard', 'medicae'], silver: ['earthshaker', 'medicae'], brood: ['hauler', 'bombard'] };
+export const FORGE_NAMES = { concord: 'Rune Forge', hollow: 'Hellforge Foundry', rustbound: 'Scrap Smelter', scrapjaw: 'Mek Shack', deathless: 'Reconstruction Vault',
+  palefang: 'Harpoon Foundry', thorn: "Bladesmith's Spire", silver: "Artificer's Chapel", brood: 'Cult Machine Shop' };
+// the Grail monument each faction raises when the Ashen Heart is brought home
+export const GRAILS = {
+  concord: { name: 'Beacon of the Undying Throne', desc: 'Every battle your armies fight begins with an orbital lance striking the strongest enemy stack.' },
+  hollow: { name: 'Altar of the Eightfold Star', desc: 'All your Hollow Host creatures fight with +2 attack.' },
+  rustbound: { name: 'Maw-Throne Forge', desc: 'Every dwelling in this town grows half again as many creatures each week.' },
+  scrapjaw: { name: 'Great Junk-Totem', desc: 'Your armies fight with +2 morale, and every won battle brings loot in auramite.' },
+  deathless: { name: 'Eternity Engine', desc: 'Once in every battle your strongest fallen stack rises again at full strength.' },
+  palefang: { name: 'Abyssal Lighthouse', desc: 'Your vessels sail twice as far each day.' },
+  thorn: { name: 'Gallery of Exquisite Suffering', desc: 'Every enemy army you fight suffers -2 morale.' },
+  silver: { name: 'Aegis of the Untouched', desc: 'Enemy rites cost twice as much mana in battle against your armies.' },
+  brood: { name: 'Star-Child Beacon', desc: 'Each week the cult steals a part of the growth of every enemy town and adds it to this one.' },
+};
+export const GRAIL_INCOME = 5000;
 export const BUILDINGS = {
   dw1: { tier: 1, cost: { auramite: 0 }, req: [] },
   dw2: { tier: 2, cost: { auramite: 1000, adamantium: 5 }, req: [] },
@@ -567,15 +632,19 @@ export const BUILDINGS = {
   citadel: { name: 'Citadel', cost: { auramite: 2500, ceramite: 5 }, req: ['fort'], desc: 'Adds a moat and a central gun tower. Troop growth +50%.' },
   castle: { name: 'Castle', cost: { auramite: 5000, adamantium: 10, ceramite: 10 }, req: ['citadel'], desc: 'Adds two flanking towers. Troop growth +50% more.' },
   depot: { name: 'Supply Depot', cost: { auramite: 1500, ceramite: 5 }, req: ['dw2'], desc: '+50% weekly troop growth.' },
+  forge: { name: 'Forge', cost: { auramite: 1000, adamantium: 5 }, req: [], desc: 'Builds war machines for commanders visiting the town.' },
+  grail: { name: 'Grail monument', cost: {}, req: [], grail: true, desc: 'Raised when a commander brings the Ashen Heart home.' },
 };
 export function buildingCost(faction, id) {
   const b = BUILDINGS[id];
   if (!b.rare) return b.cost;
   return { ...b.cost, [FACTIONS[faction].rares[b.rare[0]]]: b.rare[1] };
 }
-export const BUILD_ORDER = ['hall2', 'hall3', 'fort', 'citadel', 'castle', 'tavern', 'market', 'depot', 'mg1', 'mg2', 'mg3', 'mg4', 'mg5', 'dw1', 'dw1u', 'dw2', 'dw2u', 'dw3', 'dw3u', 'dw4', 'dw4u', 'dw5', 'dw5u'];
+export const BUILD_ORDER = ['hall2', 'hall3', 'fort', 'citadel', 'castle', 'tavern', 'market', 'depot', 'forge', 'mg1', 'mg2', 'mg3', 'mg4', 'mg5', 'dw1', 'dw1u', 'dw2', 'dw2u', 'dw3', 'dw3u', 'dw4', 'dw4u', 'dw5', 'dw5u'];
 export function buildingName(faction, id) {
   const b = BUILDINGS[id];
+  if (id === 'forge') return FORGE_NAMES[faction] || b.name;
+  if (id === 'grail') return GRAILS[faction]?.name || b.name;
   if (!b.tier) return b.name;
   return (b.up ? FACTIONS[faction].dwellU : FACTIONS[faction].dwell)[b.tier - 1];
 }
@@ -709,9 +778,10 @@ export function spellDesc(h, sp) {
 // ---- Artifacts ----
 export const SLOTS = ['head', 'neck', 'armor', 'cloak', 'weapon', 'shield', 'boots', 'ring1', 'ring2', 'misc1', 'misc2', 'misc3'];
 export const SLOT_NAMES = { head: 'Head', neck: 'Neck', armor: 'Armour', cloak: 'Cloak', weapon: 'Weapon', shield: 'Shield', boots: 'Boots', ring1: 'Ring', ring2: 'Ring', misc1: 'Trinket', misc2: 'Trinket', misc3: 'Trinket' };
-export const slotsFor = type => (type === 'ring' ? ['ring1', 'ring2'] : type === 'misc' ? ['misc1', 'misc2', 'misc3'] : [type]);
+export const slotsFor = type => (type === 'ring' ? ['ring1', 'ring2'] : type === 'misc' ? ['misc1', 'misc2', 'misc3'] : type === 'none' ? [] : [type]);
 export const RARITY = { T: { name: 'Treasure', color: '#c8c0a8' }, m: { name: 'Minor', color: '#7fc8ff' }, M: { name: 'Major', color: '#c08aff' }, R: { name: 'Relic', color: '#ffc04a' } };
 export const ARTIFACTS = {
+  ashenheart: { name: 'The Ashen Heart', slot: 'none', r: 'R', grail: true },
   blade: { name: 'Blade of the First Oath', slot: 'weapon', r: 'T', atk: 2 },
   chainblade: { name: 'Ripper Chainblade', slot: 'weapon', r: 'm', atk: 4 },
   maul: { name: 'Thunder Maul of Hesk', slot: 'weapon', r: 'M', atk: 6, morale: 1 },
@@ -856,7 +926,7 @@ export function artifactDesc(id) {
 }
 // set bonuses active on a commander
 export const activeSets = h => Object.entries(SETS).filter(([, S]) => S.pieces.every(p => equipped(h).includes(p))).map(([k]) => k);
-export const artifactsByRarity = r => Object.keys(ARTIFACTS).filter(k => ARTIFACTS[k].r === r);
+export const artifactsByRarity = r => Object.keys(ARTIFACTS).filter(k => ARTIFACTS[k].r === r && !ARTIFACTS[k].grail);   // the Ashen Heart is never loot
 
 // Adventure-map structures. art: sprite name after 'site_' (default: the kind). Rules:
 // perHero: each commander once · weekly: once a week for anyone · heroWeekly: each commander once a week ·
@@ -908,6 +978,13 @@ export const SITES = {
   obelisk: { name: 'Relic Obelisk', art: 'relic_obelisk', desc: 'Its carvings show where a buried relic lies.' },
   watcheye: { name: 'Watch Eye', art: 'watch_eye', desc: 'Shows the lands around distant structures.' },
   riftgate: { name: 'Teleportarium Gate', art: 'teleportarium_gate', desc: 'Step through to arrive beside its linked twin gate.' },
+  // ---- the Void (they float in space and are visited by vessel) and the Undervoid ----
+  voidhulk: { name: 'Derelict Hulk', art: 'void_hulk_bank', guarded: true, void: true, desc: 'Guarded. A drifting tangle of dead warships, infested by space-creatures; its holds still hold treasure.' },
+  siren: { name: 'Siren Beacon', art: 'void_siren', perHero: true, void: true, desc: 'Its song costs each commander a third of every stack, once, and pays in experience for the lost.' },
+  vchoir: { name: 'Astropath Choir', art: 'void_choir', heroWeekly: true, void: true, desc: '+1 luck for the next battle, once a week per commander.' },
+  navspire: { name: 'Navigator Spire', art: 'void_navspire', void: true, desc: 'Whoever flags it sails a third farther each day with every vessel.' },
+  vacademy: { name: 'Void Academy', art: 'void_academy', perHero: true, void: true, desc: 'Teaches each commander Void Navigation, or another skill if it is already known.' },
+  titangrave: { name: 'Titan Graveyard', art: 'titan_graveyard', guarded: true, desc: 'Guarded by the Undervoid\'s worst. Fallen war-titans lie half-buried among a fortune in treasure and relics.' },
   undergate: { name: 'Rift Gate', art: 'gate_surface', desc: 'A passage between the surface and the Undervoid: step through to arrive at its twin on the other side.' },
   keystation: { name: 'Key Codex Station', art: 'key_codex_station', desc: 'Grants a coloured key-codex that opens Sealed Blast Doors of the same colour.' },
   blastdoor: { name: 'Sealed Blast Door', art: 'sealed_blast_door', desc: 'A vault door. A commander carrying the matching key-codex can open it and claim the cache behind it.' },
