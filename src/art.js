@@ -1400,6 +1400,8 @@ function craterFor(name, t) {
   return (craterCache[key] = c);
 }   // skulls read better a little smaller than a tile
 const groundCache = new WeakMap();   // per map: the terrain-id map and the light variation, made once
+// the map editor changes the ground while the map is shown: drop the masks so they are made again
+export function resetGroundCache(s) { groundCache.delete(s.tiles); }
 function paintGrounds(g, s, TS, R) {
   const W = s.W, H = s.H, SUB = 4, mw = W * SUB, mh = H * SUB;
   let GC = groundCache.get(s.tiles);

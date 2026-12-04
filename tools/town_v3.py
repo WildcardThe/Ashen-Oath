@@ -84,9 +84,21 @@ MIRROR = {'hollow': {'hall', 'dw5'}}   # plots whose pictures are flipped left t
 MOVE = {f: {p: (x * DW / w, y * DW / w) for p, (x, y) in m.items()} for f, (w, m) in _MOVES.items()}
 
 
+def fade_borders(rgba, frac=0.1):
+    # smoke, banners or spires that run off the source picture would end in a hard straight line:
+    # fade whatever runs off the top border out softly instead (sides are left alone: ground patches reach them)
+    rgba = rgba.copy(); h, w = rgba.shape[:2]; al = rgba[..., 3].astype(np.float32)
+    n = max(8, int(h * frac))
+    if (al[:3] > 40).sum(1).max() >= 30:
+        al[:n] *= np.linspace(0, 1, n)[:, None] ** 0.8
+    rgba[..., 3] = al.clip(0, 255).astype(np.uint8)
+    return rgba
+
+
 def cut(fac, code):
     a = np.asarray(Image.open(f'{SRC}/{fac}/{code}.jpg').convert('RGB'))[4:-4, 4:-4]
     rgba = clean_cut(a)
+    rgba = fade_borders(rgba)
     ys, xs = np.nonzero(rgba[..., 3] > 10)
     return rgba[ys.min():ys.max() + 1, xs.min():xs.max() + 1]
 

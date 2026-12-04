@@ -1,0 +1,97 @@
+ASHEN OATH — PROMPTS: THE GENERAL EDGE WHERE LAND MEETS SPACE
+==============================================================
+
+What this is for
+ - On maps with open space (the Void), every landmass ends in a broken edge over the stars.
+ - One shared set of edge pieces is used for ALL homelands (snow, rust, ash, glass, thorn, silver, scrap...). The game paints
+   each homeland's own ground on top, so the pieces must show ONLY the crumbling rock edge and the drop into space, never a
+   grass/snow/sand top surface.
+ - The map is seen from a high three-quarter angle (like HoMM3). So the SOUTH edge shows a tall cliff face hanging down into
+   space, the NORTH edge shows only a thin broken lip, and the EAST and WEST edges show a narrow side face.
+
+How to deliver
+ - Name each picture with the code in [brackets] (for example edge_south.png). Make 2 versions of each.
+ - Every piece is painted on plain flat medium grey #808080 (the game cuts the grey away). Nothing else on the grey.
+ - Same light for every piece: soft light from the upper left, cool faint blue rim light from below (starlight).
+ - Rock colour must be a NEUTRAL dark grey-brown basalt with a few rusty and ashen streaks, so it sits under every homeland.
+ - Painted digital art in the style of classic fantasy strategy game terrain, grimdark sci-fi fantasy, no text, no logos.
+
+
+Shared style text (paste in front of every prompt below)
+--------------------------------------------------------
+Map edge piece for the adventure map of a grimdark sci-fi fantasy strategy game, seen from a high three-quarter angle about
+55 degrees above, painted digital art like classic fantasy strategy game terrain, on a plain flat medium grey #808080
+background, soft light from the upper left and a faint cool blue rim light from below, neutral dark grey-brown basalt rock with
+thin rusty and ash-grey streaks and fine cracks, small rock fragments and dust drifting off into the emptiness below, no grass,
+no snow, no sand on top, no buildings, no plants, no text.
+
+
+PART 1 — STRAIGHT EDGES (the game repeats them side by side, so left and right ends must join seamlessly)
+-------------------------------------------------------------------------------------------------------
+
+[edge_south]   — land above, space below: the big cliff face the player sees most
+Seamless horizontal strip, 1024 x 384. The top 15 percent is a flat ragged rock surface ending in a broken, uneven rim line.
+Below the rim a tall jagged cliff of layered basalt hangs down and tapers into broken spikes and roots of rock, like the
+underside of a floating island torn out of a planet. A few pebbles and chunks drift off just below the tips. The bottom of the
+strip fades out in loose fragments. The left and right ends must continue into each other seamlessly.
+
+[edge_north]   — space above, land below: only a thin broken lip is visible
+Seamless horizontal strip, 1024 x 160. A thin crumbling rock lip seen from above: a ragged broken line of rock with small cracks
+and a few chips breaking away upward into the grey, a little dark shadow along the lower side where the ground begins. Very low
+and narrow, no cliff face. Left and right ends join seamlessly.
+
+[edge_east]   — land on the left, space on the right
+Seamless vertical strip, 256 x 1024. A narrow side face of a floating landmass: the broken rim runs top to bottom along the
+left third, then a short dark rock side drops away to the right in steps and spikes, with small fragments drifting right.
+The top and bottom ends join seamlessly.
+
+[edge_west]   — land on the right, space on the left
+The same as [edge_east] mirrored: the rim runs along the right third and the rock side drops away to the left. 256 x 1024,
+top and bottom ends join seamlessly. (If it is easier, deliver only edge_east and the game mirrors it.)
+
+
+PART 2 — CORNERS (single pieces, 512 x 512 each)
+------------------------------------------------
+
+[edge_corner_out_se]   — outer corner, land is up-left, space wraps round to the right and below
+An outer corner of a floating landmass: the south cliff face turns the corner into the east side face, a jagged rocky point
+hanging down at the corner, chunks drifting away diagonally down-right.
+
+[edge_corner_out_sw]   — outer corner, land is up-right, space wraps round to the left and below
+The same outer corner turned the other way: the south cliff face turns into the west side face.
+
+[edge_corner_out_ne]   — outer corner, land is down-left, space above and to the right
+A small outer corner where the thin north lip turns into the east side face, low and narrow, a few chips breaking off.
+
+[edge_corner_out_nw]   — outer corner, land is down-right, space above and to the left
+The same as [edge_corner_out_ne] turned the other way.
+
+[edge_corner_in_se]   — inner corner, a bay of space cutting into the land from the lower right
+An inner corner where the south cliff face meets the east side face going inward, forming a notch of empty space cut into
+the land, the cliff shadowed deeper inside the bay.
+
+[edge_corner_in_sw]   — inner corner, a bay of space cutting in from the lower left
+The same inner corner turned the other way.
+
+[edge_corner_in_ne]   — inner corner, a bay of space cutting in from the upper right (thin lip only)
+[edge_corner_in_nw]   — inner corner, a bay of space cutting in from the upper left (thin lip only)
+
+
+PART 3 — SMALL PIECES THAT BREAK THE REPETITION
+------------------------------------------------
+
+[edge_spur]   — a narrow one-tile peninsula sticking out into space
+A narrow tongue of rock sticking out downward from the land into space, cliff faces on three sides, broken spike underneath.
+512 x 512.
+
+[edge_islet]   — a single floating rock, one tile, completely surrounded by space
+A small floating chunk of basalt with a flat ragged top and a jagged cone of rock hanging underneath, a few pebbles orbiting it.
+512 x 512.
+
+[edge_debris_1] [edge_debris_2] [edge_debris_3]   — loose drifting fragments scattered just off the shore
+Small groups of 3 to 6 broken rock chunks of different sizes drifting in emptiness, a couple of them trailing dust, faint blue
+rim light. 512 x 512 each, plenty of empty grey around them.
+
+[edge_glow]   — optional: faint energy where the planet's crust was torn
+A seamless horizontal strip, 1024 x 128, of thin glowing cracks and a faint violet-orange haze leaking from a torn rock rim,
+mostly empty grey, used sparingly on top of [edge_south] for variety. Left and right ends join seamlessly.

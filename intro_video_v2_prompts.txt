@@ -1,0 +1,142 @@
+ASHEN OATH — PROMPTS: NEW INTRO VIDEO (story version, about 75 seconds)
+=====================================================================
+
+The story in one breath
+ A galaxy lies in ruin. Someone has to save it. The traitor factions mobilise their hosts, the loyalists make ready to meet
+ them. The loyalist Lord-Commander watches from the bridge of his flagship while the planet below burns; the loyalist and
+ traitor flagships close and fight. The two commanders meet face to face on the burning bridge, trade a few words and clash.
+ The screen goes dark and ASHEN OATH appears.
+
+Who is who (our own designs: no existing emblems, names or logos)
+ LOYALISTS: the Iron Concord (gothic gunmetal-and-frost-white plate, eagle prows, blue-white engine glow), the Silver Wardens
+ (polished silver armour with deep blue cloth), the Pale Fang (gunmetal raiders with wolf pelts and shark-jaw prows, cold blue
+ lanterns), the Rustbound (riveted rust-brown industrial walkers venting steam).
+ TRAITORS: the Hollow Host (black iron and crimson-brass plate covered in spikes and skulls, red-hot glowing seams, daemon
+ engines), the Thornwild corsairs (sleek black-and-violet blade ships, barbed armour, violet witch-light).
+ The loyalist commander: LORD-COMMANDER AUREN VALE — tall, grey-bearded, scarred face, gunmetal-and-white plate with gold trim,
+ a tattered white cloak, a long power sword glowing blue-white.
+ The traitor commander: WARLORD KHARVAX THE HOLLOW — huge, in black and crimson spiked plate, horned helmet with a cracked
+ faceplate showing burning red eyes, a chained daemon-axe glowing red.
+
+HOW TO MAKE IT
+ Video generators make short clips, so the intro is ELEVEN shots of 5 to 8 seconds. Make each shot from its own prompt and send
+ them all; I cut them together with fades, the music, the voices and the title. Make 2 versions of any shot that comes out
+ wrong. Keep the two commanders looking the same in every shot (use the descriptions above word for word; if your tool takes a
+ reference picture, make one portrait of each commander first and feed it in).
+ Every shot: cinematic, 16:9, 1920 x 1080 if possible, 24 fps, no text, no logos, no subtitles, slow smooth camera.
+
+Style line to start every shot with:
+Cinematic grimdark sci-fi fantasy game trailer shot, epic scale, dark atmospheric lighting with strong rim light, volumetric
+smoke, embers and dust, painted concept-art realism like a high-end game trailer, slow smooth camera movement, 16:9, no text,
+no logos, no subtitles.
+
+
+SHOT 1 (0–7 s) — A galaxy in ruin
+...deep space: a vast spiral galaxy seen from far away, whole regions of it dark and burned out, the remaining stars dim and
+reddish; the camera drifts forward past dead worlds cracked open like eggs, shattered moons and endless fields of wrecked ships
+drifting in silence, a faint ash-grey nebula over everything.
+
+SHOT 2 (7–13 s) — Someone must save it
+...a lonely ruined world seen from orbit, its surface covered in burning cities and grey ash clouds; the camera slowly descends
+to a shattered gothic cathedral on a hill where a single lit candle flickers in front of a broken statue of an armoured hero
+holding a sword, ash falling like snow; hope barely alive.
+
+SHOT 3 (13–20 s) — The traitors mobilise
+...a hellish forge-world under a blood-red sky: endless ranks of huge warriors in black and crimson-brass spiked armour march
+out of colossal furnace gates, daemon engines with glowing red seams roar to life, chains drop from towering spiked banners;
+above them sleek black-and-violet blade ships of the corsairs launch from jagged spires lit with violet witch-light; the camera
+sweeps low over the marching host.
+
+SHOT 4 (20–26 s) — The traitor warlord
+...close on the traitor warlord Kharvax the Hollow on a balcony of black iron above the marching army: huge, in black and crimson
+spiked plate, horned helmet with a cracked faceplate showing burning red eyes, a chained daemon-axe glowing red; he raises the
+axe and the army below roars; fire and embers rise around him.
+
+SHOT 5 (26–33 s) — The loyalists prepare
+...a frozen fortress world at dawn: ranks of armoured soldiers in gunmetal-and-white plate stand in perfect lines as priests
+walk past with smoking censers, silver-armoured knights with deep blue cloaks kneel and swear on their swords, wolf-pelted
+raiders load cold-blue-lit shark-jaw ships, rust-brown walking war machines venting steam stride into huge gothic hangars; the
+camera rises up past a giant eagle-prowed battle cathedral ship being made ready to launch.
+
+SHOT 6 (33–39 s) — The commander on the flagship
+...the bridge of a colossal gothic flagship in orbit: Lord-Commander Auren Vale — tall, grey-bearded, scarred, gunmetal-and-white
+plate with gold trim, tattered white cloak — stands at a huge stained-glass viewport, hands on the hilt of his sheathed sword;
+through the glass the planet below burns and enemy ships flash with gunfire; red warning lights pulse on the bridge, officers
+shout silently behind him; slow push in on his grim face.
+
+SHOT 7 (39–46 s) — The flagships clash
+...two colossal flagships close on each other above the burning planet: the loyalist gothic battle cathedral with eagle prow
+and blue-white engines, and the traitor ship of black iron and crimson spikes with red-hot glowing seams; broadsides of light
+and fire rip between them, armour plates tear away, smaller ships explode around them; the traitor ship rams with a huge
+spiked prow and boarding claws bite into the loyalist hull; the camera rolls slowly along the length of the two ships.
+
+SHOT 8 (46–52 s) — Boarding
+...inside the loyalist flagship: a corridor of gothic arches and stained glass blown open, crimson-armoured traitors pour in
+through smoke and sparks from a boarding breach, loyalist soldiers in gunmetal-and-white plate fire back; the camera moves
+forward through the fighting toward the burning bridge doors.
+
+SHOT 9 (52–60 s) — Face to face (the words)
+...the burning bridge of the flagship, the great viewport cracked, the planet burning beyond it: Warlord Kharvax the Hollow steps
+through fire with his chained red daemon-axe; Lord-Commander Auren Vale turns from the viewport and draws his long blue-white
+glowing sword; the two commanders slowly circle each other, speaking (mouths moving, faces lit by fire), close-ups on both
+faces in turn. (Dialogue below is added as voice-over.)
+
+SHOT 10 (60–68 s) — The clash
+...the two commanders charge and their weapons meet in a blinding burst of blue-white and red light that throws a shockwave
+across the bridge, shattering the viewport glass outward into space in slow motion; sparks and glass hang in the air around
+them as they push blade against axe; the camera circles them once.
+
+SHOT 11 (68–75 s) — Ashen Oath
+...cut to space: the two locked flagships drift over the burning planet as a single slow explosion blooms between them; the light
+fades, ash drifts across the black screen, and in the darkness a faint golden glow gathers in the centre (room for the title
+"ASHEN OATH" to appear).
+
+
+THE WORDS (voice-over during SHOT 9 and the start of SHOT 10)
+-------------------------------------------------------------
+KHARVAX (deep, rasping, mocking):  "Look at your empire, Vale. Ash and ruin. There is nothing left to save."
+VALE (calm, iron, tired but unbroken): "Then I will guard the ashes. I swore an oath."
+KHARVAX (laughing):                 "Oaths burn."
+VALE (raising his sword):          "So does treason."
+(then the clash)
+
+Voice prompts (for a voice generator)
+[voice_kharvax]  Very deep, rasping male voice of a huge armoured warlord, slow and mocking, a metallic echo and growl as if
+                 speaking through a cracked helmet, grimdark game trailer.
+[voice_vale]     Low, steady, weathered male voice of an old veteran commander, calm and quiet but full of iron resolve,
+                 slight rasp, grimdark game trailer.
+Optional narrator at the very start (over SHOT 1 and 2):
+[voice_narrator] Old, grave, whispering male narrator: "The stars are dying. The oaths are broken. And still... someone must stand."
+
+
+MUSIC FOR THE INTRO (75 seconds)
+--------------------------------
+Epic dark orchestral trailer music, 75 seconds, no sung words: a low ominous drone, distant choir and a lonely solo cello over
+the ruined galaxy (0–20 s); deep war drums, low brass and harsh metallic hits as the traitors march (20–26 s); a noble but sad
+brass theme as the loyalists prepare (26–39 s); full orchestra, choir and heavy percussion building through the flagship battle
+and the boarding (39–52 s); drop to a tense quiet drone with a heartbeat drum under the spoken words (52–60 s); a huge orchestral
+hit on the clash and a rising choir (60–68 s); one final deep drum hit and a long fading low choir note into silence for the
+title (68–75 s).
+
+[sfx_title]  A deep cinematic boom with a long metallic ring and faint wind and crackling embers, for the title appearing.
+
+
+ALL SHOTS AS ONE PROMPT (for tools that can make a long video in one go)
+------------------------------------------------------------------------
+A 75-second cinematic intro for a grimdark sci-fi fantasy strategy game called Ashen Oath, in the style of a high-end game trailer: epic scale, dark atmospheric lighting with strong rim light, volumetric smoke, embers and dust, painted concept-art realism, slow smooth camera movement, 16:9, 1920 x 1080, 24 fps, no text, no logos, no subtitles, one continuous sequence of shots joined by smooth cuts and dissolves.
+0–7 s: a vast galaxy seen from afar, whole regions burned out and dark; the camera drifts past dead worlds cracked open, shattered moons and endless fields of wrecked ships in silence.
+7–13 s: a ruined world from orbit, cities burning under ash clouds; the camera descends to a shattered gothic cathedral where one candle flickers before a broken statue of an armoured hero, ash falling like snow.
+13–20 s: on a forge-world under a blood-red sky, endless ranks of huge warriors in black and crimson-brass spiked armour march from colossal furnace gates, daemon engines with glowing red seams roar to life, and sleek black-and-violet blade ships launch from jagged spires lit with violet witch-light.
+20–26 s: a huge traitor warlord in black and crimson spiked plate, horned helmet with a cracked faceplate and burning red eyes, raises a chained red-glowing daemon-axe on an iron balcony as the army roars below.
+26–33 s: on a frozen fortress world at dawn, ranks of soldiers in gunmetal-and-white plate stand in lines as priests pass with censers, silver knights in blue cloaks kneel and swear on their swords, wolf-pelted raiders load blue-lit shark-jaw ships and rust-brown steam-venting war machines stride into gothic hangars; the camera rises past a giant eagle-prowed battle cathedral ship.
+33–39 s: on the bridge of the gothic flagship, a tall grey-bearded scarred commander in gunmetal-and-white plate with gold trim and a tattered white cloak stands at a huge stained-glass viewport, hands on his sword hilt, watching the planet burn below as red warning lights pulse.
+39–46 s: the loyalist eagle-prowed battle cathedral and the traitor flagship of black iron and crimson spikes trade broadsides of light and fire above the burning planet; the traitor ship rams with its spiked prow and boarding claws bite into the loyalist hull.
+46–52 s: crimson-armoured traitors pour through a smoking breach into a gothic corridor of stained glass while gunmetal-and-white soldiers fire back; the camera pushes toward the burning bridge doors.
+52–60 s: on the burning bridge the traitor warlord steps through fire with his red daemon-axe, the loyalist commander turns and draws a long blue-white glowing sword, and they slowly circle each other, speaking, faces lit by fire.
+60–68 s: they charge and blade meets axe in a blinding burst of blue-white and red light, the shockwave shattering the viewport outward into space in slow motion, sparks and glass hanging in the air as the camera circles them.
+68–75 s: the two locked flagships drift over the burning planet as one slow explosion blooms between them; the light fades, ash drifts across black, and a faint golden glow gathers in the centre, leaving room for the title.
+Soundtrack: dark orchestral trailer music with no sung words, from a low drone, distant choir and lonely cello, through war drums and brass, a noble sad brass theme, a full choir climax, a quiet heartbeat under the spoken words, a huge hit on the clash, to a final drum hit and a fading choir note into silence.
+
+
+TITLE CARD (I make this myself from the game's title art; no prompt needed)
+ The ASHEN OATH logo fades in from the golden glow, embers drift across it, the title boom plays, then fade to the main menu.

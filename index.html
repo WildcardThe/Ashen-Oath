@@ -439,8 +439,8 @@ img.avatar { object-fit: cover; object-position: center top; background: #1a1210
   background: url(assets/ui/townhall/card.webp) center / 100% 100% no-repeat; margin-bottom: 1.6cqw; transition: transform .12s, filter .12s; }
 .th-card:hover { transform: translateY(-2px); filter: brightness(1.15) drop-shadow(0 0 8px rgba(236,201,110,.35)); }
 .th-card.sel { filter: brightness(1.2) drop-shadow(0 0 10px rgba(236,201,110,.6)); }
-.th-pic { position: absolute; left: 5%; top: 5%; width: 90%; height: 63%; display: grid; place-items: center; overflow: hidden; }
-.th-pic img { max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 3px 4px rgba(0,0,0,.8)); }
+.th-pic { position: absolute; left: 5%; top: 4%; width: 90%; height: 68%; display: grid; place-items: center; overflow: hidden; }
+.th-pic img { position: absolute; inset: 2% 2%; width: 96%; height: 96%; object-fit: contain; filter: drop-shadow(0 3px 4px rgba(0,0,0,.8)); }
 .th-pic .ph { font-family: var(--f-display); font-size: 3cqw; color: #4a5a6a; }
 .th-card.req .th-pic img, .th-card.cost .th-pic img { filter: grayscale(.75) brightness(.55); }
 .th-card.today .th-pic img { filter: brightness(.7); }
@@ -991,6 +991,7 @@ input.su-name:focus { box-shadow: inset 0 0 .8cqw rgba(255,200,100,.35); }
 #res .res { align-items: center; gap: 7px; padding: 0 6px; }
 #res .ri { width: 26px; height: 26px; vertical-align: middle; filter: drop-shadow(0 1px 2px #000); }
 #res .res b { font-size: 18px; color: #f2e6c8; } #res .res small { font-size: 13px; }
+.side-dig { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 2px; }
 .side-sys { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 2px; }
 #date { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 2px 0 0; }
 #date span { background: url(assets/ui/panel/header_plate.webp) center / 100% 100% no-repeat; color: #f0d27a; text-align: center; padding: 5px 2px 4px;
@@ -1149,6 +1150,41 @@ html.mobile .btn { min-height: 34px; }
 .lvl-skills { display: flex; gap: 14px; justify-content: center; margin: 6px 0 4px; }
 .lvl-sk { display: grid; justify-items: center; gap: 4px; max-width: 200px; text-align: center; }
 .lvl-sk small { color: #cdbf9f; font-size: 12px; }
+
+/* ---- map editor (src/editor.js) ---- */
+#game.editing #side > :not(.mm-frame):not(#ed-panel), #game.editing #res, #game.editing #ai-banner { display: none !important; }
+#ed-panel { display: flex; flex-direction: column; gap: 3px; padding: 6px 10px; overflow-y: auto; min-height: 0; flex: 1 1 auto; }
+#ed-panel h3.ed-title { margin: 0 0 2px; font-family: var(--f-display); color: var(--brass-hi); font-size: 17px; letter-spacing: .06em; }
+#ed-panel h3.ed-title small { display: block; font-family: inherit; font-size: 12px; color: var(--ash); letter-spacing: 0; text-transform: none; }
+#ed-panel h4 { margin: 2px 0 0; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--ash); }
+.ed-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; }
+.ed-grid.four { grid-template-columns: repeat(4, 1fr); }
+.ed-grid.two { grid-template-columns: 1fr 1fr; margin-top: 4px; }
+.ed-grid.file { margin-top: 4px; }
+.ed-grid .btn.sm { padding: 2px 2px; min-height: 0; line-height: 1.5; font-size: 11.5px; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ed-grid .btn.on { outline: 2px solid var(--brass-hi); filter: brightness(1.25); }
+.ed-sw { display: inline-block; width: 9px; height: 9px; margin-right: 4px; border: 1px solid rgba(0,0,0,.6); vertical-align: -1px; }
+.ed-opts { display: flex; flex-direction: column; gap: 4px; margin-top: 4px; font-size: 13px; }
+.ed-opts label, .ed-form label { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ed-opts select, .ed-opts input, .ed-form select, .ed-form input { flex: 1; min-width: 0; max-width: 62%; background: #12100e; color: var(--bone); border: 1px solid var(--line); padding: 3px 4px; font: inherit; }
+.ed-opts p { margin: 0; font-size: 12.5px; }
+.ed-form { display: flex; flex-direction: column; gap: 8px; min-width: 300px; }
+.ed-list { display: flex; flex-direction: column; gap: 6px; max-height: 55vh; overflow-y: auto; }
+.ed-list .btn { text-align: left; justify-content: flex-start; }
+.ed-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; border: 1px solid #000; }
+.ed-hover { margin: 2px 0 0; font-size: 12px; min-height: 1.2em; }
+.ed-grid .btn.sm:disabled { opacity: .45; filter: grayscale(.6); }
+.ed-row { display: flex; gap: 6px; } .ed-row .btn:first-child { flex: 1; }
+.ed-settings { min-width: 0; width: min(470px, 74vw); padding-right: 6px; }
+.ed-settings > label > :is(select, input, textarea) { box-sizing: border-box; flex: 0 0 62%; max-width: 62%; }
+.ed-settings h4 { margin: 6px 0 0; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--brass-hi); }
+.ed-settings label { align-items: flex-start; }
+.ed-settings textarea { min-height: 54px; background: #12100e; color: var(--bone); border: 1px solid var(--line); padding: 4px; font: inherit; resize: vertical; }
+.ed-settings .es-note { margin: -4px 0 0; font-size: 12px; }
+.ed-ptable { width: 100%; border-collapse: collapse; font-size: 13px; }
+.ed-ptable th { text-align: left; font-weight: normal; color: var(--ash); font-size: 12px; padding: 2px 4px; }
+.ed-ptable td { padding: 3px 4px; }
+.ed-ptable select { width: 100%; background: #12100e; color: var(--bone); border: 1px solid var(--line); padding: 2px; font: inherit; }
 </style>
 
 <div id="app">
@@ -1194,7 +1230,7 @@ html.mobile .btn { min-height: 34px; }
           <div class="adv-col"><h3>Towns</h3><div id="town-list"></div></div>
         </div>
         <div id="hero-card" class="info-box"></div>
-        <div class="side-actions"><div class="side-sys"><button class="btn sm" id="btn-kingdom" title="Kingdom overview (K)">Kingdom</button><button class="btn sm" id="btn-help">Help</button><button class="btn sm" id="btn-menu">Menu</button></div><button class="btn" id="btn-next">Next (H)</button><button class="btn primary" id="btn-end">End turn (E)</button>
+        <div class="side-actions"><div class="side-sys"><button class="btn sm" id="btn-kingdom" title="Kingdom overview (K)">Kingdom</button><button class="btn sm" id="btn-help">Help</button><button class="btn sm" id="btn-menu">Menu</button></div><div class="side-dig"><button class="btn sm" id="btn-dig" title="Dig for the Ashen Heart where the selected commander stands (G): needs a full day's movement">Dig (G)</button><button class="btn sm" id="btn-puzzle" title="Puzzle Map of the Ashen Heart (P)">Puzzle Map (P)</button></div><button class="btn" id="btn-next">Next (H)</button><button class="btn primary" id="btn-end">End turn (E)</button>
           <div id="date"></div></div>
       </aside>
     </div>

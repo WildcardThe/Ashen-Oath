@@ -783,6 +783,8 @@ function generateLevel(seed, opts = {}) {
       default: return BANK[kind] ? bank(kind, lvl, kind === 'wyrm' ? 1.7 : kind === 'cathedral' ? 1.4 : 1) : site(kind);
     }
   };
+  // the map editor borrows these makers, so hand-placed structures get the same guards, spells and quests
+  if (opts.factories) return { make, monster: lvl => monster({ type: 'monster' }, lvl), pile: pileOf, relic: artifactOf };
   const putAll = (kinds, zi, lvl) => { for (const k of kinds) { const o = inZone(make(k, lvl), zi, S); if (o && o.guard == null && /^(droppod|bivouac|scribe|smuggler)$/.test(k)) maybeGuard(o, 0.4, lvl, zi, 1); } };
   const take = (pool, n) => { const a = pool.slice(), out = []; while (out.length < n && a.length) out.push(a.splice(Math.floor(rnd() * a.length), 1)[0]); return out; };
   const STAT4 = ['provinggrounds', 'watchtower', 'choir', 'archive'];

@@ -9,6 +9,7 @@ import * as T from './terminal.js';
 import { buildSetup, menuIcon, menuIconsReady } from './setup.js';
 import { TEMPLATES, MAP_SIZES, SIZE_NAMES, generateMap, roadSide, templateFor } from './map.js';
 import Audio from './audio.js';
+import { createEditor } from './editor.js';
 
 const { G, io } = Gm;
 const $ = s => document.querySelector(s);
@@ -126,7 +127,7 @@ async function loadAssets() {
 }
 
 // ---------------- generic modal ----------------
-function modal({ title, html = '', buttons = [{ label: 'Close', value: null, primary: true }], cls = '', onMount }) {
+function modal({ title, html = '', buttons = [{ label: 'Close', value: null, primary: true }], cls = '', onMount, onClose }) {
   return new Promise(resolve => {
     const wrap = document.createElement('div'); wrap.className = 'overlay';
     // short popups without a design of their own use the painted window: title plaque, text panel, buttons below;
@@ -147,7 +148,7 @@ function modal({ title, html = '', buttons = [{ label: 'Close', value: null, pri
       ${title ? `<h2>${title}</h2>` : ''}<div class="modal-body">${html}</div>
       <div class="modal-btns">${buttons.map((b, i) => `<button class="btn ${b.primary ? 'primary' : ''}" data-i="${i}">${b.label}</button>`).join('')}</div></div>`;
     $('#modal-root').append(wrap);
-    const close = v => { wrap.remove(); document.removeEventListener('keydown', onKey); resolve(v); };
+    const close = v => { if (onClose) v = onClose(v, wrap); wrap.remove(); document.removeEventListener('keydown', onKey); resolve(v); };
     const onKey = e => { if (e.key === 'Escape' && buttons.some(b => b.esc !== false)) { e.stopPropagation(); close(buttons.find(b => b.cancel)?.value ?? null); } };
     document.addEventListener('keydown', onKey);
     wrap.querySelectorAll('.modal-btns [data-i], .cb-frame [data-i]').forEach(el => el.onclick = () => close(buttons[+el.dataset.i].value));
@@ -236,7 +237,7 @@ function writeSlot(id, quiet = false) {
     const s = G.s, idx = slotIndex();
     localStorage.setItem(slotKey(id), JSON.stringify(s));
     const hs = Gm.heroesOf(VP());
-    idx[id] = { ts: Date.now(), day: s.day, faction: s.players[VP()].faction, template: s.template || 'duel', size: s.W, mp: isMpGame(s),
+    idx[id] = { ts: Date.now(), day: s.day, faction: s.players[VP()].faction, template: s.template || 'duel', mapName: s.mapName, size: s.W, mp: isMpGame(s),
       players: s.players.filter(q => q.human).map(q => q.name),
       hero: hs[0] ? hs[0].name : null, towns: Gm.townsOf(VP()).length, heroes: hs.length };
     localStorage.setItem(SLOT_INDEX, JSON.stringify(idx));
@@ -267,7 +268,7 @@ function slotRowHtml(id, m, mode) {
   const d = m.day - 1;
   const when = `Month ${Math.floor(d / 28) + 1}, week ${Math.floor(d % 28 / 7) + 1}, day ${d % 7 + 1}`;
   return `<div class="slot-row"><img class="avatar" src="assets/sprites/commander_${{ concord: 1, hollow: 2, rustbound: 3 }[m.faction] || 1}.png" alt="">
-    <div><b>${label} · ${m.mp ? esc((m.players || []).join(', ')) : esc(D.FACTIONS[m.faction]?.name || m.faction)}</b><small>${when} · ${esc((TEMPLATES[m.template] || (m.template && !['duel','crossroads'].includes(m.template) ? templateFor(m.template, 2) : null))?.name || '')} ${m.size}×${m.size} · ${m.towns} town${m.towns === 1 ? '' : 's'}, ${m.heroes} commander${m.heroes === 1 ? '' : 's'} · saved ${DATE_FMT(m.ts)}</small></div>
+    <div><b>${label} · ${m.mp ? esc((m.players || []).join(', ')) : esc(D.FACTIONS[m.faction]?.name || m.faction)}</b><small>${when} · ${esc(m.template === 'custom' ? (m.mapName || 'Custom map') : (TEMPLATES[m.template] || (m.template && !['duel','crossroads'].includes(m.template) ? templateFor(m.template, 2) : null))?.name || '')} ${m.size}×${m.size} · ${m.towns} town${m.towns === 1 ? '' : 's'}, ${m.heroes} commander${m.heroes === 1 ? '' : 's'} · saved ${DATE_FMT(m.ts)}</small></div>
     <div class="slot-btns">${mode === 'save' ? (!/^auto/.test(id) ? `<button class="btn sm primary" data-save="${id}">Overwrite</button>` : '') : `<button class="btn sm primary" data-load="${id}">Load</button>`}
     ${!/^auto/.test(id) || mode === 'load' ? `<button class="btn sm" data-del="${id}" title="Delete this save">Delete</button>` : ''}</div></div>`;
 }
@@ -343,13 +344,21 @@ function showCredits() {
     <p class="muted">Inspired by Heroes of Might and Magic III and the grimdark far future. No affiliation with any of their owners.</p></div>`,
     buttons: [{ label: 'Close', value: null, primary: true }] });
 }
+// the map editor (src/editor.js) works on the adventure-map screen with these pieces of it
+const Editor = createEditor({
+  G: Gm.G, Gm, ui, $, modal, toast, esc, showScreen, resetTerrain, invalidateTiles, centerOn, drawMinimap, setLevel, clampCam,
+  refreshOccupied: () => { ui.occupied = new Set(Object.values(G.s.objects).map(o => o.y * G.s.W + o.x)); },
+  startCustom: cfg => { Gm.newGame(cfg); enterGame(); writeSlot(autoSlot(), true); },
+});
 function setupMenu() {
   buildMenu(); refreshMenu();
   $('#mm-continue').onclick = () => { const id = latestSlot(); if (id && readSlot(id)) enterGame(); };
   $('#mm-new').onclick = async () => {
     const mode = await modal({ title: 'New Game', html: '<p class="muted">Multiplayer is played at this computer: players take their turns one after another, each seeing only what their own commanders have discovered.</p>',
-      buttons: [{ label: 'Single Player', value: 'sp', primary: true }, { label: 'Multiplayer', value: 'mp' }, { label: 'Back', value: null, cancel: true }] });
+      buttons: [{ label: 'Single Player', value: 'sp', primary: true }, { label: 'Multiplayer', value: 'mp' }, { label: 'Custom map', value: 'custom' }, { label: 'Map Editor', value: 'editor' }, { label: 'Back', value: null, cancel: true }] });
     if (!mode) return;
+    if (mode === 'editor') return Editor.start();
+    if (mode === 'custom') return Editor.playSaved();
     setupTitle(mode); showScreen('title');
   };
   $('#mm-load').onclick = () => showSlots('load');
@@ -400,15 +409,31 @@ function enterGame() {
   requestAnimationFrame(() => { centerOn(h || Gm.townsOf(VP())[0]); });
   updateUI();
   toast(`Day ${G.s.day}. Your commanders await orders.`);
+  // a custom map tells its story and its conditions once, on the first day
+  const sc = G.s.scenario;
+  if (sc && G.s.day === 1 && !sc.shown) { sc.shown = true; setTimeout(() => modal({ title: esc(G.s.mapName || 'Custom map'), cls: 'metal', html: `${sc.desc ? `<p>${esc(sc.desc)}</p>` : ''}${sc.text ? `<p class="muted">${esc(sc.text)}</p>` : ''}` }), 400); }
 }
 
 // ---------------- terrain chunks ----------------
 // The painted ground is made in square chunks when they first come into view and the least recently
 // used ones are dropped, so even the largest maps never need one giant canvas.
 const CHUNK = 24, CPAD = 2;
+function fitTiles() {
+  const s = G.s;
+  if (!s.fitTiles) s.fitTiles = Object.values(s.objects).filter(o => /^(pile|chest|relic|monster)$/.test(o.type)).map(o => o.y * s.W + o.x);
+  if (!ui.fitSet || ui.fitFor !== s) { ui.fitSet = new Set(s.fitTiles); ui.fitFor = s; }
+  return ui.fitSet;
+}
 function resetTerrain() {
   ui.chunks = new Map(); ui.chunkTick = 0;
   ui.occupied = new Set(Object.values(G.s.objects).map(o => o.y * G.s.W + o.x));
+}
+// the editor repaints only the chunks around the tiles it changed
+function invalidateTiles(x0, y0, x1, y1, ground = false) {
+  if (!ui.chunks) return;
+  if (ground) A.resetGroundCache(G.s);
+  for (let cy = Math.floor(Math.max(0, y0 - CPAD) / CHUNK); cy <= Math.floor((y1 + CPAD) / CHUNK); cy++)
+    for (let cx = Math.floor(Math.max(0, x0 - CPAD) / CHUNK); cx <= Math.floor((x1 + CPAD) / CHUNK); cx++) ui.chunks.delete(cx + ',' + cy);
 }
 function terrainChunk(cx, cy) {
   const key = cx + ',' + cy; let c = ui.chunks.get(key);
@@ -500,8 +525,9 @@ function frame(t) {
   // pickups and guards: obstacle pieces around them are fitted so they never hide them. Not commanders: they move,
   // and refitting the pieces around them every step made forests and peaks change shape as they walked past
   // (commanders show through anything covering them as a faint ghost instead)
-  const small = new Set();
-  for (const it of items) if (/^(pile|chest|relic|monster)$/.test(it.type)) small.add(it.y * s.W + it.x);
+  // the set is kept for the whole game: picking a pile up must not make the forest or peaks around it grow back
+  const small = fitTiles();
+  for (const it of items) if (/^(pile|chest|relic|monster)$/.test(it.type) && !small.has(it.y * s.W + it.x)) { small.add(it.y * s.W + it.x); s.fitTiles.push(it.y * s.W + it.x); }
   for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
     const T = s.tiles[y * s.W + x];
     if (T.t === 4 && explored(x, y)) items.push({ type: 'obst', T, x, y, near: laneNear(x, y, small) });
@@ -531,7 +557,8 @@ function frame(t) {
   if (opt('daylight')) A.drawDayTint(g, ui.cam.x - 2, ui.cam.y - 2, w + 4, h + 4, s.day);
   g.imageSmoothingEnabled = true;
   g.drawImage(ui.fog, 0, 0, s.W * TS, s.H * TS);
-  if (ui.hover && !ui.drag?.moved) {
+  if (ui.editor) ui.editor.overlay(g, TS);
+  else if (ui.hover && !ui.drag?.moved) {
     g.strokeStyle = 'rgba(232,223,207,0.35)'; g.lineWidth = 1; g.strokeRect(ui.hover.x * TS + 0.5, ui.hover.y * TS + 0.5, TS - 1, TS - 1);
   }
   g.restore();
@@ -543,9 +570,16 @@ function frame(t) {
 const faceRoad = o => { const s = Gm.G.s; return o.flip ?? (o.flip = roadSide(s.tiles, s.W, s.H, o.x, o.y) > 0); };
 // roads and rivers next to an obstacle tile (the piece drawn there is fitted so it does not cover them),
 // and how deep inside a mountain range the tile sits (deep tiles stack extra peaks for a dense range)
+// open ground squeezed between obstacles (a pass through a forest or a range): the pieces around it are fitted
+// so the gap stays visible and nobody has to click around to find out that commanders can walk there
+function corridor(X, Y) {
+  const s = G.s, T = s.tiles[Y * s.W + X]; if (!T || !D.TERRAIN[T.t].pass || T.blk) return false;
+  const ob = (x, y) => x < 0 || y < 0 || x >= s.W || y >= s.H || s.tiles[y * s.W + x].t === 4;
+  return (ob(X - 1, Y) && ob(X + 1, Y)) || (ob(X, Y - 1) && ob(X, Y + 1)) || [ob(X - 1, Y), ob(X + 1, Y), ob(X, Y - 1), ob(X, Y + 1)].filter(Boolean).length >= 3;
+}
 function laneNear(x, y, small) {
   const s = G.s, T0 = s.tiles[y * s.W + x];
-  const lane = (X, Y) => { if (X < 0 || Y < 0 || X >= s.W || Y >= s.H) return false; const T = s.tiles[Y * s.W + X]; return !!(T.road || T.river) || (small && small.has(Y * s.W + X)); };
+  const lane = (X, Y) => { if (X < 0 || Y < 0 || X >= s.W || Y >= s.H) return false; const T = s.tiles[Y * s.W + X]; return !!(T.road || T.river) || (small && small.has(Y * s.W + X)) || corridor(X, Y); };
   const rng = (X, Y) => { if (X < 0 || Y < 0 || X >= s.W || Y >= s.H) return true; const T = s.tiles[Y * s.W + X]; return T.t === 4 && (T.b === 0 || T.b === 3); };
   let mass = 0, woods = 0;
   for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) if (dx || dy) {
@@ -763,6 +797,8 @@ function setupMapInput() {
   cv.addEventListener('contextmenu', e => e.preventDefault());
   cv.addEventListener('pointerdown', e => {
     if (e.button === 2) { ui.info = true; showTip(e); return; }
+    // the map editor: a left press paints or places; the middle button (or Pan with the keys) moves the view
+    if (ui.editor && e.button === 0) { const t = tileFromEvent(e); if (t) { cv.setPointerCapture?.(e.pointerId); ui.editor.down(t.x, t.y); } return; }
     ui.drag = { x: e.clientX, y: e.clientY, cx: ui.cam.x, cy: ui.cam.y, moved: false, id: e.pointerId };
     // touch: holding a finger still for half a second shows the information a held right button would
     clearTimeout(ui.press);
@@ -770,7 +806,8 @@ function setupMapInput() {
   });
   cv.addEventListener('pointermove', e => {
     if (ui.info && e.pointerType !== 'touch') { if (e.buttons & 2) { showTip(e); return; } ui.info = false; tip.hidden = true; }
-    if (ui.drag && (e.buttons & 1 || e.pointerType === 'touch')) {
+    if (ui.editor) { const t = tileFromEvent(e); ui.hover = t; ui.editor.hover(t); if (t && ui.editor.painting()) ui.editor.move(t.x, t.y); if (!(ui.drag && e.buttons & 4)) return; }
+    if (ui.drag && (e.buttons & 1 || e.buttons & 4 || e.pointerType === 'touch')) {
       const dx = (e.clientX - ui.drag.x) / UIZ, dy = (e.clientY - ui.drag.y) / UIZ;
       if (Math.abs(dx) + Math.abs(dy) > (e.pointerType === 'touch' ? 14 : 6)) { ui.drag.moved = true; clearTimeout(ui.press); }
       if (ui.drag.moved) { ui.cam.x = ui.drag.cx - dx; ui.cam.y = ui.drag.cy - dy; clampCam(); tip.hidden = true; return; }
@@ -780,12 +817,14 @@ function setupMapInput() {
   cv.addEventListener('pointerleave', () => { ui.hover = null; ui.info = false; tip.hidden = true; });
   cv.addEventListener('pointerup', e => {
     if (e.button === 2) { ui.info = false; tip.hidden = true; return; }
+    if (ui.editor) { ui.editor.up(); ui.drag = null; return; }
     const d = ui.drag; ui.drag = null; clearTimeout(ui.press);
     if (d && d.info) { setTimeout(() => { tip.hidden = true; }, 1600); return; }   // a long press only shows information
     if (d && d.moved) return;
     const t = tileFromEvent(e); if (t) onMapClick(t.x, t.y);
   });
   cv.addEventListener('dblclick', e => {
+    if (ui.editor) return;
     const t = tileFromEvent(e); if (!t || ui.busy || !explored(t.x, t.y)) return;
     const o = Gm.objAt(t.x, t.y) || Gm.footAt(t.x, t.y);
     if (o && o.type === 'town' && o.owner === VP()) { clearTimeout(ui.pendingMove); ui.pendingMove = null; ui.path = null; ui.target = null; openTown(o); }
@@ -798,6 +837,7 @@ function setupMapInput() {
     if (!G.s || $('#game').hidden || modalOpen() || e.target.matches('input')) return;
     const k = e.key.toLowerCase();
     if (['arrowleft', 'arrowright', 'arrowup', 'arrowdown', 'w', 'a', 's', 'd'].includes(k)) { ui.keys.add(k); e.preventDefault(); }
+    if (ui.editor) { ui.editor.key(k, e); return; }
     if (ui.busy) return;
     if (k === ' ' || k === 'enter') { e.preventDefault(); doMove(); }
     if (k === 'e') endTurn();
@@ -811,7 +851,7 @@ function setupMapInput() {
     if (k === 'g') doDig();
     if (k === 'p') showPuzzle();
   });
-  $('#lvl-btn').addEventListener('click', () => { if (G.s && (G.s.levels || 1) > 1) { setLevel(1 - (ui.level || 0)); Audio.sfx('click'); } });
+  $('#lvl-btn').addEventListener('click', () => { if (G.s && (G.s.levels || 1) > 1) { setLevel(1 - (ui.level || 0)); Audio.sfx('click'); ui.editor?.levelChanged?.(); } });
   document.addEventListener('keyup', e => ui.keys.delete(e.key.toLowerCase()));
   window.addEventListener('blur', () => ui.keys.clear());
 }
@@ -931,7 +971,7 @@ function heroInfoHtml(h) {
     <div class="ib-line"><span title="Morale: extra turns when high, lost turns when low">Morale <b>${fmtSign(D.heroMorale(h))}</b></span><span title="Luck: chance of double damage">Luck <b>${fmtSign(D.heroLuck(h))}</b></span><span>Mana <b>${h.mana}/${D.maxMana(h)}</b></span><span>Move <b>${h.mp}</b></span></div>
     <div class="ib-army">${armySlots(h.army, 'data-act="unit"')}</div>
     <div class="hc-btns"><button class="btn sm" data-act="hero" title="Commander screen (I)">Commander</button><button class="btn sm" data-act="book" title="Rites (B)">Rites</button></div>
-    <div class="hc-btns">${(() => { const tt = Gm.objAt(h.x, h.y); return tt && tt.type === 'town' && tt.owner === VP() ? `<button class="btn sm primary" data-act="enter" data-id="${tt.id}">Enter ${esc(tt.name)}</button>` : ''; })()}<button class="btn sm" data-act="sleep" title="Rest: skipped by Next (Z)">${h.sleep ? 'Wake' : 'Rest'}</button><button class="btn sm" data-act="dig" title="Dig for the Ashen Heart here (G): needs a full day's movement">Dig</button></div>
+    <div class="hc-btns">${(() => { const tt = Gm.objAt(h.x, h.y); return tt && tt.type === 'town' && tt.owner === VP() ? `<button class="btn sm primary" data-act="enter" data-id="${tt.id}">Enter ${esc(tt.name)}</button>` : ''; })()}<button class="btn sm" data-act="sleep" title="Rest: skipped by Next (Z)">${h.sleep ? 'Wake' : 'Rest'}</button></div>
     ${ui.path ? `<p class="route">Route: ${Math.ceil(ui.path[ui.path.length - 1].total / D.DAY_MP * 10) / 10} days of travel. Click the target again or press Space to march.</p>` : ''}`;
 }
 function townInfoHtml(t) {
@@ -1859,7 +1899,7 @@ io.turnStart = async () => {
 io.gameOver = kind => {
   setTimeout(() => modal({
     title: kind === 'victory' ? 'Victory' : 'Defeat',
-    html: kind === 'victory' ? (hotSeat() || (G.s.winners || []).length > 1 ? `<p>The war is over. Victory to ${esc((G.s.winners || []).join(' and '))}.</p>` : '<p>The enemy is broken. The sector is yours.</p>') : '<p>Your last stronghold has fallen and your commanders are dead.</p>',
+    html: G.s.overReason ? `<p>${esc(G.s.overReason)}</p>` : kind === 'victory' ? (hotSeat() || (G.s.winners || []).length > 1 ? `<p>The war is over. Victory to ${esc((G.s.winners || []).join(' and '))}.</p>` : '<p>The enemy is broken. The sector is yours.</p>') : '<p>Your last stronghold has fallen and your commanders are dead.</p>',
     buttons: [{ label: 'Main menu', value: 'new', primary: true }],
   }).then(() => showScreen('menu')), 300);
 };
@@ -1916,13 +1956,31 @@ function showPuzzle() {
   return modal({ title: 'Puzzle Map · the Ashen Heart', cls: 'puzzle-win', buttons: [{ label: 'Close', value: null, primary: true, cancel: true }],
     html: `<div class="pz" style="aspect-ratio:${ar}"><img class="pz-frame" src="${frame}" alt=""><canvas id="pz-cv" width="${cw}" height="${ch}" style="${box}"></canvas></div><p class="muted">${got} of ${total} obelisks read. Visit Relic Obelisks to remove more pieces, then stand on the X and Dig (G) with a full day's movement.</p>`,
     onMount: wrap => {
-      const cv = wrap.querySelector('#pz-cv'), g = cv.getContext('2d'), VW = 40, VH = Math.max(12, Math.round(VW * ch / cw));
-      const LH = s.LH || s.H, x0 = Math.max(0, Math.min(s.W - VW, gr.x - VW / 2 + gr.ox)), y0 = Math.max(0, Math.min(LH - VH, gr.y - VH / 2 + gr.oy)), k = cv.width / VW, kh = cv.height / VH;
-      for (let y = 0; y < VH; y++) for (let x = 0; x < VW; x++) {
-        const T = s.tiles[(y0 + y) * s.W + x0 + x]; if (!T) continue;
-        g.fillStyle = T.road ? '#8a7a62' : T.t === 4 ? '#3a3026' : D.TERRAIN[T.t].base; g.fillRect(x * k, y * kh, k + 0.5, kh + 0.5);
+      // the area around the Grail as it looks on the adventure map: painted ground, rivers, roads, forests,
+      // peaks and scenery (towns, mines and other objects are left out, like an old survey map)
+      const cv = wrap.querySelector('#pz-cv'), g = cv.getContext('2d'), VW = 22, VH = Math.max(8, Math.round(VW * ch / cw));
+      const LH = s.LH || s.H, lt = Math.floor(gr.y / LH) * LH;
+      const x0 = Math.max(0, Math.min(s.W - VW, gr.x - Math.floor(VW / 2) + gr.ox)), y0 = lt + Math.max(0, Math.min(LH - VH, gr.y - lt - Math.floor(VH / 2) + gr.oy));
+      const k = cv.width / VW, kh = cv.height / VH;
+      try {
+        const R = { x: x0 * TS, y: y0 * TS, w: VW * TS, h: VH * TS }, occ = new Set(Object.values(s.objects).map(o => o.y * s.W + o.x));
+        const land = A.paintTerrain(s, TS, occ, R), lg = land.getContext('2d'), its = [];
+        lg.save(); lg.translate(-R.x, -R.y);
+        for (let y = Math.max(0, y0 - 1); y < Math.min(s.H, y0 + VH + 4); y++) for (let x = Math.max(0, x0 - 2); x < Math.min(s.W, x0 + VW + 2); x++) {
+          const T = s.tiles[y * s.W + x]; if (!T) continue;
+          if (T.t === 4) its.push({ type: 'obst', T, x, y, near: null }); if (T.ast) its.push({ type: 'ast', T, x, y });
+        }
+        for (const sc of s.scenery || []) if (sc.x >= x0 - 2 && sc.x < x0 + VW + 2 && sc.y >= y0 - 1 && sc.y < y0 + VH + 4) its.push({ type: 'scenery', sc, x: sc.x, y: sc.y });
+        its.sort((a, b) => a.y - b.y); for (const it of its) drawItem(lg, it, 0);
+        lg.restore();
+        g.drawImage(land, 0, 0, cv.width, cv.height);
+      } catch (e) {   // fall back to plain colours if the painter is not ready
+        for (let y = 0; y < VH; y++) for (let x = 0; x < VW; x++) {
+          const T = s.tiles[(y0 + y) * s.W + x0 + x]; if (!T) continue;
+          g.fillStyle = T.road ? '#8a7a62' : T.t === 4 ? '#3a3026' : D.TERRAIN[T.t].base; g.fillRect(x * k, y * kh, k + 0.5, kh + 0.5);
+        }
       }
-      g.fillStyle = fac ? 'rgba(10,30,40,0.25)' : 'rgba(70,50,30,0.35)'; g.fillRect(0, 0, cv.width, cv.height);
+      g.fillStyle = fac ? 'rgba(10,30,40,0.12)' : 'rgba(70,50,30,0.2)'; g.fillRect(0, 0, cv.width, cv.height);
       const X = (gr.x - x0 + 0.5) * k, Y = (gr.y - y0 + 0.5) * kh;
       g.strokeStyle = '#b01818'; g.lineWidth = 6; g.beginPath(); g.moveTo(X - 14, Y - 14); g.lineTo(X + 14, Y + 14); g.moveTo(X + 14, Y - 14); g.lineTo(X - 14, Y + 14); g.stroke();
       // the pieces still in place show the faction's picture
@@ -2016,6 +2074,8 @@ async function boot(data) {
   $('#btn-menu').onclick = showMenu;
   $('#btn-help').onclick = showHelp;
   $('#btn-kingdom').onclick = () => G.s && showKingdom();
+  $('#btn-dig').onclick = () => G.s && doDig();
+  $('#btn-puzzle').onclick = () => G.s && showPuzzle();
   requestAnimationFrame(frame);
   if (data && data.save) {
     try { Gm.loadState(JSON.parse(data.save)); enterGame(); } catch { showScreen('menu'); }

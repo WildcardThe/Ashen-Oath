@@ -50,7 +50,7 @@ export function guardingMonster(x, y) {
   for (const [dx, dy] of DIRS8) { const o = objAt(x + dx, y + dy); if (o && o.type === 'monster') return o; }
   return null;
 }
-function addObj(o) {
+export function addObj(o) {
   o.id = G.s.nextId++; G.s.objects[o.id] = o; objIndex.set(o.y * G.s.W + o.x, o.id);
   if (o.type === 'monster') rebuildGuards();
   return o;
@@ -85,7 +85,9 @@ export function newGame(cfg) {
   }
   cfgP = cfgP.map((q, i) => ({ ...q, faction: FKEYS.includes(q.faction) ? q.faction : pick1(FKEYS), team: q.team ?? i }));
   // each homeland is the native ground of its faction
-  const m = generateMap(seed, { template, size, players: cfgP.length, monsters, treasure, terrain, space, levels, homeGround: cfgP.map(q => HOME_GROUND[q.faction]) });
+  // a hand-made map from the editor (src/editor.js) is used as it is; otherwise the generator makes one
+  const m = cfg.map ? JSON.parse(JSON.stringify(cfg.map)) : generateMap(seed, { template, size, players: cfgP.length, monsters, treasure, terrain, space, levels, homeGround: cfgP.map(q => HOME_GROUND[q.faction]) });
+  if (cfg.map) template = 'custom';
   const AL = AI_LEVELS[aiLevel] || AI_LEVELS[1];
   // each lord's commander pool: its own faction's commanders first, then the others (as a tavern offers any)
   const mk = (id, q) => ({
@@ -94,16 +96,16 @@ export function newGame(cfg) {
     explored: new Array(m.W * m.H).fill(0), pool: [...shuffle(FACTIONS[q.faction].heroes.slice()), ...shuffle(FKEYS.filter(k => k !== q.faction).flatMap(k => FACTIONS[k].heroes))], retreated: [], alive: true,
   });
   G.s = {
-    version: 4, template, seed, W: m.W, H: m.H, LH: m.LH || m.H, levels: m.levels || 1, tiles: m.tiles, scenery: m.scenery, rivers: m.rivers || [], objects: {}, nextId: 1, heroes: {}, day: 1, current: 0, over: null,
+    version: 4, template, mapName: cfg.map ? cfg.map.name || 'Custom map' : undefined, seed, W: m.W, H: m.H, LH: m.LH || m.H, levels: m.levels || 1, tiles: m.tiles, scenery: m.scenery, rivers: m.rivers || [], objects: {}, nextId: 1, heroes: {}, day: 1, current: 0, over: null,
     aiLevel, weekEvents, players: cfgP.map((q, i) => mk(i, q)), grail: m.grail ? { ...m.grail, found: false } : null,
   };
   objIndex.clear(); guardSet.clear();
   const rnd = mulberry32(seed ^ 0x5bd1e995);
   m.towns.forEach((t, i) => {
-    const f = t.owner === null ? PLAYABLE_FACTIONS[Math.floor(rnd() * PLAYABLE_FACTIONS.length)] : G.s.players[t.owner].faction;
+    const f = t.owner === null ? (PLAYABLE_FACTIONS.includes(t.faction) ? t.faction : PLAYABLE_FACTIONS[Math.floor(rnd() * PLAYABLE_FACTIONS.length)]) : G.s.players[t.owner].faction;
     const names = FACTIONS[f].townNames;
     const town = addObj({
-      type: 'town', x: t.x, y: t.y, owner: t.owner, faction: f, name: names[i % names.length],
+      type: 'town', x: t.x, y: t.y, owner: t.owner, faction: f, name: t.name || names[i % names.length],
       built: { dw1: true, tavern: true, fort: true }, avail: {}, garrison: Array(7).fill(null), builtToday: false, guild: rollGuild(rnd),
     });
     if (t.owner === null) {
@@ -130,6 +132,12 @@ export function newGame(cfg) {
     reveal(p.id, town.x, town.y, TOWN_SIGHT);
   }
   rebuildIndex();
+  // a custom map's own victory and defeat conditions (set in the editor's Map settings)
+  if (cfg.scenario && (cfg.scenario.win.type !== 'standard' || cfg.scenario.loss.type !== 'standard')) {
+    const sc = JSON.parse(JSON.stringify(cfg.scenario));
+    for (const c of [sc.win, sc.loss]) { const t = objAt(c.x, c.y); c.owner0 = t && t.type === 'town' ? t.owner : null; }
+    G.s.scenario = sc;
+  } else if (cfg.scenario && cfg.scenario.desc) G.s.scenario = { win: { type: 'standard' }, loss: { type: 'standard' }, desc: cfg.scenario.desc, text: cfg.scenario.text };
   G.s.weekEvent = { type: 'plain', title: 'Week of the First Oath', desc: 'The campaign begins.', week: 1, seen: true };
 }
 
@@ -510,7 +518,8 @@ export function dig(h) {
   if (h.mp < maxMp(h)) return `${h.name} needs a full day's movement to dig.`;
   T.pit = true; h.mp = 0;
   if (s.grail && !s.grail.found && s.grail.x === h.x && s.grail.y === h.y) {
-    s.grail.found = true; giveArtifact(h, 'ashenheart');
+    s.grail.found = true; s.grail.finder = h.owner; giveArtifact(h, 'ashenheart');
+    if (s.scenario) setTimeout(checkElimination, 0);
     return `${h.name}'s diggers strike something buried deep: THE ASHEN HEART! Bring it to one of your towns to raise a Grail monument.`;
   }
   return `${h.name}'s diggers find nothing but ash and stone.`;
@@ -1323,8 +1332,18 @@ export function checkElimination() {
   // the game ends when one side is left; with several humans (hot-seat) a defeated player simply drops out
   const humans = s.players.filter(p => p.human), livingHumans = humans.filter(p => p.alive);
   const living = s.players.filter(p => p.alive), teams = new Set(living.map(p => teamOf(p.id)));
+  const sc = s.scenario, endFor = team => { const win = s.players.filter(p => teamOf(p.id) === team); s.over = win.some(p => p.human) ? 'victory' : humans.length ? 'defeat' : 'ended'; s.winners = win.map(p => p.name); };
   if (humans.length && !livingHumans.length) s.over = 'defeat';
   else if (teams.size <= 1) { s.over = livingHumans.length ? 'victory' : 'ended'; s.winners = living.map(p => p.name); }
+  else if (sc) {
+    // the map's own conditions: a goal reached wins for the whole team; a defeat condition ends the game for the human side
+    const town = c => { const t = objAt(c.x, c.y); return t && t.type === 'town' ? t : null; };
+    if (sc.win.type === 'capture') { const t = town(sc.win); if (t && t.owner != null && t.owner !== sc.win.owner0 && (sc.win.owner0 == null || teamOf(t.owner) !== teamOf(sc.win.owner0))) endFor(teamOf(t.owner)); }
+    if (!s.over && sc.win.type === 'grail' && s.grail && s.grail.found && s.grail.finder != null) endFor(teamOf(s.grail.finder));
+    if (!s.over && sc.win.type === 'wealth') { const p = living.find(q => q.res.auramite >= sc.win.amount); if (p) endFor(teamOf(p.id)); }
+    if (!s.over && sc.loss.type === 'town' && sc.loss.owner0 != null) { const t = town(sc.loss); if (t && t.owner != null && teamOf(t.owner) !== teamOf(sc.loss.owner0)) { const lost = teamOf(sc.loss.owner0), winT = teamOf(t.owner); if (s.players.some(p => p.human && teamOf(p.id) === lost)) { s.over = 'defeat'; s.winners = s.players.filter(p => teamOf(p.id) === winT).map(p => p.name); } else endFor(winT); } }
+    if (!s.over && sc.loss.type === 'days' && s.day > sc.loss.days) { s.over = humans.length ? 'defeat' : 'ended'; s.winners = []; s.overReason = `The war was not won within ${sc.loss.days} days.`; }
+  }
   if (s.over) io.gameOver?.(s.over);
 }
 
@@ -1399,6 +1418,7 @@ function newDay() {
     if (week && o.type === 'monster') o.count = Math.ceil(o.count * 1.08);
   }
   if (week) io.message?.(`Week ${Math.floor((s.day - 1) / 7) + 1} begins: ${s.weekEvent.title}.`);
+  if (s.scenario) checkElimination();
 }
 
 export async function endTurn() {
@@ -1406,7 +1426,7 @@ export async function endTurn() {
   if (s.over) return;
   for (;;) {
     s.current = (s.current + 1) % s.players.length;
-    if (s.current === 0) newDay();
+    if (s.current === 0) { newDay(); if (s.over) return; }
     const p = s.players[s.current];
     if (!p.alive) continue;
     if (p.human) { s.viewer = p.id; break; }
