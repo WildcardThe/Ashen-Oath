@@ -175,7 +175,7 @@ function tick() {
 }
 // Switch music with a crossfade. Names: menu, concord, hollow, battle, siege.
 // Recorded loops (assets/audio/<name>.mp3) replace the synthesised theme of the same name when present.
-const FILE_TRACKS = new Set(['adventure', 'menu', 'concord', 'hollow', 'rustbound', 'scrapjaw', 'deathless', 'palefang', 'thorn', 'silver', 'brood']);
+const FILE_TRACKS = new Set(['adventure', 'menu', 'concord', 'hollow', 'rustbound', 'scrapjaw', 'deathless', 'palefang', 'thorn', 'silver', 'brood', 'grave']);
 const MUSIC_ALIAS = {};
 const FILE_GAIN = 0.55, buffers = {};
 function loadTrack(name) {

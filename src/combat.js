@@ -64,7 +64,7 @@ export function createBattle(att, def, opts = {}) {
     if (b.grails[si].has('scrapjaw')) morale += 2;
     if (b.grails[1 - si].has('thorn')) morale -= 2;
     if (h && skillLevel(h, 'faith') && opts.siege && si === 1) morale += skillLevel(h, 'faith');
-    if (h && skillLevel(h, 'abyss') && (b.terrain === 11 || b.terrain >= 12)) luck += skillLevel(h, 'abyss');
+    if (h && skillLevel(h, 'abyss') && (b.terrain === 11 || (b.terrain >= 12 && b.terrain <= 14))) luck += skillLevel(h, 'abyss');
     morale = Math.max(-3, Math.min(3, morale)); luck = Math.max(-3, Math.min(3, luck));
     if (h && (hstat(h, 'noBadMorale') || skillLevel(h, 'faith'))) morale = Math.max(0, morale);
     // Tactics: the side with the better tactician deploys further forward
@@ -76,7 +76,7 @@ export function createBattle(att, def, opts = {}) {
       b.stacks.push({
         id: b.stacks.length, side: si, type: u.type, u: U, big, count: u.count, start: u.count, top: U.hp,
         c, r: rows[i], shots: U.shots, retaliated: false, defending: false, waited: false, moraleUsed: false,
-        frozen: false, buffs: [], src: u.src || null, morale: U.faction === 'neutral' && !h ? 0 : morale, luck,
+        frozen: false, buffs: [], src: u.src || null, morale: U.faction === 'neutral' && !h ? 0 : U.ab.includes('fearless') ? Math.max(0, morale) : morale, luck,
       });
     });
     // war machines stand on free rows at the army's back edge
@@ -136,6 +136,7 @@ export function atkOf(b, s) {
   let a = s.u.atk + (h ? hstat(h, 'atk') + specBonus(h, s) : 0) + buffSum(s, 'atk');
   if (b.grails && b.grails[s.side].has('hollow') && s.u.faction === 'hollow') a += 2;
   if (h && s.count >= 20) a += skillLevel(h, 'mob');
+  if (h && s.fed) a += skillLevel(h, 'daemonbinding');   // Daemonbinding: stacks that have killed this battle
   return a;
 }
 export function defOf(b, s) {
@@ -350,6 +351,11 @@ function strike(b, a, t, ranged, ev) {
   const killed = applyDamage(b, t, dmg);
   if (t.count <= 0) onDestroy(b, a.side);
   if (a.u.ab.includes('lifeDrain') && a.count > 0) heal(a, Math.floor(dmg * 0.5));
+  if (killed > 0) {
+    a.fed = true;
+    // the Feast: bound daemons feed on the slain (Gravehorn creatures, or every stack under the Feasting Throne)
+    if (a.count > 0 && (a.u.ab.includes('feast') || (b.grails && b.grails[a.side].has('grave')))) heal(a, Math.max(1, Math.floor(dmg * 0.2)));
+  }
   const ha = heroOf(b, a); if (ha && a.count > 0) { const ls = hstat(ha, 'lifesteal'); if (ls) heal(a, Math.floor(dmg * ls)); }
   t.buffs = t.buffs.filter(x => x.stat !== 'blind');
   const th = !ranged && buffSum(t, 'thorns');

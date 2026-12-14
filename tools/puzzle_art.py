@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from clean_cut import clean_cut
 
 SRC = 'assets/source/puzzles'; OUT = 'assets/ui/puzzle'; W = 1100
-os.makedirs(OUT, exist_ok=True); info = {}
+os.makedirs(OUT, exist_ok=True); info = json.load(open(f'{OUT}/puzzle.json')) if os.path.exists(f'{OUT}/puzzle.json') else {}   # sources may be only the new ones
 for f in sorted(x[:-len('_puzzle_window.jpg')] for x in os.listdir(SRC) if x.endswith('_puzzle_window.jpg')):
     a = np.asarray(Image.open(f'{SRC}/{f}_puzzle_window.jpg').convert('RGB'))[4:-4, 4:-4]
     rgba = clean_cut(a, pockets=False)

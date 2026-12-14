@@ -8,7 +8,7 @@ import * as D from './data.js';
 import { generateMap, MAP_SIZES, SIZE_NAMES, TOWN_FOOT, MINE_FOOT, SCENERY } from './map.js';
 
 const STORE = 'ashen-oath-maps-v1';
-const GROUNDS_TOP = [[6, 'Ash'], [0, 'Frozen'], [1, 'Scrap'], [2, 'Shale'], [3, 'Glass'], [7, 'Rust'], [8, 'Thorn'], [9, 'Silver'], [11, 'Void']];
+const GROUNDS_TOP = [[6, 'Ash'], [0, 'Frozen'], [1, 'Scrap'], [2, 'Shale'], [3, 'Glass'], [7, 'Rust'], [8, 'Thorn'], [9, 'Silver'], [15, 'Ossuary'], [11, 'Void']];
 const GROUNDS_UNDER = [[12, 'Undervoid'], [14, 'Ashen Deep'], [11, 'Void']];
 const OBST = [['mtn', 'Mountains', 0], ['forest', 'Forest', 4], ['rocks', 'Rocks', 1], ['crag', 'Crags', 3], ['pool', 'Pool', null]];
 const LINE_TOOLS = [['road', 'Road'], ['river', 'River'], ['erase', 'Erase']];

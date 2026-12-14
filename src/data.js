@@ -37,9 +37,10 @@ export const TERRAIN = [
   { name: 'The Undervoid', cost: 100, pass: true, base: '#2a2733' },    // 12: the floor of the dimension beneath the map
   { name: 'Void-stone', cost: Infinity, pass: false, base: '#141019' }, // 13: crystal mass between the Undervoid's paths (ground under its walls)
   { name: 'Ashen Deep', cost: 125, pass: true, base: '#3a3940' },       // 14: ash-strewn Undervoid floor
+  { name: 'Ossuary Wastes', cost: 100, pass: true, base: '#cfc6b2' },   // 15: Gravehorn homeland, bone dust
 ];
 // Painted ground texture per terrain type (assets/terrain/*.webp), one per faction homeland; pools sit on shale.
-export const TERRAIN_TEX = ['ground_scrub', 'ground_broken', 'ground_marsh', 'ground_bone', 'ground_rock', 'ground_marsh', 'ground_ash', 'ground_dust', 'ground_thorn', 'ground_silver', 'ground_brood', 'ground_void', 'ground_under', 'ground_underwall', 'ground_under2'];
+export const TERRAIN_TEX = ['ground_scrub', 'ground_broken', 'ground_marsh', 'ground_bone', 'ground_rock', 'ground_marsh', 'ground_ash', 'ground_dust', 'ground_thorn', 'ground_silver', 'ground_brood', 'ground_void', 'ground_under', 'ground_underwall', 'ground_under2', 'ground_grave'];
 
 export const ROAD_COST = 65;
 export const DAY_MP = 1500;
@@ -68,6 +69,8 @@ export const ABILITIES = {
   lifeDrain: 'Heals itself for half the damage it deals',
   petrify: 'Its gaze may turn the target partly to stone: -3 speed and -3 defence for 2 rounds',
   brawler: 'Shoots and fights in melee without penalty',
+  feast: 'Heals 20% of the damage it deals whenever it kills (the Feast)',
+  fearless: 'Morale never drops below 0',
 };
 
 // Frame animations for the Raptors (shared by both versions for now): idle = first fly frame.
@@ -218,6 +221,17 @@ const NF_UNITS = [
     'Silver battle tanks engraved with sacred script, firing bolts of psychic fire.', 'Sanctified tanks with twin psychic cannons wrapped in blue coils.'],
   ['colossus', 'silver', 5, 'Warden Colossus', 'Sanctum Colossus', [340, 24, 24, 30, 44, 5, 0], [390, 28, 28, 34, 50, 6, 0], { auramite: 5200, psycrystal: 1 }, { auramite: 6600, psycrystal: 2 }, 1, ['shieldwall'], ['shieldwall', 'doubleStrike'], true, 1.5,
     'A towering armoured war-machine with a knight sealed in its chest and a glowing blue sword.', 'A gilded colossus with a halo crest and a greatsword. It strikes twice and answers every blow.'],
+  // ---- The Gravehorn Knights ----
+  ['squire', 'grave', 1, 'Hungering Squires', 'Gravehorn Squires', [10, 5, 4, 1, 3, 5, 0], [12, 6, 5, 2, 4, 5, 0], { auramite: 90 }, { auramite: 120 }, 10, ['feast'], ['feast'], false, 1.3,
+    'Huge squires in battered bone-white armour with cleavers and skull shields. The daemons in their plate feed on every kill.', 'Squires in silver-trimmed plate with roaring chain-swords and horned shields, healed by the slain.'],
+  ['daemongun', 'grave', 2, 'Hexfire Gunners', 'Daemonfire Gunners', [24, 8, 6, 3, 5, 4, 10], [27, 9, 7, 4, 7, 5, 12], { auramite: 320 }, { auramite: 420 }, 7, [], [], false, 1.3,
+    'Knights carrying rotary guns whose muzzles are snarling daemon heads that spit green-gold fire.', 'Chained knights with daemon-headed guns that roar a stream of daemon-fire.'],
+  ['hellsteed', 'grave', 3, 'Hellsteed Knights', 'Gravehorn Cavaliers', [56, 14, 11, 8, 13, 7, 0], [64, 17, 13, 9, 14, 8, 0], { auramite: 850 }, { auramite: 1100 }, 4, ['fearless'], ['fearless', 'feast'], true, 1.45,
+    'Lancers on armoured daemon steeds with burning hooves. They fear nothing.', 'Axe-wielding cavaliers on horned daemon steeds with blazing manes, fearless and always hungry.'],
+  ['hexengine', 'grave', 4, 'Hexbound Engines', 'Ravening Engines', [110, 15, 13, 12, 20, 4, 8], [128, 17, 15, 14, 24, 4, 10], { auramite: 1800, blackstone: 1 }, { auramite: 2300, blackstone: 2 }, 2, ['brawler'], ['brawler'], true, 1.5,
+    'Six-legged engines of bone and iron with a daemon bound inside and a cannon on the back. Up close the daemon bites.', 'Eight-legged engines with twin daemon-fire cannons, as deadly in melee as at range.'],
+  ['archfiend', 'grave', 5, 'Gravehorn Champions', 'Horned Archfiends', [260, 22, 18, 28, 40, 6, 0], [300, 26, 21, 32, 46, 7, 0], { auramite: 5200, wraithbone: 1 }, { auramite: 6600, wraithbone: 2 }, 1, ['flyer', 'lifeDrain'], ['flyer', 'lifeDrain', 'doubleStrike'], true, 1.55,
+    'A towering winged knight split open by the daemon inside, with a burning greatsword. It drinks the life it takes.', 'A horned archfiend with bone wings and a great black axe. It strikes twice and drinks the life it takes.'],
 ];
 for (const u of NF_UNITS) NEW_UNITS.push(u);
 for (const [id, faction, tier, name, uname, st, ust, cost, ucost, growth, ab, uab, big, scale, desc, udesc] of NEW_UNITS) {
@@ -431,6 +445,17 @@ export const FACTIONS = {
     lore: 'A secret brotherhood of silver-armoured psychic knights on a dead grey moon, sworn to hunt and banish daemons.',
     style: 'Few, expensive and very strong. Psychic knights, teleporting paladins, psyfire tanks and a giant armoured colossus.',
   },
+  grave: {
+    name: 'The Gravehorn Knights', adj: 'Gravehorn',
+    units: ['squire', 'daemongun', 'hellsteed', 'hexengine', 'archfiend'],
+    rares: ['wraithbone', 'blackstone'],
+    dwell: ["Squires' Refectory", 'Hexgun Range', 'Hellsteed Pens', 'Binding Pit', "Archfiend's Cell"],
+    dwellU: ['Hall of the Hungering', 'Daemonfire Gallery', 'Gravehorn Stables', 'Binding Forge', 'Sanctum of the Archfiend'],
+    heroes: ['Lord-Penitent Vorhal Ashkarn', 'Hexer Myrrine Sable'],
+    townNames: ['Gravehorn', 'The Feasting Keep', "Saint Vorhal's Fall"],
+    lore: 'They were daemon hunters once. To win, they chained the daemons they caught into their own armour, and the daemons whispered back. Now the armour has horns, the helms have teeth, and the knights are always hungry.',
+    style: 'Hard-hitting and hungry. Squires and cavaliers heal by feeding on the slain, fearless daemon steeds, daemon-fire guns, bound daemon engines and a winged champion who has let the daemon out.',
+  },
   brood: {
     name: 'The Fourfold Covenant', adj: 'Covenant',
     units: ['covminer', 'hybrid', 'broodstalker', 'quake', 'behemoth'],
@@ -454,6 +479,10 @@ export const HERO_DEFS = {
     bio: 'Aurelian has faced four daemon princes and banished every one. He does not speak of it. His brothers say he has not smiled in a hundred years, but that he hums the battle hymns under his breath.' },
   'Seer-Brother Cassian Morn': { cls: 'magic', look: 'cassian', spec: { type: 'spell', spell: 'banish' }, skill: 'air', spell: 'arc',
     bio: 'Cassian sees the warp the way others see the weather. His brothers trust his visions completely, and take care never to ask what he sees about them.' },
+  'Lord-Penitent Vorhal Ashkarn': { cls: 'might', look: 'vorhal', spec: { type: 'unit', unit: 'hellsteed' }, skill: 'offense', spell: 'fury',
+    bio: 'Vorhal was the order\'s greatest hunter. He bound the first daemon into his own armour, and every brother followed him down. He still prays before every battle. Nobody asks to whom.' },
+  'Hexer Myrrine Sable': { cls: 'magic', look: 'myrrine', spec: { type: 'spell', spell: 'curse' }, skill: 'fire', spell: 'curse',
+    bio: 'Myrrine keeps the chains. Every daemon the order binds passes through her hands first, and she knows each one by its name. Some nights the knights hear her talking to them, and some nights they hear them answer.' },
   'Primus Dagon Kell': { cls: 'might', look: 'dagon', spec: { type: 'unit', unit: 'hybrid' }, skill: 'leadership', spell: 'fury',
     bio: 'Dagon was born in the deep shafts and has never seen the sun clearly. He plans the uprising like a mining operation: every tunnel mapped, every charge placed, every guard counted.' },
   'The Pale Magus Ysolde Vane': { cls: 'magic', look: 'ysolde', spec: { type: 'spell', spell: 'mindwipe' }, skill: 'water', spell: 'mindwipe',
@@ -570,6 +599,7 @@ export const SKILLS = {
   abyss: { name: 'Abyss Lore', faction: 'palefang', v: [1, 2, 3], desc: v => `Movement aboard a vessel +${v * 25}% and +${v} luck in the Void and the Undervoid.` },
   pain: { name: 'Pain Tithe', faction: 'thorn', v: [1, 2, 3], desc: v => `Each enemy stack destroyed raises your army's morale by 1, up to +${v}.` },
   seals: { name: 'Purity Seals', faction: 'silver', v: [1, 2, 3], desc: v => `Your troops ignore ${['curses', 'curses and slows', 'every hostile rite'][v - 1]}.` },
+  daemonbinding: { name: 'Daemonbinding', faction: 'grave', v: [1, 2, 3], desc: v => `Every stack that has killed an enemy this battle fights with +${v} attack.` },
   infiltration: { name: 'Infiltration', faction: 'brood', v: [1, 2, 3], desc: v => `Cult agents weaken the enemy: their first ${v} stack${v > 1 ? 's' : ''} start the battle at -2 defence.` },
 };
 // the commander's own faction (from the factions' commander lists)
@@ -592,9 +622,9 @@ export function skillValue(h, id) {
 // war machines: the unit each one is, and the two each faction's Forge sells
 export const MACHINES = { bombard: 'wm_bombard', earthshaker: 'wm_earthshaker', medicae: 'wm_medicae', hauler: 'wm_hauler' };
 export const FORGE_SELLS = { concord: ['bombard', 'medicae'], hollow: ['earthshaker', 'hauler'], rustbound: ['hauler', 'medicae'], scrapjaw: ['bombard', 'hauler'],
-  deathless: ['earthshaker', 'medicae'], palefang: ['bombard', 'hauler'], thorn: ['bombard', 'medicae'], silver: ['earthshaker', 'medicae'], brood: ['hauler', 'bombard'] };
+  deathless: ['earthshaker', 'medicae'], palefang: ['bombard', 'hauler'], thorn: ['bombard', 'medicae'], silver: ['earthshaker', 'medicae'], grave: ['bombard', 'hauler'], brood: ['hauler', 'bombard'] };
 export const FORGE_NAMES = { concord: 'Rune Forge', hollow: 'Hellforge Foundry', rustbound: 'Scrap Smelter', scrapjaw: 'Mek Shack', deathless: 'Reconstruction Vault',
-  palefang: 'Harpoon Foundry', thorn: "Bladesmith's Spire", silver: "Artificer's Chapel", brood: 'Cult Machine Shop' };
+  palefang: 'Harpoon Foundry', thorn: "Bladesmith's Spire", silver: "Artificer's Chapel", grave: 'Bloodforge', brood: 'Cult Machine Shop' };
 // the Grail monument each faction raises when the Ashen Heart is brought home
 export const GRAILS = {
   concord: { name: 'Beacon of the Undying Throne', desc: 'Every battle your armies fight begins with an orbital lance striking the strongest enemy stack.' },
@@ -605,6 +635,7 @@ export const GRAILS = {
   palefang: { name: 'Abyssal Lighthouse', desc: 'Your vessels sail twice as far each day.' },
   thorn: { name: 'Gallery of Exquisite Suffering', desc: 'Every enemy army you fight suffers -2 morale.' },
   silver: { name: 'Aegis of the Untouched', desc: 'Enemy rites cost twice as much mana in battle against your armies.' },
+  grave: { name: 'The Feasting Throne', desc: 'Every creature in your armies heals 20% of the damage it deals whenever it kills.' },
   brood: { name: 'Star-Child Beacon', desc: 'Each week the cult steals a part of the growth of every enemy town and adds it to this one.' },
 };
 export const GRAIL_INCOME = 5000;

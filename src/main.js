@@ -107,7 +107,7 @@ async function loadAssets() {
   const eager = Object.keys(manifest).filter(n => !LAZY(n));
   await Promise.all([...eager.map(want).filter(Boolean), ...D.RES.map(r => loadImage(`assets/sprites/icon_${r}.png`).then(im => { cache['icon_' + r] = im; }))]);
   const ground = await loadImage('assets/ground.png');
-  const texNames = [...new Set([...D.TERRAIN_TEX, ...['snow', 'scrap', 'shale', 'glass', 'ash', 'rust', 'thorn', 'silver', 'brood'].map(b => 'road_' + b)])];
+  const texNames = [...new Set([...D.TERRAIN_TEX, ...['snow', 'scrap', 'shale', 'glass', 'ash', 'rust', 'thorn', 'silver', 'brood', 'grave'].map(b => 'road_' + b)])];
   const tex = {};
   await Promise.all(texNames.map(async n => { tex[n] = await loadImage(`assets/terrain/${n}.webp`); }));
   let riverStrip = null;
@@ -117,7 +117,7 @@ async function loadAssets() {
   }
   // one river strip per biome, doubled so any start row has a full slice below it
   const riverStrips = {};
-  for (const [k, n] of ['snow', 'scrap', 'shale', 'glass', 'ash', 'rust', 'thorn', 'silver', 'brood'].map(b => [b, 'river_' + b])) {
+  for (const [k, n] of ['snow', 'scrap', 'shale', 'glass', 'ash', 'rust', 'thorn', 'silver', 'brood', 'grave'].map(b => [b, 'river_' + b])) {
     const im = spr[n]; if (!im) continue;
     const c = document.createElement('canvas'); c.width = im.width; c.height = im.height * 2;
     const cg = c.getContext('2d'); cg.drawImage(im, 0, 0); cg.drawImage(im, 0, im.height); riverStrips[k] = c;
@@ -990,7 +990,7 @@ const statIcon = k => canvasURL('st:' + k, 40, 40, g => {
   if (k === 'grow') { g.fillStyle = gold; g.font = 'bold 30px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('#', 20, 21); g.strokeText('#', 20, 21); }
   if (k === 'know') { poly([[4, 10], [20, 6], [20, 34], [4, 37]], '#7a3a2a'); poly([[36, 10], [20, 6], [20, 34], [36, 37]], '#8a4a32'); poly([[7, 12], [18, 9], [18, 31], [7, 34]], '#efe4c8'); poly([[33, 12], [22, 9], [22, 31], [33, 34]], '#efe4c8'); }
 });
-const TOWN_SPRITE = { concord: true, hollow: true, rustbound: true, scrapjaw: true, deathless: true, palefang: true, thorn: true, silver: true, brood: true };
+const TOWN_SPRITE = { concord: true, hollow: true, rustbound: true, scrapjaw: true, deathless: true, palefang: true, thorn: true, silver: true, brood: true, grave: true };
 const townThumb = t => (TOWN_SPRITE[t.faction] ? `assets/sprites/town_${t.faction}.png`
   : canvasURL('tt:' + t.faction, 120, 100, g => A.drawTown(g, 60, 58, 42, t.faction, '#8d8478', 0)));
 const selTown = () => (G.s && ui.selTownId != null ? G.s.objects[ui.selTownId] : null);
@@ -1133,7 +1133,7 @@ async function openExchange(a, b) {
 
 // ---------------- town screen (HoMM-style panorama) ----------------
 const townArt = {};
-const TOWN_ART_FACTIONS = ['concord', 'hollow', 'rustbound', 'scrapjaw', 'deathless', 'palefang', 'thorn', 'silver', 'brood'];
+const TOWN_ART_FACTIONS = ['concord', 'hollow', 'rustbound', 'scrapjaw', 'deathless', 'palefang', 'thorn', 'silver', 'brood', 'grave'];
 // Picture of one building for cards and windows: cut from the loaded town art (buildings live in an atlas).
 const townArtLoaded = {}, bpicCache = {};
 function buildingPic(faction, id) {
@@ -2116,7 +2116,7 @@ async function boot(data) {
 const hot = window.claude?.hot;
 hot?.snapshot?.(() => ({ save: G.s && !G.s.over ? JSON.stringify(G.s) : null }));
 if (hot?.ready) hot.ready(boot); else boot(hot?.data ?? {});
-window.__game = { G, Gm, ui }; window.__updateSide = () => updateSide();
+window.__game = { G, Gm, ui, openTown }; window.__updateSide = () => updateSide();
 
 // audio starts on the first click or key press (browser rule); every button clicks
 applyVolumes();

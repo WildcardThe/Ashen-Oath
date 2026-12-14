@@ -13,6 +13,7 @@ const STYLE = {
   covminer: { ranged: 'las', melee: 'blunt' }, hybrid: { melee: 'slash' }, broodstalker: { melee: 'claw' }, quake: { ranged: 'cannon', melee: 'smash' }, behemoth: { melee: 'smash' },
   corsair: { ranged: 'las', melee: 'slash' }, fury: { melee: 'slash' }, skyreaver: { melee: 'slash' }, skiff: { ranged: 'las', melee: 'smash' }, painengine: { melee: 'claw' },
   initiate: { melee: 'slash' }, purger: { ranged: 'bullet', melee: 'blunt' }, paladin: { melee: 'smash' }, psyfire: { ranged: 'las', melee: 'smash' }, colossus: { melee: 'slash' },
+  squire: { melee: 'slash' }, daemongun: { ranged: 'bullet', melee: 'blunt' }, hellsteed: { melee: 'slash' }, hexengine: { ranged: 'cannon', melee: 'bite' }, archfiend: { melee: 'slash' },
   husk: { melee: 'claw' }, dwarrior: { ranged: 'las', melee: 'blunt' }, scarab: { melee: 'bite' }, ark: { ranged: 'las', melee: 'smash' }, shard: { melee: 'smash' },
 };
 export function styleOf(type, ranged) {

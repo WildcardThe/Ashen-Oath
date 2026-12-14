@@ -16,7 +16,10 @@ from scipy import ndimage
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, 'assets', 'source', 'siege')
 OUT = os.path.join(ROOT, 'assets', 'siege')
-FACTIONS = ['concord', 'hollow', 'rustbound', 'scrapjaw', 'deathless', 'palefang', 'thorn', 'silver', 'brood']
+FACTIONS = ['concord', 'hollow', 'rustbound', 'scrapjaw', 'deathless', 'palefang', 'thorn', 'silver', 'brood', 'grave']
+# factions delivered with only the wall strip, keep and cannon: towers use the keep pictures, the pieces the strip
+# replaces (walls, gates, moat) are copied from another faction's atlas
+BORROW = {'grave': ('silver', {'tower': 'keep', 'tower_x': 'keep_x'})}
 BLOCKS = ['wall', 'wall_d', 'wall_x', 'gate', 'gate_d', 'gate_x', 'tower', 'tower_x', 'keep', 'keep_x', 'moat']
 RW, RH, ABOVE = 600, 1000, 700      # rectified width, top-face length, room kept above the far edge
 
@@ -79,7 +82,7 @@ def _grid(cols, rows, ys=None):
 K = 1.72
 def _row(xs, y0, y1, ox=0, oy=0): return [(int((a - ox) * K), int((y0 - oy) * K), int((b - ox) * K), int((y1 - oy) * K)) for a, b in xs]
 FIRE = {
-    'concord': _grid(5, 2), 'deathless': _grid(5, 2), 'thorn': _grid(5, 2), 'silver': _grid(5, 2), 'brood': _grid(5, 2),
+    'concord': _grid(5, 2), 'deathless': _grid(5, 2), 'thorn': _grid(5, 2), 'silver': _grid(5, 2), 'brood': _grid(5, 2), 'grave': _grid(5, 2),
     'hollow': _grid(5, 2),
     'rustbound': _row([(20, 185), (205, 370), (375, 600), (590, 800)], 40, 180) + _row([(15, 185), (185, 340), (335, 490), (490, 640), (640, 795)], 205, 425),
     'scrapjaw': _row([(15, 165), (170, 325), (335, 535), (540, 795)], 0, 195) + _row([(10, 165), (165, 320), (320, 475), (475, 630), (630, 795)], 215, 435),
@@ -159,7 +162,17 @@ def piece_image(fac, piece):
 
 
 def pack(fac):
-    items = {p: piece_image(fac, p) for p in BLOCKS}
+    if fac in BORROW:
+        donor, alias = BORROW[fac]
+        dm = json.load(open(os.path.join(OUT, 'meta.json')))[donor]; dim = Image.open(os.path.join(OUT, f'{donor}.webp')).convert('RGBA')
+        items = {}
+        for p in BLOCKS:
+            src = alias.get(p, p)
+            if os.path.exists(os.path.join(OUT, f'_rect_{fac}_{src}.png')): items[p] = piece_image(fac, src)
+            else:
+                P = dm['pieces'][p]; x, y, w, h = P['r']
+                items[p] = (dim.crop((x, y, x + w, y + h)), {k: P[k] for k in ('u0', 'u1', 'v0')})
+    else: items = {p: piece_image(fac, p) for p in BLOCKS}
     still, frames = cannon(fac)
     still.thumbnail((360, 360), Image.LANCZOS)
     fw = 300; frames = [f.resize((fw, int(f.height * fw / f.width)), Image.LANCZOS) for f in frames]
@@ -187,6 +200,7 @@ if __name__ == '__main__':
     for fac in only:
         for piece in BLOCKS:
             if '--pack' in sys.argv: break
+            if not os.path.exists(os.path.join(SRC, f'{fac}_{piece}.jpg')) and fac in BORROW: continue
             r = rectify(os.path.join(SRC, f'{fac}_{piece}.jpg'))
             Image.fromarray(r, 'RGBA').save(os.path.join(OUT, f'_rect_{fac}_{piece}.png'))
         print(fac, 'rectified')

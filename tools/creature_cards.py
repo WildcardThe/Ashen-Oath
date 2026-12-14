@@ -10,9 +10,14 @@ from hollow_cut import cut
 
 H = 520
 ims = []
+# cards whose source picture is not on this machine are kept from the current sheet
+old = json.load(open('assets/ui/cards.json')) if os.path.exists('assets/ui/cards.json') else {}
+oldsheet = Image.open('assets/ui/cards.webp').convert('RGBA') if old else None
 for uid, (fac, pre, _, _) in UNITS.items():
     p = os.path.join(SRC, fac, pre + '.jpg')
-    if not os.path.exists(p): continue
+    if not os.path.exists(p):
+        if uid in old: x0, y0, w0, h0 = old[uid]; ims.append((uid, oldsheet.crop((x0, y0, x0 + w0, y0 + h0))))
+        continue
     rgba, _ = cut(np.asarray(Image.open(p).convert('RGB')), island=False)
     im = Image.fromarray(rgba, 'RGBA'); bb = im.getchannel('A').point(lambda v: 255 if v > 20 else 0).getbbox()
     if not bb: continue
