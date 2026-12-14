@@ -54,9 +54,13 @@ PICKS = {
     'cassian': {'avatar': ('-', 0), 'map': ('-', 2), 'mapstill': ('-', 0), 'battle': ('-', 0), 'idle': ('-', (7, 3)), 'cast': ('-', 5)},
     'dagon': {'avatar': ('-', 0), 'map': ('-', 5), 'mapstill': ('-', 0), 'battle': ('-', 0), 'idle': ('-', 5), 'cast': ('-', 5)},
     'ysolde': {'avatar': ('-', 0), 'map': ('-', 5), 'mapstill': ('-', 0), 'battle': ('-', 0), 'idle': ('-', (7, 3)), 'cast': ('-', 5)},
+    # Gravehorn Knights
+    'vorhal': {'avatar': ('-', 0), 'map': ('-', 5), 'mapstill': ('-', 0), 'battle': ('-', 0), 'idle': ('-', 3), 'cast': ('-', 5)},
+    'myrrine': {'avatar': ('-', 0), 'map': ('-', 5), 'mapstill': ('-', 0), 'battle': ('-', 0), 'idle': ('-', (7, 3)), 'cast': ('-', 5)},
 }
 DROP = {('maela', 'map'): {0}}   # frames drawn without the banner
-GREY = {'aurelian', 'cassian', 'dagon', 'halveth', 'ysolde', 'hrodmar', 'skaldi', 'ylva', 'vosk', 'maela', 'velaun', 'abaddor', 'orumesh'}   # grey armour, white fur and pale skin on grey sheets: no shadow guessing
+GREY = {'vorhal', 'myrrine', 'aurelian', 'cassian', 'dagon', 'halveth', 'ysolde', 'hrodmar', 'skaldi', 'ylva', 'vosk', 'maela', 'velaun', 'abaddor', 'orumesh'}   # grey armour, white fur and pale skin on grey sheets: no shadow guessing
+SHADOWED = {('vorhal', 'map'), ('myrrine', 'map')}   # pale riders, but their mounts cast a grey shadow that must go
 FIXED_CELLS = {('dagon', 'idle'), ('dagon', 'cast'), ('halveth', 'idle'), ('halveth', 'cast'), ('ysolde', 'idle'), ('ysolde', 'cast'), ('vosk', 'map'), ('maela', 'map'), ('vosk', 'cast'), ('maela', 'cast'), ('ahzrel', 'idle'), ('vharkul', 'map'), ('ylva', 'map'), ('hrodmar', 'map')}
 NO_MASK = {'velaun'}   # white hull: the painted pennant is too small to separate, the game adds its own
 ROWS = {cid: {p: r for p, (_, r) in parts.items()} for cid, parts in PICKS.items()}
@@ -123,7 +127,7 @@ if __name__ == '__main__':
             if (cid, part) in FIXED_CELLS:   # thin staffs survive only the equal-cell cutter
                 from faction_units import fixed_grid_frames
                 fr = fixed_grid_frames(os.path.join(SRC, f'{cid}_{part}.jpg'), cols, rows, noshadow=True)
-            else: fr = grid_frames(os.path.join(SRC, f'{cid}_{part}.jpg'), cols, rows, even=True, grey_figure=cid in GREY)
+            else: fr = grid_frames(os.path.join(SRC, f'{cid}_{part}.jpg'), cols, rows, even=True, grey_figure=cid in GREY and (cid, part) not in SHADOWED)
             if (cid, part) in DROP: fr = [f for i, f in enumerate(fr) if i not in DROP[(cid, part)]]
             strip(fr, f'cmd_{cid}_{part}', h, man, mask and cid not in NO_MASK)
         print(cid, {p: man[f'cmd_{cid}_{p}']['n'] for p in ('map', 'idle', 'cast')})

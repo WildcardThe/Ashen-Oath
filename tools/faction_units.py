@@ -42,11 +42,12 @@ for _t, _id in enumerate(['thrall', 'fangreaver', 'harpooner', 'striker', 'drown
         UNITS[_id + _sfx] = ('palefang', _pre, 'shoot' if _r else 'attack', 9 if _r else 13)
 for _fac, _ids, _rng in (('brood', ['covminer', 'hybrid', 'broodstalker', 'quake', 'behemoth'], (1, 4)),
                          ('thorn', ['corsair', 'fury', 'skyreaver', 'skiff', 'painengine'], (1, 4)),
-                         ('silver', ['initiate', 'purger', 'paladin', 'psyfire', 'colossus'], (2, 4))):
+                         ('silver', ['initiate', 'purger', 'paladin', 'psyfire', 'colossus'], (2, 4)),
+                         ('grave', ['squire', 'daemongun', 'hellsteed', 'hexengine', 'archfiend'], (2, 4))):
     for _t, _id in enumerate(_ids, 1):
         for _sfx, _pre in (('', f'u{_t}'), ('_u', f'u{_t}u')):
             UNITS[_id + _sfx] = (_fac, _pre, 'shoot' if _t in _rng else 'attack', 9 if _t in _rng else 13)
-AUTO = {'concord_snow', 'hollow_forge', 'palefang', 'brood', 'thorn', 'silver'}
+AUTO = {'concord_snow', 'hollow_forge', 'palefang', 'brood', 'thorn', 'silver', 'grave'}
 # sheet layouts read by eye (rows; figures per row; 'fixed' = equal cells, keeps flames that cross cells)
 GRIDS = {
     ('levy_u', 'shoot'): {'nrows': 5, 'cols': [6, 5, 5, 5, 5]}, ('warden_u', 'move'): {'nrows': 4},
@@ -63,13 +64,20 @@ GRIDS = {
     ('initiate_u', 'move'): {'nrows': 4, 'cols': [5, 5, 5, 7]}, ('initiate_u', 'attack'): {'nrows': 4},
     ('purger', 'move'): {'nrows': 3, 'cols': 7}, ('paladin', 'attack'): {'nrows': 4}, ('paladin_u', 'move'): {'nrows': 4},
     ('striker', 'move'): {'fixed': True}, ('striker_u', 'move'): {'fixed': True},
+    ('squire', 'move'): {'nrows': 4, 'cols': [5, 5, 5, 7]}, ('squire_u', 'move'): {'nrows': 4}, ('squire_u', 'attack'): {'nrows': 5},
+    ('daemongun', 'move'): {'nrows': 4}, ('daemongun_u', 'move'): {'fixed': True, 'rows': 4, 'edgetrim': True},
+    ('daemongun', 'shoot'): {'fixed': True}, ('daemongun_u', 'shoot'): {'nrows': 5},
+    ('hellsteed', 'attack'): {'fixed': True}, ('hellsteed_u', 'move'): {'nrows': 4}, ('hellsteed_u', 'attack'): {'fixed': True, 'edgetrim': True},
+    ('hexengine', 'shoot'): {'fixed': True}, ('hexengine_u', 'shoot'): {'fixed': True},
+    ('archfiend', 'attack'): {'fixed': True}, ('archfiend_u', 'attack'): {'fixed': True},
 }
 # units that shoot and also have their own melee sheet (u<t>_attack.jpg)
 DUAL = {'turncoat', 'turncoat_u', 'desecrator', 'desecrator_u'}
 # sheets that need help: rows found by even split, or a sheet with only 4 rows
 SHEET_OPTS = {('blastgob_u', 'move'): {'nrows': 4}, ('blastgob_u', 'shoot'): {'nrows': 4},
               ('junkgod_u', 'move'): {'nrows': 4}, ('scarab_u', 'move'): {'nrows': 4},
-              ('shard', 'attack'): {'lines': True, 'fixed': True, 'inset': 3}, ('colossus_u', 'attack'): {'lines': True, 'fixed': True, 'inset': 3}, ('rokkit', 'move'): {'fixed': True}}
+              ('shard', 'attack'): {'lines': True, 'fixed': True, 'inset': 3}, ('colossus_u', 'attack'): {'lines': True, 'fixed': True, 'inset': 3}, ('rokkit', 'move'): {'fixed': True},
+              ('hellsteed', 'move'): {'lines': True, 'fixed': True, 'rows': 4, 'inset': 3}}
 
 
 def erase_grid_lines(path):
@@ -98,7 +106,7 @@ FIRE = {'ark': 9, 'ark_u': 9}   # the arks glow while charging: the beam itself 
 GROUND_STRIP = {('rokkit', 'move')}    # painted ground line under each frame
 
 
-def fixed_grid_frames(path, cols=5, rows=5, inset=2, noshadow=False, boxes=None):
+def fixed_grid_frames(path, cols=5, rows=5, inset=2, noshadow=False, boxes=None, edgetrim=False):
     """cut a sheet into exactly cols x rows equal cells; inside each cell keep the figure and every
     sizeable piece near it (muzzle flashes, beams and sparks painted apart from the body)"""
     from scipy import ndimage
@@ -131,6 +139,12 @@ def fixed_grid_frames(path, cols=5, rows=5, inset=2, noshadow=False, boxes=None)
             md = ndimage.mean(dd, lf, range(1, m + 1)); ms = ndimage.mean(ss, lf, range(1, m + 1))
             # pale flat patches (uneven background, vignette corners) are only faintly different: drop them
             f &= np.isin(lab, [i + 1 for i, v in enumerate(sz) if v > sz.max() * 0.04 and not (md[i] < 38 and ms[i] < 16)])
+            if edgetrim:   # feet and blades of the next / previous row poking over the cell edge: drop pieces that sit at the edge
+                main = int(np.argmax(sz)) + 1; hh = f.shape[0]
+                for i in range(1, m + 1):
+                    if i == main: continue
+                    ys = np.nonzero((lab == i).any(1))[0]
+                    if len(ys) and (ys.max() < hh * 0.3 and ys.min() <= 4 or ys.min() > hh * 0.7 and ys.max() >= hh - 5): f &= lab != i
             al = ndimage.gaussian_filter(f.astype(np.float32), 0.7); al = np.where(al < 0.08, 0, al)
             cc = a[Y0:Y1, X0:X1]; b = bg[Y0:Y1, X0:X1]
             rgb = np.where((al > 0.9)[..., None], cc, np.clip(b + (cc - b) / np.maximum(al, 0.3)[..., None], 0, 255))
@@ -242,8 +256,8 @@ def main():
             if o.get('lines'): src = erase_grid_lines(src)
             if fac in AUTO and not o: o = GRIDS.get((uid, kind), {})
             if fac == 'brood' and not o: o = {'fixed': True}   # pale hybrid skin and grey gear: equal cells, no shadow guessing
-            grey = fac in ('concord_snow', 'palefang', 'silver') or (uid in ('fury', 'fury_u') and kind == 'move') or (uid, kind) in (('fury', 'attack'), ('fury_u', 'attack')) or fac == 'brood'   # grey armour, snow camouflage and white wolves on a grey sheet: no shadow guessing
-            if o.get('fixed') or o.get('boxes'): fr = fixed_grid_frames(src, 5, o.get('rows', 5), inset=o.get('inset', 2), noshadow=grey, boxes=o.get('boxes'))
+            grey = (fac in ('concord_snow', 'palefang', 'silver') or fac == 'grave' and 'hexengine' not in uid) or (uid in ('fury', 'fury_u') and kind == 'move') or (uid, kind) in (('fury', 'attack'), ('fury_u', 'attack')) or fac == 'brood'   # grey armour, snow camouflage and white wolves on a grey sheet: no shadow guessing
+            if o.get('fixed') or o.get('boxes'): fr = fixed_grid_frames(src, 5, o.get('rows', 5), inset=o.get('inset', 2), noshadow=grey, boxes=o.get('boxes'), edgetrim=o.get('edgetrim', False))
             else: fr = grid_frames(src, o.get('cols', 5), o.get('nrows', 5), even=o.get('even', False), grey_figure=grey)
             if (uid, kind) in GROUND_STRIP: fr = [drop_ground(f) for f in fr]
             counts[kind] = len(fr)
