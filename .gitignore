@@ -14,3 +14,4 @@ android/ANDROID_SIGNING_KEY.txt
 android/www/
 android/node_modules/
 android/android/
+assets/source/

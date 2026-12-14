@@ -10,7 +10,7 @@ from terrain_pack import cut_piece
 from faction_town import glow_layer
 SRC = 'assets/source/structures2'; OUT = 'assets/sprites'; MAN = 'assets/sprites.json'
 man = json.load(open(MAN))
-for k in [k for k in man if k.startswith('st_')]: del man[k]
+for k in [k for k in man if k.startswith('st_') and not man[k].get('atlas', '').startswith('atlas_bio_')]: del man[k]   # biome_add.py keeps its own pages
 for f in glob.glob(f'{OUT}/atlas_st_*.webp'): os.remove(f)
 ims = []
 for f in sorted(glob.glob(f'{SRC}/*.jpg')):

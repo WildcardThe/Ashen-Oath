@@ -20231,5 +20231,1130 @@
   "kind": "site",
   "w": 360,
   "h": 280
+ },
+ "st_rally_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 454,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 0,
+  "y": 0
+ },
+ "st_watchtower_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 379,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 282,
+  "y": 0
+ },
+ "st_watchtower_grave_glow": {
+  "kind": "glow",
+  "w": 280,
+  "h": 379,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 564,
+  "y": 0
+ },
+ "st_choir_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 357,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 846,
+  "y": 0
+ },
+ "st_choir_grave_glow": {
+  "kind": "glow",
+  "w": 280,
+  "h": 357,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 1128,
+  "y": 0
+ },
+ "st_watcheye_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 352,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 1410,
+  "y": 0
+ },
+ "st_watcheye_grave_glow": {
+  "kind": "glow",
+  "w": 280,
+  "h": 352,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 1692,
+  "y": 0
+ },
+ "st_rookery_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 347,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 1974,
+  "y": 0
+ },
+ "st_rookery_grave_glow": {
+  "kind": "glow",
+  "w": 280,
+  "h": 347,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 2256,
+  "y": 0
+ },
+ "st_shrine_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 339,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 2538,
+  "y": 0
+ },
+ "st_obelisk_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 338,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 2820,
+  "y": 0
+ },
+ "st_revelation_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 325,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 3102,
+  "y": 0
+ },
+ "st_revelation_grave_glow": {
+  "kind": "glow",
+  "w": 280,
+  "h": 325,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 3384,
+  "y": 0
+ },
+ "st_votive_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 301,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 3666,
+  "y": 0
+ },
+ "st_votive_grave_glow": {
+  "kind": "glow",
+  "w": 280,
+  "h": 301,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 0,
+  "y": 456
+ },
+ "st_keystation_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 287,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 282,
+  "y": 456
+ },
+ "st_keystation_grave_glow": {
+  "kind": "glow",
+  "w": 280,
+  "h": 287,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 564,
+  "y": 456
+ },
+ "st_confessor_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 286,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 846,
+  "y": 456
+ },
+ "st_confessor_grave_glow": {
+  "kind": "glow",
+  "w": 280,
+  "h": 286,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 1128,
+  "y": 456
+ },
+ "st_academy_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 284,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 1410,
+  "y": 456
+ },
+ "st_monolith_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 283,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 1692,
+  "y": 456
+ },
+ "st_sanctuary_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 283,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 1974,
+  "y": 456
+ },
+ "st_monolith_grave_glow": {
+  "kind": "glow",
+  "w": 280,
+  "h": 283,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 2256,
+  "y": 456
+ },
+ "st_sanctuary_grave_glow": {
+  "kind": "glow",
+  "w": 280,
+  "h": 283,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 2538,
+  "y": 456
+ },
+ "st_turbine_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 280,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 2820,
+  "y": 456
+ },
+ "st_turbine_grave_glow": {
+  "kind": "glow",
+  "w": 280,
+  "h": 280,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 3102,
+  "y": 456
+ },
+ "st_forgevault_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 276,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 3384,
+  "y": 456
+ },
+ "st_forgevault_grave_glow": {
+  "kind": "glow",
+  "w": 280,
+  "h": 276,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 3666,
+  "y": 456
+ },
+ "st_riftgate_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 274,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 0,
+  "y": 759
+ },
+ "st_riftgate_grave_glow": {
+  "kind": "glow",
+  "w": 280,
+  "h": 274,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 282,
+  "y": 759
+ },
+ "mine_auramite_grave": {
+  "kind": "site",
+  "w": 300,
+  "h": 273,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 564,
+  "y": 759
+ },
+ "mine_auramite_grave_glow": {
+  "kind": "glow",
+  "w": 300,
+  "h": 273,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 866,
+  "y": 759
+ },
+ "st_blastdoor_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 272,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 1168,
+  "y": 759
+ },
+ "st_foundry_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 272,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 1450,
+  "y": 759
+ },
+ "st_blastdoor_grave_glow": {
+  "kind": "glow",
+  "w": 280,
+  "h": 272,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 1732,
+  "y": 759
+ },
+ "st_foundry_grave_glow": {
+  "kind": "glow",
+  "w": 280,
+  "h": 272,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 2014,
+  "y": 759
+ },
+ "st_canticle_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 271,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 2296,
+  "y": 759
+ },
+ "st_canticle_grave_glow": {
+  "kind": "glow",
+  "w": 280,
+  "h": 271,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 2578,
+  "y": 759
+ },
+ "mine_adamantium_grave": {
+  "kind": "site",
+  "w": 300,
+  "h": 268,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 2860,
+  "y": 759
+ },
+ "st_geotap_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 268,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 3162,
+  "y": 759
+ },
+ "mine_adamantium_grave_glow": {
+  "kind": "glow",
+  "w": 300,
+  "h": 268,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 3444,
+  "y": 759
+ },
+ "st_geotap_grave_glow": {
+  "kind": "glow",
+  "w": 280,
+  "h": 268,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 3746,
+  "y": 759
+ },
+ "mine_plasteel_grave": {
+  "kind": "site",
+  "w": 300,
+  "h": 267,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 0,
+  "y": 1035
+ },
+ "st_sanctum_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 267,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 302,
+  "y": 1035
+ },
+ "st_engine_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 266,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 584,
+  "y": 1035
+ },
+ "st_engine_grave_glow": {
+  "kind": "glow",
+  "w": 280,
+  "h": 266,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 866,
+  "y": 1035
+ },
+ "st_auspex_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 264,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 1148,
+  "y": 1035
+ },
+ "st_auspex_grave_glow": {
+  "kind": "glow",
+  "w": 280,
+  "h": 264,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 1430,
+  "y": 1035
+ },
+ "mine_blackstone_grave": {
+  "kind": "site",
+  "w": 300,
+  "h": 263,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 1712,
+  "y": 1035
+ },
+ "st_hermit_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 262,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 2014,
+  "y": 1035
+ },
+ "st_hermit_grave_glow": {
+  "kind": "glow",
+  "w": 280,
+  "h": 262,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 2296,
+  "y": 1035
+ },
+ "st_observatory_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 261,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 2578,
+  "y": 1035
+ },
+ "st_reliquary_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 261,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 2860,
+  "y": 1035
+ },
+ "st_wyrm_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 261,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 3142,
+  "y": 1035
+ },
+ "st_observatory_grave_glow": {
+  "kind": "glow",
+  "w": 280,
+  "h": 261,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 3424,
+  "y": 1035
+ },
+ "st_wyrm_grave_glow": {
+  "kind": "glow",
+  "w": 280,
+  "h": 261,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 3706,
+  "y": 1035
+ },
+ "st_chapel_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 255,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 0,
+  "y": 1304
+ },
+ "st_chapel_grave_glow": {
+  "kind": "glow",
+  "w": 280,
+  "h": 255,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 282,
+  "y": 1304
+ },
+ "mine_ceramite_grave": {
+  "kind": "site",
+  "w": 300,
+  "h": 251,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 564,
+  "y": 1304
+ },
+ "mine_ceramite_grave_glow": {
+  "kind": "glow",
+  "w": 300,
+  "h": 251,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 866,
+  "y": 1304
+ },
+ "st_litany_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 250,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 1168,
+  "y": 1304
+ },
+ "st_penal_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 250,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 1450,
+  "y": 1304
+ },
+ "st_litany_grave_glow": {
+  "kind": "glow",
+  "w": 280,
+  "h": 250,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 1732,
+  "y": 1304
+ },
+ "st_penal_grave_glow": {
+  "kind": "glow",
+  "w": 280,
+  "h": 250,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 2014,
+  "y": 1304
+ },
+ "st_cathedral_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 248,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 2296,
+  "y": 1304
+ },
+ "st_cathedral_grave_glow": {
+  "kind": "glow",
+  "w": 280,
+  "h": 248,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 2578,
+  "y": 1304
+ },
+ "st_archive_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 247,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 2860,
+  "y": 1304
+ },
+ "st_crypt_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 247,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 3142,
+  "y": 1304
+ },
+ "st_archive_grave_glow": {
+  "kind": "glow",
+  "w": 280,
+  "h": 247,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 3424,
+  "y": 1304
+ },
+ "st_crypt_grave_glow": {
+  "kind": "glow",
+  "w": 280,
+  "h": 247,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 3706,
+  "y": 1304
+ },
+ "mine_psycrystal_grave": {
+  "kind": "site",
+  "w": 300,
+  "h": 246,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 0,
+  "y": 1561
+ },
+ "st_derelict_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 246,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 302,
+  "y": 1561
+ },
+ "st_scribe_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 246,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 584,
+  "y": 1561
+ },
+ "mine_psycrystal_grave_glow": {
+  "kind": "glow",
+  "w": 300,
+  "h": 246,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 866,
+  "y": 1561
+ },
+ "st_scribe_grave_glow": {
+  "kind": "glow",
+  "w": 280,
+  "h": 246,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 1168,
+  "y": 1561
+ },
+ "st_broker_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 244,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 1450,
+  "y": 1561
+ },
+ "st_broker_grave_glow": {
+  "kind": "glow",
+  "w": 280,
+  "h": 244,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 1732,
+  "y": 1561
+ },
+ "st_motorpool_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 243,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 2014,
+  "y": 1561
+ },
+ "st_motorpool_grave_glow": {
+  "kind": "glow",
+  "w": 280,
+  "h": 243,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 2296,
+  "y": 1561
+ },
+ "st_librarium_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 241,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 2578,
+  "y": 1561
+ },
+ "st_librarium_grave_glow": {
+  "kind": "glow",
+  "w": 280,
+  "h": 241,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 2860,
+  "y": 1561
+ },
+ "mine_wraithbone_grave": {
+  "kind": "site",
+  "w": 300,
+  "h": 238,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 3142,
+  "y": 1561
+ },
+ "st_citadel_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 238,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 3444,
+  "y": 1561
+ },
+ "st_droppod_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 238,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 3726,
+  "y": 1561
+ },
+ "st_droppod_grave_glow": {
+  "kind": "glow",
+  "w": 280,
+  "h": 238,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 0,
+  "y": 1809
+ },
+ "st_glasshouse_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 234,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 282,
+  "y": 1809
+ },
+ "st_serpent_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 232,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 564,
+  "y": 1809
+ },
+ "st_trader_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 232,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 846,
+  "y": 1809
+ },
+ "st_serpent_grave_glow": {
+  "kind": "glow",
+  "w": 280,
+  "h": 232,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 1128,
+  "y": 1809
+ },
+ "st_trader_grave_glow": {
+  "kind": "glow",
+  "w": 280,
+  "h": 232,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 1410,
+  "y": 1809
+ },
+ "st_warcollege_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 231,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 1692,
+  "y": 1809
+ },
+ "st_shroud_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 230,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 1974,
+  "y": 1809
+ },
+ "st_hive_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 229,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 2256,
+  "y": 1809
+ },
+ "st_engineforge_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 224,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 2538,
+  "y": 1809
+ },
+ "st_engineforge_grave_glow": {
+  "kind": "glow",
+  "w": 280,
+  "h": 224,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 2820,
+  "y": 1809
+ },
+ "st_frigate_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 223,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 3102,
+  "y": 1809
+ },
+ "st_medicae_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 223,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 3384,
+  "y": 1809
+ },
+ "st_frigate_grave_glow": {
+  "kind": "glow",
+  "w": 280,
+  "h": 223,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 3666,
+  "y": 1809
+ },
+ "st_medicae_grave_glow": {
+  "kind": "glow",
+  "w": 280,
+  "h": 223,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 0,
+  "y": 2049
+ },
+ "st_armoury_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 221,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 282,
+  "y": 2049
+ },
+ "st_armoury_grave_glow": {
+  "kind": "glow",
+  "w": 280,
+  "h": 221,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 564,
+  "y": 2049
+ },
+ "st_reclamator_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 220,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 846,
+  "y": 2049
+ },
+ "st_reclamator_grave_glow": {
+  "kind": "glow",
+  "w": 280,
+  "h": 220,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 1128,
+  "y": 2049
+ },
+ "st_reactor_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 218,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 1410,
+  "y": 2049
+ },
+ "st_voidfont_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 216,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 1692,
+  "y": 2049
+ },
+ "st_voidfont_grave_glow": {
+  "kind": "glow",
+  "w": 280,
+  "h": 216,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 1974,
+  "y": 2049
+ },
+ "st_basilisks_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 215,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 2256,
+  "y": 2049
+ },
+ "st_bivouac_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 215,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 2538,
+  "y": 2049
+ },
+ "st_basilisks_grave_glow": {
+  "kind": "glow",
+  "w": 280,
+  "h": 215,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 2820,
+  "y": 2049
+ },
+ "st_bivouac_grave_glow": {
+  "kind": "glow",
+  "w": 280,
+  "h": 215,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 3102,
+  "y": 2049
+ },
+ "st_brutes_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 210,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 3384,
+  "y": 2049
+ },
+ "st_pyramid_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 206,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 3666,
+  "y": 2049
+ },
+ "st_pyramid_grave_glow": {
+  "kind": "glow",
+  "w": 280,
+  "h": 206,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 0,
+  "y": 2274
+ },
+ "st_riftspring_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 205,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 282,
+  "y": 2274
+ },
+ "st_riftspring_grave_glow": {
+  "kind": "glow",
+  "w": 280,
+  "h": 205,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 564,
+  "y": 2274
+ },
+ "st_provinggrounds_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 201,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 846,
+  "y": 2274
+ },
+ "st_provinggrounds_grave_glow": {
+  "kind": "glow",
+  "w": 280,
+  "h": 201,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 1128,
+  "y": 2274
+ },
+ "st_smuggler_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 198,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 1410,
+  "y": 2274
+ },
+ "st_smuggler_grave_glow": {
+  "kind": "glow",
+  "w": 280,
+  "h": 198,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 1692,
+  "y": 2274
+ },
+ "st_arena_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 195,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 1974,
+  "y": 2274
+ },
+ "st_arena_grave_glow": {
+  "kind": "glow",
+  "w": 280,
+  "h": 195,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 2256,
+  "y": 2274
+ },
+ "st_mawpit_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 194,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 2538,
+  "y": 2274
+ },
+ "st_mawpit_grave_glow": {
+  "kind": "glow",
+  "w": 280,
+  "h": 194,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 2820,
+  "y": 2274
+ },
+ "st_pool_grave": {
+  "kind": "site",
+  "w": 280,
+  "h": 193,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 3102,
+  "y": 2274
+ },
+ "st_pool_grave_glow": {
+  "kind": "glow",
+  "w": 280,
+  "h": 193,
+  "atlas": "atlas_bio_grave_0",
+  "aext": "webp",
+  "x": 3384,
+  "y": 2274
  }
 }
