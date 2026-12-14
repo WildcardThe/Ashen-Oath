@@ -346,7 +346,7 @@ function showCredits() {
 }
 // the map editor (src/editor.js) works on the adventure-map screen with these pieces of it
 const Editor = createEditor({
-  G: Gm.G, Gm, ui, $, modal, toast, esc, showScreen, resetTerrain, invalidateTiles, centerOn, drawMinimap, setLevel, clampCam,
+  G: Gm.G, Gm, ui, $, modal, toast, esc, showScreen, resetTerrain, invalidateTiles, centerOn, drawMinimap, minimapTiles, setLevel, clampCam,
   refreshOccupied: () => { ui.occupied = new Set(Object.values(G.s.objects).map(o => o.y * G.s.W + o.x)); },
   startCustom: cfg => { Gm.newGame(cfg); enterGame(); writeSlot(autoSlot(), true); },
 });
@@ -428,15 +428,29 @@ function resetTerrain() {
   ui.chunks = new Map(); ui.chunkTick = 0;
   ui.occupied = new Set(Object.values(G.s.objects).map(o => o.y * G.s.W + o.x));
 }
-// the editor repaints only the chunks around the tiles it changed
-function invalidateTiles(x0, y0, x1, y1, ground = false) {
+// the editor repaints only the chunks around the tiles it changed; with `part` (the brush) a chunk that is already
+// painted keeps its picture and only the changed rectangle is painted again, the next time it is drawn
+function invalidateTiles(x0, y0, x1, y1, ground = false, part = false) {
   if (!ui.chunks) return;
-  if (ground) A.resetGroundCache(G.s);
+  if (ground) A.updateGroundCache(G.s, Math.max(0, x0), Math.max(0, y0), Math.min(G.s.W - 1, x1), Math.min(G.s.H - 1, y1));
   for (let cy = Math.floor(Math.max(0, y0 - CPAD) / CHUNK); cy <= Math.floor((y1 + CPAD) / CHUNK); cy++)
-    for (let cx = Math.floor(Math.max(0, x0 - CPAD) / CHUNK); cx <= Math.floor((x1 + CPAD) / CHUNK); cx++) ui.chunks.delete(cx + ',' + cy);
+    for (let cx = Math.floor(Math.max(0, x0 - CPAD) / CHUNK); cx <= Math.floor((x1 + CPAD) / CHUNK); cx++) {
+      const key = cx + ',' + cy, c = ui.chunks.get(key);
+      if (!part || !c) { ui.chunks.delete(key); continue; }
+      const d = c.dirty; c.dirty = d ? [Math.min(d[0], x0), Math.min(d[1], y0), Math.max(d[2], x1), Math.max(d[3], y1)] : [x0, y0, x1, y1];
+    }
+}
+function repaintPart(c) {
+  const s = G.s, [x0, y0, x1, y1] = c.dirty; c.dirty = null;
+  const px0 = Math.max(c.R.x, x0 * TS), py0 = Math.max(c.R.y, y0 * TS);
+  const px1 = Math.min(c.R.x + c.R.w, (x1 + 1) * TS), py1 = Math.min(c.R.y + c.R.h, (y1 + 1) * TS);
+  if (px1 <= px0 || py1 <= py0) return;
+  const R = { x: px0, y: py0, w: px1 - px0, h: py1 - py0 }, piece = A.paintTerrain(s, TS, ui.occupied, R);
+  const g = c.cv.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(R.x - c.R.x, R.y - c.R.y, R.w, R.h); g.drawImage(piece, R.x - c.R.x, R.y - c.R.y);
 }
 function terrainChunk(cx, cy) {
   const key = cx + ',' + cy; let c = ui.chunks.get(key);
+  if (c && c.dirty) repaintPart(c);
   if (!c) {
     const s = G.s, x = Math.max(0, cx * CHUNK - CPAD), y = Math.max(0, cy * CHUNK - CPAD);
     const x1 = Math.min(s.W, (cx + 1) * CHUNK + CPAD), y1 = Math.min(s.H, (cy + 1) * CHUNK + CPAD);
@@ -687,6 +701,24 @@ function drawAsh(g, w, h, dt) {
   }
 }
 
+// the editor's brush: recolour only the changed tiles of the cached minimap picture
+function minimapTiles(x0, y0, x1, y1) {
+  if (!ui.mmCache || !G.s) return;
+  const s = G.s, lt = (ui.level || 0) * LH();
+  x0 = Math.max(0, x0); x1 = Math.min(s.W - 1, x1); y0 = Math.max(lt, y0); y1 = Math.min(lt + LH() - 1, y1);
+  if (x1 < x0 || y1 < y0) return;
+  const w = x1 - x0 + 1, h = y1 - y0 + 1, cg = ui.mmCache.cv.getContext('2d'), img = cg.createImageData(w, h);
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+    const T = s.tiles[y * s.W + x], c3 = mmColor(T), i = ((y - y0) * w + x - x0) * 4;
+    img.data[i] = c3[0]; img.data[i + 1] = c3[1]; img.data[i + 2] = c3[2]; img.data[i + 3] = 255;
+  }
+  cg.putImageData(img, x0, y0 - lt);
+}
+let mmPal = null;
+const mmColor = T => {
+  if (!mmPal) { const hex = h => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)]; mmPal = { pal: D.TERRAIN.map(t => hex(t.base)), road: hex('#a4a6aa') }; }
+  return T.road ? mmPal.road : mmPal.pal[T.t];
+};
 function drawMinimap() {
   const s = G.s, cv = $('#minimap'), dpr = pxr();
   const size = cv.clientWidth; if (!size) return;

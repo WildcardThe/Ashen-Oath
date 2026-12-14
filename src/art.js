@@ -1402,6 +1402,22 @@ function craterFor(name, t) {
 const groundCache = new WeakMap();   // per map: the terrain-id map and the light variation, made once
 // the map editor changes the ground while the map is shown: drop the masks so they are made again
 export function resetGroundCache(s) { groundCache.delete(s.tiles); }
+// the editor's brush: rework only the part of the ground masks under the changed tiles (much faster than a reset)
+export function updateGroundCache(s, x0, y0, x1, y1) {
+  const GC = groundCache.get(s.tiles); if (!GC) return;
+  const { SUB, mw, mh, idAt, id } = GC, M = 2;   // the warp moves a sample up to ~0.7 tile: redo a 2-tile margin
+  const sx0 = Math.max(0, (x0 - M) * SUB), sy0 = Math.max(0, (y0 - M) * SUB), sx1 = Math.min(mw, (x1 + 1 + M) * SUB), sy1 = Math.min(mh, (y1 + 1 + M) * SUB);
+  if (sx1 <= sx0 || sy1 <= sy0) return;
+  for (let y = sy0; y < sy1; y++) for (let x = sx0; x < sx1; x++) id[y * mw + x] = idAt(x, y);
+  const w = sx1 - sx0, h = sy1 - sy0;
+  for (const [name, ts] of Object.entries(GC.groups)) {
+    const md = new ImageData(w, h); let any = false;
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const on = ts.includes(id[(sy0 + y) * mw + sx0 + x]); if (on) { md.data[(y * w + x) * 4 + 3] = 255; any = true; } }
+    let cvm = GC.mask[name];
+    if (!cvm) { if (!any) continue; cvm = GC.mask[name] = document.createElement('canvas'); cvm.width = mw; cvm.height = mh; }
+    cvm.getContext('2d').putImageData(md, sx0, sy0);
+  }
+}
 function paintGrounds(g, s, TS, R) {
   const W = s.W, H = s.H, SUB = 4, mw = W * SUB, mh = H * SUB;
   let GC = groundCache.get(s.tiles);
@@ -1416,8 +1432,8 @@ function paintGrounds(g, s, TS, R) {
   // the part of the low-resolution masks under this region, with a margin for the blur
   const mx0 = Math.max(0, Math.floor(R.x / TS * SUB) - 8), my0 = Math.max(0, Math.floor(R.y / TS * SUB) - 8);
   const mx1 = Math.min(mw, Math.ceil((R.x + R.w) / TS * SUB) + 8), my1 = Math.min(mh, Math.ceil((R.y + R.h) / TS * SUB) + 8);
-  for (const [name, cvm] of Object.entries(mask)) {
-    if (!groups[name].some(i => i >= 0)) continue;
+  for (const name of Object.keys(groups)) {   // always the same order, so soft borders blend the same way
+    const cvm = mask[name]; if (!cvm) continue;
     lg.globalCompositeOperation = 'source-over'; lg.clearRect(R.x, R.y, R.w, R.h);
     lg.fillStyle = texPattern(lg, AS.tex[name], k * (TEX_SCALE[name] || 1)); lg.fillRect(R.x, R.y, R.w, R.h);
     lg.globalCompositeOperation = 'destination-in';
@@ -1443,27 +1459,29 @@ function groundPrep(s, TS) {
     return (v(x0, y0) * (1 - sx) + v(x0 + 1, y0) * sx) * (1 - sy) + (v(x0, y0 + 1) * (1 - sx) + v(x0 + 1, y0 + 1) * sx) * sy;
   };
   const nxA = lat(1), nyA = lat(1), nxB = lat(2), nyB = lat(2);
-  const id = new Uint8Array(mw * mh);
-  for (let y = 0; y < mh; y++) for (let x = 0; x < mw; x++) {
+  // the ground type each sub-tile sample shows: the tile under a softly warped point, so borders wander naturally
+  const idAt = (x, y) => {
     const gx = (x + 0.5) / SUB, gy = (y + 0.5) / SUB;
     const wx = gx + noise(gx, gy, 1, nxA) * 0.45 + noise(gx, gy, 2, nxB) * 0.2;
     const wy = gy + noise(gx, gy, 1, nyA) * 0.45 + noise(gx, gy, 2, nyB) * 0.2;
     const tx = Math.min(W - 1, Math.max(0, Math.floor(wx))), ty = Math.min(H - 1, Math.max(0, Math.floor(wy)));
-    const TT = s.tiles[ty * W + tx]; id[y * mw + x] = TT.t === 4 || TT.t === 5 ? (TT.g ?? 0) : TT.t;   // mountains and pools stand on their zone's ground
-  }
+    const TT = s.tiles[ty * W + tx]; return TT.t === 4 || TT.t === 5 ? (TT.g ?? 0) : TT.t;   // mountains and pools stand on their zone's ground
+  };
+  const id = new Uint8Array(mw * mh);
+  for (let y = 0; y < mh; y++) for (let x = 0; x < mw; x++) id[y * mw + x] = idAt(x, y);
   const groups = {}, mask = {};
   TERRAIN_TEX.forEach((name, t) => { if (t !== 4) (groups[name] = groups[name] || []).push(t); });
   for (const [name, ts] of Object.entries(groups)) {
     const md = new ImageData(mw, mh); let any = false;
     for (let i = 0; i < id.length; i++) { const on = ts.includes(id[i]); md.data[i * 4 + 3] = on ? 255 : 0; any = any || on; }
-    if (!any) { groups[name] = []; continue; }
+    if (!any) continue;
     const cvm = document.createElement('canvas'); cvm.width = mw; cvm.height = mh; cvm.getContext('2d').putImageData(md, 0, 0); mask[name] = cvm;
   }
   const vs = document.createElement('canvas'); vs.width = W; vs.height = H; const vg = vs.getContext('2d'); const vd = vg.createImageData(W, H);
   const lA = lat(1);
   for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const n = noise(x / 3, y / 3, 1, lA); const i = (y * W + x) * 4; vd.data[i + 3] = Math.round(Math.abs(n) * 70); const dark = n < 0; vd.data[i] = dark ? 0 : 255; vd.data[i + 1] = dark ? 0 : 230; vd.data[i + 2] = dark ? 0 : 200; }
   vg.putImageData(vd, 0, 0);
-  return { mask, vs, groups };
+  return { mask, vs, groups, SUB, mw, mh, id, idAt };
 }
 
 // R: the region to paint in map pixels {x, y, w, h} (default: the whole map). Big maps are painted in chunks.
@@ -1560,10 +1578,14 @@ export function paintTerrain(s, TS, occupied, R = null) {
     for (const [a, b] of segs) { const B = biomeOf(s.tiles[b * s.W + a]); (byBio[B] = byBio[B] || []).push([a, b]); }
     for (const [bio, cells] of Object.entries(byBio)) {
       const tex = AS.tex['road_' + bio]; if (!tex) continue;
-      const lc = document.createElement('canvas'); lc.width = rc.width; lc.height = rc.height; const lg = lc.getContext('2d'); lg.translate(-R.x, -R.y);
-      lg.fillStyle = '#fff'; lg.filter = `blur(${Math.round(TS * 0.3)}px)`;
-      for (const [a, b] of cells) lg.fillRect(a * TS - TS * 0.1, b * TS - TS * 0.1, TS * 1.2, TS * 1.2);
-      lg.filter = 'none'; lg.globalCompositeOperation = 'source-in';
+      // the cells are drawn sharp, then blurred once as a whole (one blur per tile was very slow)
+      // (with a margin, so cells just outside the region still blur into it)
+      const bm = Math.ceil(TS);
+      const sc = document.createElement('canvas'); sc.width = rc.width + 2 * bm; sc.height = rc.height + 2 * bm; const sg = sc.getContext('2d'); sg.translate(bm - R.x, bm - R.y);
+      sg.fillStyle = '#fff'; for (const [a, b] of cells) sg.fillRect(a * TS - TS * 0.1, b * TS - TS * 0.1, TS * 1.2, TS * 1.2);
+      const lc = document.createElement('canvas'); lc.width = rc.width; lc.height = rc.height; const lg = lc.getContext('2d');
+      lg.filter = `blur(${Math.round(TS * 0.3)}px)`; lg.drawImage(sc, -bm, -bm); lg.filter = 'none'; lg.translate(-R.x, -R.y);
+      lg.globalCompositeOperation = 'source-in';
       lg.fillStyle = texPattern(lg, tex, TS / 48 * 0.22); lg.fillRect(R.x, R.y, R.w, R.h);
       rg.drawImage(lc, R.x, R.y);
     }

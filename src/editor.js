@@ -312,9 +312,10 @@ export function createEditor(api) {
   const sceneryOn = (x, y) => s().scenery.find(c => SCENERY[c.sprite] && SCENERY[c.sprite].foot.some(([dx, dy]) => c.x + dx === x && c.y + dy === y));
   function paintAt(x, y) {
     const [x0, y0, x1, y1] = box(x, y); let any = false;
+    let cx0 = 1e9, cy0 = 1e9, cx1 = -1, cy1 = -1;
     for (let yy = y0; yy <= y1; yy++) for (let xx = x0; xx <= x1; xx++) {
       const q = T(xx, yy); if (!q || !sameLevel(yy, y)) continue;
-      const uLevel = levelOf(yy) === 1;
+      const uLevel = levelOf(yy) === 1, was = q.t + ',' + q.g + ',' + q.b + ',' + !!q.road + ',' + !!q.river + ',' + (q.ast || 0);
       if (tool === 'ground') {
         if (objOn(xx, yy) && ground === 11) continue;
         if (ground === 11) { q.t = 11; q.g = 11; q.road = false; q.b = 0; q.river = false; }
@@ -339,15 +340,30 @@ export function createEditor(api) {
         if (q.river) cutRivers(xx, yy);
         if (q.t === 4 || q.t === 5) q.t = q.g != null && q.g !== 4 && q.g !== 13 ? q.g : uLevel ? 12 : 6;
         q.road = false; delete q.ast; q.river = false;
+        any = true;   // erasing may also have removed objects or scenery
       }
-      any = true;
+      // repaint only where a tile really changed: dragging over painted ground costs nothing
+      if (was !== q.t + ',' + q.g + ',' + q.b + ',' + !!q.road + ',' + !!q.river + ',' + (q.ast || 0)) { cx0 = Math.min(cx0, xx); cy0 = Math.min(cy0, yy); cx1 = Math.max(cx1, xx); cy1 = Math.max(cy1, yy); }
     }
-    if (any) touch(x0, y0, x1, y1);
+    if (cx1 >= 0) touch(cx0, cy0, cx1, cy1);
+    else if (any) touch(x0, y0, x1, y1);
   }
+  // a fast drag skips tiles between two mouse events: paint every tile along the line so strokes have no gaps
+  let last = null;
+  function strokeTo(x, y) {
+    if (last && last.x === x && last.y === y) return;
+    if (!last || !sameLevel(last.y, y)) { paintAt(x, y); last = { x, y }; return; }
+    let x0 = last.x, y0 = last.y; const dx = Math.abs(x - x0), dy = -Math.abs(y - y0), sx = x0 < x ? 1 : -1, sy = y0 < y ? 1 : -1; let err = dx + dy;
+    while (x0 !== x || y0 !== y) { const e2 = 2 * err; if (e2 >= dy) { err += dy; x0 += sx; } if (e2 <= dx) { err += dx; y0 += sy; } paintAt(x0, y0); }
+    last = { x, y };
+  }
+  // the screen is repainted at most once per frame, however many mouse events arrive
+  let flushQueued = false;
+  function queueFlush() { if (flushQueued) return; flushQueued = true; requestAnimationFrame(() => { flushQueued = false; flush(); }); }
   function flush() {
     if (!dirtyBox) return;
     const [x0, y0, x1, y1] = dirtyBox; dirtyBox = null;
-    api.invalidateTiles(x0 - 3, y0 - 3, x1 + 3, y1 + 5, true); ui.mmCache = null; api.drawMinimap();
+    api.invalidateTiles(x0 - 3, y0 - 3, x1 + 3, y1 + 5, true, true); api.minimapTiles(x0, y0, x1, y1); api.drawMinimap();
   }
 
   // ---------- rivers: drawn as a line of tiles, kept as a polyline the river painter follows ----------
@@ -590,7 +606,7 @@ export function createEditor(api) {
     // a left press: brushes and rivers paint while dragged, object tools act once
     down(x, y) {
       if (tool === 'river') { strokeSnap = snapshot(); painting = true; river = null; riverStep(x, y); return true; }
-      if (BRUSH_TOOLS.has(tool)) { strokeSnap = snapshot(); painting = true; paintAt(x, y); flush(); return true; }
+      if (BRUSH_TOOLS.has(tool)) { strokeSnap = snapshot(); painting = true; last = null; strokeTo(x, y); flush(); return true; }
       if (tool === 'inspect') { inspect(x, y); return true; }
       if (tool === 'scenery') { placeScenery(opt.scenery, x, y); return true; }
       if (tool === 'undergate' || tool === 'riftgate') { placeGate(tool, x, y); return true; }
@@ -601,11 +617,11 @@ export function createEditor(api) {
       const o = newObject(); if (o) placeObject(o, x, y);
       return true;
     },
-    move(x, y) { if (!painting) return; if (tool === 'river') riverStep(x, y); else { paintAt(x, y); flush(); } },
+    move(x, y) { if (!painting) return; if (tool === 'river') riverStep(x, y); else { strokeTo(x, y); queueFlush(); } },
     up() {
       if (!painting) return;
       painting = false;
-      if (tool === 'river') riverEnd(); else flush();
+      if (tool === 'river') riverEnd(); else { last = null; flush(); }
       // one undo step per stroke, only when it changed something
       if (strokeSnap && strokeSnap !== snapshot()) { undo.push(strokeSnap); if (undo.length > 40) undo.shift(); redo = []; panel(); }
       strokeSnap = null;
