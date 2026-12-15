@@ -83,7 +83,7 @@ _MOVES = {
     'palefang': (1295, {'grail': (-27, 22)}),
     'silver': (1309, {p: (12, -17) for p in ('fort', 'hall', 'dw5', 'dw4', 'forge', 'dw1', 'dw2', 'market', 'dw3')}),
 }
-MIRROR = {'hollow': {'hall', 'dw5'}}   # plots whose pictures are flipped left to right
+MIRROR = {'hollow': {'hall', 'dw5'}, 'grave': {'hall', 'dw5', 'dw1', 'dw3'}}   # plots whose pictures are flipped left to right
 MOVE = {f: {p: (x * DW / w, y * DW / w) for p, (x, y) in m.items()} for f, (w, m) in _MOVES.items()}
 
 
