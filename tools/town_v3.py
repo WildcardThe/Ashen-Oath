@@ -73,7 +73,7 @@ SIZE = {
     'hollow': {'guild': _B, 'grail': _B, 'dw5': _B, 'forge': _B, 'dw1': _B, 'depot': _B},
     'deathless': {'guild': _B, 'hall': _B, 'dw5': _B, 'grail': _B},
     'scrapjaw': {'guild': _B, 'grail': _B, 'hall': _B, 'dw5': _B, 'forge': _B, 'dw1': _B},
-    'grave': {p: 1.1 for p in ('guild', 'hall', 'dw5', 'dw4', 'forge', 'grail', 'tavern', 'dw1', 'dw3', 'depot')},
+    'grave': {**{p: 1.1 for p in ('hall', 'dw5', 'dw4', 'forge', 'tavern', 'dw1', 'dw3', 'depot')}, 'guild': 1.1 * 0.95, 'grail': 1.1 * 0.95},
     'silver': {p: _B for p in ('guild', 'grail', 'hall', 'dw5', 'dw4', 'forge', 'tavern', 'dw1', 'dw2', 'market', 'dw3', 'depot')},
 }
 # moves measured on the user's screenshots: (screen width, {plot: (right, down) in screen pixels})
