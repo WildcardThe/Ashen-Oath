@@ -16,3 +16,4 @@ for k, m in M.items():
 json.dump(M, open('assets/sprites.json', 'w'), indent=1); print(n, 'wide strips scaled to WebP')
 subprocess.run([sys.executable, os.path.join(D, 'pack_anims.py')], check=True)
 subprocess.run([sys.executable, os.path.join(D, 'fix_body.py')], check=True)
+subprocess.run([sys.executable, os.path.join(D, 'map_stills.py')], check=True)

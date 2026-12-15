@@ -335,7 +335,8 @@ export function drawLook(g, look, x, y, s, facing = 1, time = 0, pose = null) {
     g.save(); g.translate(x, y);
     g.fillStyle = 'rgba(0,0,0,0.35)'; g.beginPath(); g.ellipse(0, 0, L.m.body * L.h * 0.3, L.m.body * L.h * 0.06, 0, 0, Math.PI * 2); g.fill();
     g.scale(facing * ((look.anim.faces && look.anim.faces[pose.name]) || look.anim.face || 1), 1);   // per-pose override for sheets drawn the other way
-    g.drawImage(L.im, fi * L.m.fw, 0, L.m.fw, L.m.fh, -L.m.ax * L.w, -(L.m.ay ?? 1) * L.h, L.w, L.h);
+    const [sx, sy] = frameAt(L.im, L.m, fi);
+    g.drawImage(L.im, sx, sy, L.m.fw, L.m.fh, -L.m.ax * L.w, -(L.m.ay ?? 1) * L.h, L.w, L.h);
     g.restore();
     return;
   }
@@ -380,7 +381,16 @@ export function drawMapCreature(g, type, x, y, s, facing, time, ringColor = null
   const pose = poseName ? { name: poseName, t: 0, seq: [0] } : null;
   g.save();
   if (hover) g.filter = 'brightness(1.25)';
-  drawUnit(g, type, x, y, s * (u.big ? 1.15 : 1), facing, time, pose);
+  // the first frame of its animation, from the small stills page (tools/map_stills.py): the strips themselves are
+  // far too big to load and draw from for a creature that only stands there
+  const strip = poseName && an[poseName], m = strip && AS && AS.manifest[strip], st = m && sprite('f0_' + strip);
+  if (st) {
+    const ss = s * (u.big ? 1.15 : 1) * (u.tier >= 4 ? 1.08 : 1), k = ss * (an.scale || u.look.scale || 1.12) * 0.9 / (m.body * m.fh), w = m.fw * k, h = m.fh * k;
+    g.translate(x, y);
+    g.fillStyle = 'rgba(0,0,0,0.35)'; g.beginPath(); g.ellipse(0, 0, m.body * h * 0.3, m.body * h * 0.06, 0, 0, Math.PI * 2); g.fill();
+    g.scale(facing * ((an.faces && an.faces[poseName]) || an.face || 1), 1);
+    g.drawImage(st, -m.ax * w, -(m.ay ?? 1) * h, w, h);
+  } else if (!m) drawUnit(g, type, x, y, s * (u.big ? 1.15 : 1), facing, time, pose);
   g.restore();
 }
 // Cloth banner on a pole: the free edge ripples in the wind (drawn as vertical strips along a travelling wave).
@@ -730,6 +740,8 @@ export function drawResIcon(g, res, x, y, s) {
 
 // ---------------- sprite-based map art ----------------
 const sprite = name => AS && AS.spr[name];
+// where frame i of an animation sits in its picture: a strip, or a grid for strips too wide for the graphics card
+export const frameAt = (im, m, i) => im.cols ? [(i % im.cols) * m.fw, Math.floor(i / im.cols) * m.fh] : [i * m.fw, 0];
 export const spriteImage = name => sprite(name);
 export const spriteMeta = name => AS && AS.manifest && AS.manifest[name];
 function blit(g, name, cx, bottom, scale) {
@@ -927,6 +939,14 @@ const SITE_W = { titan_graveyard: 3.3, gate_surface: 1.9, gladiator_pit: 2.9, at
   crashed_frigate: 2.9, data_monolith: 2.0, relic_obelisk: 2.0, watch_eye: 1.8, rally_standard: 1.8, weapons_proving_ground: 2.1, bastion_watchtower: 2.3,
   kite_rookery: 2.2, void_font: 2.1, medicae_fountain: 2.2, auspex_array: 2.3, alien_tomb_pyramid: 2.8, sanctuary_basilica: 2.8, grand_librarium: 2.5 };
 const FACES_RIGHT = new Set(['smuggler_s_den', 'geothermal_tap']);
+// visited sites are shown darker: made once per picture (a canvas filter on every frame is slow)
+const dimCache = {};
+function dimmed(name, im) {
+  if (dimCache[name]) return dimCache[name];
+  const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d');
+  x.filter = 'brightness(0.62) saturate(0.6)'; x.drawImage(im, 0, 0);
+  return (dimCache[name] = c);
+}
 function drawStructure(g, name, cx, cy, ts, wTiles, flip, time, spent, seed = 0) {
   const im = sprite(name); if (!im) return null;
   const w = ts * wTiles, h = im.height * w / im.width, x = cx - w / 2, y = cy + ts * 0.62 - h;
@@ -934,8 +954,7 @@ function drawStructure(g, name, cx, cy, ts, wTiles, flip, time, spent, seed = 0)
   g.save();
   g.fillStyle = 'rgba(0,0,0,0.35)'; g.beginPath(); g.ellipse(cx, cy + ts * 0.4, w * 0.42, ts * 0.32, 0, 0, Math.PI * 2); g.fill();
   if (mirror) { g.translate(cx * 2, 0); g.scale(-1, 1); }
-  if (spent) g.filter = 'brightness(0.62) saturate(0.6)';
-  g.drawImage(im, x, y, w, h);
+  g.drawImage(spent ? dimmed(name, im) : im, x, y, w, h);
   const gl = !spent && sprite(name + '_glow');
   if (gl) {
     const t = time * 0.001 + seed * 1.7;
@@ -1185,18 +1204,29 @@ function tintedTown(faction, im, mk, color) {
   x.globalCompositeOperation = 'destination-in'; x.drawImage(im, 0, 0);
   return (tintCache[key] = c);
 }
+// The map strips are painted large (up to 16000 px wide, past what graphics cards take as one texture, which
+// made every map frame fall back to slow drawing): they are tinted once into a copy scaled down to map size.
+const MAP_FH = 160;
 function tintedStrip(look, color) {
   const key = look + color; if (tintCache[key]) return tintCache[key];
-  const im = sprite(`cmd_${look}_map`), mk = sprite(`cmd_${look}_map_mask`); if (!im) return null;
-  const c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d');
-  x.drawImage(im, 0, 0);
+  const im = sprite(`cmd_${look}_map`), mk = sprite(`cmd_${look}_map_mask`), m = AS && AS.manifest[`cmd_${look}_map`]; if (!im || !m) return null;
+  // frames laid out in a grid (a strip of 25 frames can pass 8192 px, too wide for a graphics card texture)
+  const q = Math.min(1, MAP_FH / m.fh), fw = Math.round(m.fw * q), fh = Math.round(m.fh * q), cols = Math.max(1, Math.min(m.n, Math.floor(2048 / fw)));
+  const c = document.createElement('canvas'); c.width = fw * cols; c.height = fh * Math.ceil(m.n / cols); const x = c.getContext('2d');
+  x.imageSmoothingQuality = 'high';
+  const grid = (cx, src) => { for (let i = 0; i < m.n; i++) { const [sx, sy] = frameAt(src, m, i); cx.drawImage(src, sx, sy, m.fw, m.fh, (i % cols) * fw, Math.floor(i / cols) * fh, fw, fh); } };
+  grid(x, im);
   if (mk) {
-    const l = document.createElement('canvas'); l.width = im.width; l.height = im.height; const lx = l.getContext('2d');
-    lx.drawImage(mk, 0, 0); lx.globalCompositeOperation = 'source-in'; lx.fillStyle = color; lx.fillRect(0, 0, l.width, l.height);
+    const l = document.createElement('canvas'); l.width = c.width; l.height = c.height; const lx = l.getContext('2d');
+    grid(lx, mk);
+    lx.globalCompositeOperation = 'source-in'; lx.fillStyle = color; lx.fillRect(0, 0, l.width, l.height);
     x.globalCompositeOperation = 'multiply'; x.drawImage(l, 0, 0);
-    x.globalCompositeOperation = 'destination-in'; x.drawImage(im, 0, 0);
+    x.globalCompositeOperation = 'destination-in'; grid(x, im);
   }
-  return (tintCache[key] = c);
+  c.fw = fw; c.fh = fh; c.cols = cols; tintCache[key] = c;
+  // then swapped for a bitmap, which draws straight from the graphics card
+  createImageBitmap(c).then(b => { b.fw = fw; b.fh = fh; b.cols = cols; tintCache[key] = b; }).catch(() => {});
+  return c;
 }
 function drawCommanderMap(g, cx, cy, ts, look, color, time, facing, moving) {
   const m = AS && AS.manifest[`cmd_${look}_map`], im = m && tintedStrip(look, color); if (!im) return false;
@@ -1205,7 +1235,7 @@ function drawCommanderMap(g, cx, cy, ts, look, color, time, facing, moving) {
   g.save();
   g.fillStyle = 'rgba(0,0,0,0.32)'; g.beginPath(); g.ellipse(cx, fy - ts * 0.04, ts * 0.5, ts * 0.15, 0, 0, Math.PI * 2); g.fill();
   g.translate(cx, fy); if (facing < 0) g.scale(-1, 1);
-  g.drawImage(im, fi * m.fw, 0, m.fw, m.fh, -m.ax * w, -h, w, h);
+  g.drawImage(im, (fi % im.cols) * im.fw, Math.floor(fi / im.cols) * im.fh, im.fw, im.fh, -m.ax * w, -h, w, h);
   if (!m.banner) { const kk = ts / 48; g.translate(-w * 0.22, -h * 0.62); g.scale(kk * facing, kk); g.lineWidth = 1.5; g.strokeStyle = 'rgba(10,8,6,.9)'; flag(g, 0, -10, color, time); }
   g.restore();
   return true;
@@ -1222,6 +1252,7 @@ function tintedNamed(name, color) {
   const l = document.createElement('canvas'); l.width = im.width; l.height = im.height; const lx = l.getContext('2d');
   lx.drawImage(mk, 0, 0); lx.globalCompositeOperation = 'source-in'; lx.fillStyle = color; lx.fillRect(0, 0, l.width, l.height);
   x.globalCompositeOperation = 'multiply'; x.drawImage(l, 0, 0); x.globalCompositeOperation = 'destination-in'; x.drawImage(im, 0, 0);
+  c.cols = im.cols;
   return (tintCache[key] = c);
 }
 // the void vessel: dir r / l / u / d; moored ones (no owner) are drawn untinted with a slow drift
@@ -1235,7 +1266,8 @@ export function drawVessel(g, cx, cy, ts, color, time, dir = 'r', moving = false
   const gl = g.createRadialGradient(cx, cy + ts * 0.3, 0, cx, cy + ts * 0.3, ts * 0.9);
   gl.addColorStop(0, 'rgba(120,170,255,0.18)'); gl.addColorStop(1, 'rgba(120,170,255,0)'); g.fillStyle = gl; g.fillRect(cx - ts, cy - ts * 0.6, ts * 2, ts * 1.8);
   g.translate(cx, fy); if (dir === 'l') g.scale(-1, 1);
-  g.drawImage(im, fi * m.fw, 0, m.fw, m.fh, -m.ax * w, -h, w, h);
+  const [sx, sy] = frameAt(im, m, fi);
+  g.drawImage(im, sx, sy, m.fw, m.fh, -m.ax * w, -h, w, h);
   g.restore();
   return true;
 }
@@ -1269,13 +1301,13 @@ export function drawVoidObject(g, name, cx, cy, ts, time, seed = 0, color = null
 export function drawGateFx(g, cx, cy, ts, t) {
   const m = AS && AS.manifest.gate_flash, im = sprite('gate_flash'); if (!m || !im) return;
   const fi = Math.min(m.n - 1, Math.floor(t * m.n)), h = ts * 2.0, k = h / m.fh, w = m.fw * k;
-  g.save(); g.globalCompositeOperation = 'lighter'; g.drawImage(im, fi * m.fw, 0, m.fw, m.fh, cx - m.ax * w, cy + ts * 0.5 - h, w, h); g.restore();
+  const [sx, sy] = frameAt(im, m, fi); g.save(); g.globalCompositeOperation = 'lighter'; g.drawImage(im, sx, sy, m.fw, m.fh, cx - m.ax * w, cy + ts * 0.5 - h, w, h); g.restore();
 }
 // short column of teleport light where a commander boards or leaves a vessel
 export function drawBoardFx(g, cx, cy, ts, t) {
   const m = AS && AS.manifest.vessel_board, im = sprite('vessel_board'); if (!m || !im) return;
   const fi = Math.min(m.n - 1, Math.floor(t * m.n)), h = ts * 2.2, k = h / m.fh, w = m.fw * k;
-  g.save(); g.globalCompositeOperation = 'lighter'; g.drawImage(im, fi * m.fw, 0, m.fw, m.fh, cx - m.ax * w, cy + ts * 0.5 - h, w, h); g.restore();
+  const [sx, sy] = frameAt(im, m, fi); g.save(); g.globalCompositeOperation = 'lighter'; g.drawImage(im, sx, sy, m.fw, m.fh, cx - m.ax * w, cy + ts * 0.5 - h, w, h); g.restore();
 }
 
 // ---------------- terrain ----------------

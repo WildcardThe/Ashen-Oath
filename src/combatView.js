@@ -2,7 +2,7 @@
 import { UNITS, SPELLS, SCHOOLS, ABILITIES, HERO_DEFS, hstat, maxMana, spellDesc } from './data.js';
 import { openRites, riteCost } from './terminal.js';
 import * as C from './combat.js';
-import { spriteImage, spriteMeta, drawUnit, drawObstacle, fillGround, drawBattleBackdrop, loadHorizon, horizonName, drawHorizonFull, animDuration, animFireTime, animMuzzle, animHitTime, animFps } from './art.js';
+import { spriteImage, spriteMeta, drawUnit, drawObstacle, fillGround, drawBattleBackdrop, loadHorizon, horizonName, drawHorizonFull, animDuration, animFireTime, animMuzzle, animHitTime, animFps, frameAt } from './art.js';
 import { BattleFx, styleOf } from './battleFx.js';
 import Audio from './audio.js';
 import { RITE_FX, FX_LOOK, drawFx } from './riteFx.js';
@@ -464,7 +464,8 @@ export function runCombatView(b, humanSideArg, opts) {
         const x = side === 0 ? V.ox + V.r * 0.5 : V.w - V.ox - V.r * 0.5, y = V.oy + V.r * 0.35;
         g.save(); g.translate(x, y); if (side === 1) g.scale(-1, 1);
         g.fillStyle = 'rgba(0,0,0,0.35)'; g.beginPath(); g.ellipse(0, 0, V.r * 0.9, V.r * 0.25, 0, 0, Math.PI * 2); g.fill();
-        g.drawImage(im, fi * m.fw, 0, m.fw, m.fh, -m.ax * w, -hh, w, hh);
+        const [sx, sy] = frameAt(im, m, fi);
+        g.drawImage(im, sx, sy, m.fw, m.fh, -m.ax * w, -hh, w, hh);
         g.restore();
       }
     }

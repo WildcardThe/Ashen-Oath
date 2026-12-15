@@ -81,31 +81,51 @@ const resImg = r => `<img class="ri" src="${resIcon(r)}" alt="${D.RES_INFO[r].na
 const costHtml = (cost, n = 1) => Object.entries(cost).filter(([, v]) => v > 0).map(([k, v]) => `<span class="cost">${resImg(k)}${(v * n).toLocaleString()}</span>`).join('');
 
 // ---------------- assets ----------------
+const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)');   // checked every frame: one query object
 const loadImage = src => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error('Could not load ' + src)); im.src = src; });
 async function loadAssets() {
   const manifest = await (await fetch('assets/sprites.json')).json();
   // Creature and commander animation strips are big: they load the first time something needs them
-  // (A.preload before a battle), everything else at start. Sprites packed into an atlas are cut out of
-  // it into their own canvas only when first drawn, so unused ones never take memory.
+  // (A.preload before a battle), everything else at start.
   const LAZY = n => /^anim_/.test(n) || (/^cmd_/.test(n) && !/_map(_mask)?$/.test(n));
   const atlasExt = {}; for (const m of Object.values(manifest)) if (m.atlas && m.aext) atlasExt[m.atlas] = m.aext;
-  const cache = {}, atl = {}, loading = {};
-  const loadAtlas = a => loading['@' + a] || (loading['@' + a] = loadImage(`assets/sprites/${a}.${atlasExt[a] || 'png'}`).then(im => { atl[a] = im; }).catch(() => {}));
-  const loadOne = n => loading[n] || (loading[n] = loadImage(`assets/sprites/${n}.${manifest[n]?.ext || 'png'}`).then(im => { cache[n] = im; }).catch(() => {}));
-  const want = n => { const m = manifest[n]; if (!m) return null; return m.atlas ? (atl[m.atlas] ? null : loadAtlas(m.atlas)) : cache[n] ? null : loadOne(n); };
+  const cache = {}, atl = {}, loading = {}, cutting = {};
+  // Sprites are cut out of their atlas page as ImageBitmaps: the browser decodes and crops them off the main thread,
+  // and they stay ready to draw. (Cutting on first draw decoded a whole 8192 px page in the middle of play, a hitch of
+  // up to a second whenever something new came into view, and again whenever the browser had dropped the page.)
+  // animation strips wider than 4096 px are laid out as a grid of frames (art.js frameAt): graphics cards take
+  // textures up to 8192 or 16384 px, and a wider picture was drawn the slow way on every frame
+  const settle = (n, im) => {
+    const m = manifest[n]; cache[n] = im;
+    if (!m.n || m.n < 2 || im.width <= 4096) return;
+    const fw = im.width / m.n, fh = im.height, cols = Math.max(1, Math.floor(4096 / fw)), c = document.createElement('canvas');
+    c.width = Math.round(fw * cols); c.height = fh * Math.ceil(m.n / cols); const x = c.getContext('2d');
+    for (let i = 0; i < m.n; i++) x.drawImage(im, i * fw, 0, fw, fh, (i % cols) * fw, Math.floor(i / cols) * fh, fw, fh);
+    c.cols = cols; cache[n] = c; im.close?.();
+  };
+  const bitmap = (im, n) => {
+    const m = manifest[n];
+    return (cutting[n] = createImageBitmap(im, m.x, m.y, m.w, m.h).then(b => settle(n, b)).catch(() => {
+      const c = document.createElement('canvas'); c.width = m.w; c.height = m.h; c.getContext('2d').drawImage(im, m.x, m.y, m.w, m.h, 0, 0, m.w, m.h); settle(n, c); }));
+  };
+  // a page is decoded once into a bitmap; cutting from that is a cheap copy (cutting from the <img> decoded it again each time)
+  const loadAtlas = a => loading['@' + a] || (loading['@' + a] = loadImage(`assets/sprites/${a}.${atlasExt[a] || 'png'}`).then(async im => {
+    try { atl[a] = await createImageBitmap(im); } catch { atl[a] = im; } }).catch(() => {}));
+  const loadOne = n => loading[n] || (loading[n] = loadImage(`assets/sprites/${n}.${manifest[n]?.ext || 'png'}`).then(async im => { let b = im; try { b = await createImageBitmap(im); } catch { /* drawn as it is */ } settle(n, b); }).catch(() => {}));
+  // ready to draw: loaded, and cut out of its page when it lives in one
+  const want = n => { const m = manifest[n]; if (!m || cache[n]) return null; if (!m.atlas) return loadOne(n);
+    return cutting[n] || (atl[m.atlas] ? bitmap(atl[m.atlas], n) : loadAtlas(m.atlas).then(() => atl[m.atlas] && (cutting[n] || bitmap(atl[m.atlas], n)))); };
   const spr = new Proxy(cache, { get(t, n) {
     if (typeof n !== 'string') return undefined;
     if (n in t) return t[n];
-    const m = manifest[n]; if (!m) return undefined;
-    if (m.atlas && atl[m.atlas]) {
-      const c = document.createElement('canvas'); c.width = m.w; c.height = m.h;
-      c.getContext('2d').drawImage(atl[m.atlas], m.x, m.y, m.w, m.h, 0, 0, m.w, m.h); return (t[n] = c);
-    }
-    want(n); return undefined;
+    if (manifest[n]) want(n);
+    return undefined;
   } });
   A.setPreload(names => Promise.all(names.map(want).filter(Boolean)));
   const eager = Object.keys(manifest).filter(n => !LAZY(n));
   await Promise.all([...eager.map(want).filter(Boolean), ...D.RES.map(r => loadImage(`assets/sprites/icon_${r}.png`).then(im => { cache['icon_' + r] = im; }))]);
+  // pages whose sprites are all cut are let go (the lazy animation pages stay for the battles still to come)
+  for (const a of Object.keys(atl)) if (!Object.entries(manifest).some(([n, m]) => m.atlas === a && !cache[n])) { atl[a].close?.(); delete atl[a]; }
   const ground = await loadImage('assets/ground.png');
   const texNames = [...new Set([...D.TERRAIN_TEX, ...['snow', 'scrap', 'shale', 'glass', 'ash', 'rust', 'thorn', 'silver', 'brood', 'grave'].map(b => 'road_' + b)])];
   const tex = {};
@@ -382,7 +402,7 @@ function setupMenu() {
     const w = cv.clientWidth, h = cv.clientHeight, dpr = pxr();
     if (cv.width !== Math.round(w * dpr)) { cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); }
     g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (REDUCED.matches) return;
     while (parts.length < 70) parts.push({ x: Math.random() * w, y: h + Math.random() * h * 0.5, v: 20 + Math.random() * 50, s: 0.8 + Math.random() * 2.2, ph: Math.random() * 6, life: 0.6 + Math.random() * 0.4 });
     for (const p of parts) {
       p.y -= p.v * dt; p.x += Math.sin(p.y / 50 + p.ph) * 18 * dt;
@@ -691,7 +711,7 @@ function drawPath(g) {
 }
 
 function drawAsh(g, w, h, dt) {
-  if (!opt('ash') || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!opt('ash') || REDUCED.matches) return;
   while (ui.particles.length < 40) ui.particles.push({ x: Math.random() * w, y: Math.random() * h, v: 8 + Math.random() * 18, s: 1 + Math.random() * 1.6, d: Math.random() * 6 });
   g.fillStyle = 'rgba(230,215,195,0.35)';
   for (const p of ui.particles) {
