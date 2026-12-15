@@ -24,7 +24,7 @@ def background(c):
     return np.where(den > 1e-3, num / np.maximum(den, 1e-3), med), med
 
 
-def clean_cut(rgb, keep_colour_glow=False, min_piece=14, gap_tol=11, glow_reach=90, pockets=True):
+def clean_cut(rgb, keep_colour_glow=False, min_piece=14, gap_tol=11, glow_reach=90, pockets=True, glows=True, pocket_min=30):
     c = rgb.astype(np.float32)
     bg, med = background(c)
     diff = c - bg; d = np.sqrt((diff ** 2).sum(2))
@@ -32,6 +32,7 @@ def clean_cut(rgb, keep_colour_glow=False, min_piece=14, gap_tol=11, glow_reach=
     # local flatness: the background is smooth, painted surfaces are not
     m = ndimage.uniform_filter(lum, 5); sd = np.sqrt(np.maximum(ndimage.uniform_filter(lum * lum, 5) - m * m, 0)); flat = sd < 3.2
     pale_glow = (lum >= blum - 3) & (sat < 34) & (((d < glow_reach) & (sd < 5.5)) | ((d < 42) & (sd < 12)))   # glows are smooth, lit rock is not
+    if not glows: pale_glow = (d < 15) & (sd < 4)   # pale bone and stone on the grey: no glow guessing, it eats the walls
     colour_glow = (sat >= 34) & (d < 120) & (lum >= blum - 25)
     bgish = (d < 15) | pale_glow | (colour_glow if keep_colour_glow else False)
     lab, _ = ndimage.label(bgish)
@@ -43,7 +44,7 @@ def clean_cut(rgb, keep_colour_glow=False, min_piece=14, gap_tol=11, glow_reach=
     pl, pn = ndimage.label(pocket)
     if pn and pockets:
         sz = ndimage.sum(pocket, pl, range(1, pn + 1))
-        fg &= ~np.isin(pl, [i + 1 for i, s in enumerate(sz) if s >= 30])
+        fg &= ~np.isin(pl, [i + 1 for i, s in enumerate(sz) if s >= pocket_min])
     fg = ndimage.binary_opening(fg, iterations=1)
     fl, fn = ndimage.label(fg)
     if fn:

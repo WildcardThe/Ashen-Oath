@@ -77,7 +77,7 @@ DUAL = {'turncoat', 'turncoat_u', 'desecrator', 'desecrator_u'}
 SHEET_OPTS = {('blastgob_u', 'move'): {'nrows': 4}, ('blastgob_u', 'shoot'): {'nrows': 4},
               ('junkgod_u', 'move'): {'nrows': 4}, ('scarab_u', 'move'): {'nrows': 4},
               ('shard', 'attack'): {'lines': True, 'fixed': True, 'inset': 3}, ('colossus_u', 'attack'): {'lines': True, 'fixed': True, 'inset': 3}, ('rokkit', 'move'): {'fixed': True},
-              ('hellsteed', 'move'): {'lines': True, 'fixed': True, 'rows': 4, 'inset': 3}}
+              ('hellsteed', 'move'): {'fixed': True, 'rows': 4, 'inset': 4}}
 
 
 def erase_grid_lines(path):

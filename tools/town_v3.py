@@ -88,6 +88,9 @@ MIRROR = {'hollow': {'hall', 'dw5'}, 'grave': {'hall', 'dw5', 'dw1', 'dw3'}}   #
 MOVE = {f: {p: (x * DW / w, y * DW / w) for p, (x, y) in m.items()} for f, (w, m) in _MOVES.items()}
 
 
+PALE = {'grave'}   # bone-white buildings: lit walls look like pale glow to the cutter
+
+
 def fade_borders(rgba, frac=0.1):
     # smoke, banners or spires that run off the source picture would end in a hard straight line:
     # fade whatever runs off the top border out softly instead (sides are left alone: ground patches reach them)
@@ -101,7 +104,7 @@ def fade_borders(rgba, frac=0.1):
 
 def cut(fac, code):
     a = np.asarray(Image.open(f'{SRC}/{fac}/{code}.jpg').convert('RGB'))[4:-4, 4:-4]
-    rgba = clean_cut(a)
+    rgba = clean_cut(a, glows=fac not in PALE, pocket_min=600 if fac in PALE else 30)
     rgba = fade_borders(rgba)
     ys, xs = np.nonzero(rgba[..., 3] > 10)
     return rgba[ys.min():ys.max() + 1, xs.min():xs.max() + 1]

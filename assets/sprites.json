@@ -702,7 +702,7 @@
   "atlas": "atlas_an_3",
   "aext": "webp",
   "x": 0,
-  "y": 2662
+  "y": 2904
  },
  "unit_wraith": {
   "kind": "unit",
@@ -7833,7 +7833,7 @@
   "atlas": "atlas_an_3",
   "aext": "webp",
   "x": 0,
-  "y": 2904
+  "y": 3146
  },
  "anim_harpooner_u_shoot": {
   "kind": "anim",
@@ -21545,21 +21545,21 @@
  },
  "anim_hellsteed_move": {
   "kind": "anim",
-  "w": 6540,
+  "w": 6620,
   "h": 240,
   "n": 20,
-  "fw": 327,
+  "fw": 331,
   "fh": 240,
-  "ax": 0.4491,
+  "ax": 0.4507,
   "ay": 1.0,
-  "body": 0.9945,
-  "src": 182,
+  "body": 0.9889,
+  "src": 180,
   "hit": 13,
   "ext": "webp",
   "atlas": "atlas_an_3",
   "aext": "webp",
   "x": 0,
-  "y": 3146
+  "y": 2662
  },
  "anim_hellsteed_attack": {
   "kind": "anim",
