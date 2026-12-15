@@ -1,0 +1,67 @@
+ASHEN OATH — PROMPTS v2: THE EDGE WHERE LAND MEETS SPACE
+=========================================================
+
+Why a v2
+ - The first set asked for many tiling strips and corners on grey. Image generators painted whole floating islands with a
+   grass or sand top, lit them like a postcard and left grey haze in the gaps, so nothing joined.
+ - v2 asks for only FIVE simple pieces. They are painted on PURE BLACK (#000000), which is what space is in the game, so any
+   dark haze left around the rock simply melts into the starfield instead of showing as a grey box.
+ - The game paints each homeland's own ground on top and only uses these pieces for the rock BELOW and BEYOND the ground line,
+   so no piece may show a grass, snow, sand or ash surface. Top surfaces are cut off by the game anyway.
+
+How to deliver
+ - Name each picture with the code in [brackets] (for example cliff_south.png). Make 2 or 3 versions of each.
+ - Pure flat black background #000000 everywhere around the rock. No stars, no nebula, no planet, no glow on the black.
+ - Same light for every piece: soft warm light from the upper left, a faint cool blue rim light from below.
+ - Neutral dark grey-brown basalt with thin rusty and ash-grey streaks, so it sits under every homeland.
+ - Square-ish framing exactly as written, nothing touching the picture's border except where a piece says so.
+
+
+Shared style text (paste in front of every prompt below)
+--------------------------------------------------------
+Terrain piece for the adventure map of a grimdark sci-fi fantasy strategy game, seen from a high three-quarter angle about 55
+degrees above, painted digital art like classic fantasy strategy game terrain, isolated on a pure flat black background, soft
+warm light from the upper left and a faint cool blue rim light from below, neutral dark grey-brown basalt rock with thin rusty
+and ash-grey streaks and fine cracks, no grass, no snow, no sand, no ground surface on top, no buildings, no plants, no stars,
+no glow, no text.
+
+
+[cliff_south]   — the main piece: the cliff face hanging under the land's south edge (the side the player sees most)
+1536 x 512. A long horizontal band of layered broken basalt cliff. Its TOP edge is a perfectly straight horizontal cut that
+runs right across the picture from the left border to the right border (the game hides it under the ground). Below it the rock
+hangs down in jagged layers and tapers into broken spikes, roots and stalactite points of different lengths, like the torn-off
+underside of a floating island. Uneven bottom outline, deepest in a few places, short in others. The left and right ends are
+plain cut rock of the same height so copies can sit side by side. Pure black below and around the rock.
+
+[cliff_side]   — the narrow side face for the east and west edges
+512 x 1024. A tall narrow vertical band of the same rock seen from the side: its LEFT edge is a perfectly straight vertical
+cut from the top border to the bottom border (hidden under the ground), and the rock juts out to the right in short broken
+steps, ledges and spikes, never wider than half the picture. The top and bottom ends are plain cut rock so copies stack.
+Pure black to the right. (The game mirrors it for the other side.)
+
+[cliff_corner]   — the outer corner where the south cliff turns into the side face
+768 x 768. The top-left quarter is a square of cut rock with straight top and left edges (hidden under the ground). From it the
+south cliff hangs down along the bottom and the side face juts out along the right, meeting in one big jagged hanging point
+at the lower right, the longest spike of the set, with a few chunks breaking off diagonally. Pure black around it.
+
+[rim_north]   — the thin lip along the land's north edge (seen from above, so almost no face shows)
+1536 x 192. A low ragged lip of broken rock: a perfectly straight horizontal cut along the BOTTOM border (hidden under the
+ground), and above it an uneven crumbling edge only a few rock-heights tall, with small chips and cracks, and a dark shadow
+line just above the cut. Left and right ends plain so copies sit side by side. Pure black above.
+
+[drift_rocks]   — loose pieces that float near the edges and break up repetition
+1024 x 1024. Eight to ten separate small floating rock chunks of different sizes, spread apart with clear black space between
+every one (none touching another or the border): two fist-sized pebbles, a few boulders, one flat slab, one larger chunk with
+a spiky underside like a tiny floating island. Same rock, same light.
+
+
+OPTIONAL — [edge_glow]
+1536 x 384. Only light, no rock: a soft cold blue-violet glow band rising from the bottom border and fading out upward, like
+starlight catching dust under a cliff. Pure black elsewhere. (Laid under the cliff pieces at low strength.)
+
+
+ONE-LINE VERSION (for generators that only take short prompts; change the code and shape words per piece)
+-------------------------------------------------------------------------------------------------------
+Long horizontal band of jagged dark basalt cliff hanging down from a straight cut top edge, broken spikes and roots below,
+grimdark strategy game terrain, painted, high three-quarter view, soft upper-left light, faint blue rim light from below,
+isolated on pure black, no ground surface, no stars, no text.
