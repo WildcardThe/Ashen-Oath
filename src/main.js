@@ -10,6 +10,7 @@ import { buildSetup, menuIcon, menuIconsReady } from './setup.js';
 import { TEMPLATES, MAP_SIZES, SIZE_NAMES, generateMap, roadSide, templateFor } from './map.js';
 import Audio from './audio.js';
 import { createEditor } from './editor.js';
+import * as Ach from './achievements.js';
 
 const { G, io } = Gm;
 const $ = s => document.querySelector(s);
@@ -236,6 +237,7 @@ const OPT_DEFS = {
   sfx: { label: 'Sound effects volume', hint: 'Weapons, impacts, spells and interface sounds.', choices: { off: 'Off', low: 'Low', mid: 'Medium', high: 'High' }, def: 'high' },
   ash: { label: 'Falling ash', hint: 'Ambient ash drifting over the map.', choices: { true: 'On', false: 'Off' }, def: true },
   intro: { label: 'Intro at start', hint: 'Play the intro trailer when the game opens.', choices: { true: 'On', false: 'Off' }, def: true },
+  herald: { label: 'Turn summary (herald)', hint: 'At the start of your turn a herald lists what changed: buildings you can raise, fresh troops, enemies near your towns, mines lost.', choices: { true: 'On', false: 'Off' }, def: true },
   shake: { label: 'Screen shake in battle', hint: 'Heavy blows and explosions shake the battlefield.', choices: { true: 'On', false: 'Off' }, def: true },
 };
 let OPTS = {};
@@ -358,9 +360,11 @@ function showScreen(name) {
   for (const id of ['intro', 'menu', 'title', 'game', 'farewell']) $('#' + id).hidden = id !== name;
   Audio.music(name === 'game' ? mapMusic() : 'menu');
   if (name === 'menu') refreshMenu();
+  if (name !== 'game') document.getElementById('herald')?.remove();
 }
 function refreshMenu() {
   const id = latestSlot(), m = id && slotIndex()[id];
+  { const pr = Ach.progress(), el = $('#mm-ach-sub'); if (el) el.textContent = `${pr.got} of ${pr.total}`; }
   $('#mm-continue').hidden = !m;
   if (m) $('#mm-continue-sub').textContent = `${/^auto/.test(id) ? 'Autosave' : 'Slot ' + id} · ${D.FACTIONS[m.faction]?.name || ''} · day ${m.day}`;
 }
@@ -370,7 +374,8 @@ function buildMenu() {
   const st = $('#menu-stage');
   st.querySelectorAll('.mm-el').forEach(e => e.remove());
   const h = [`<div class="mm-el mm-title" style="${T.at(105, 52, 400, 80)}">ASHEN OATH</div>`,
-    `<button class="mm-el mm-cont" id="mm-continue" hidden style="${T.at(190, 222, 300, 46)}">Continue<small id="mm-continue-sub"></small></button>`];
+    `<button class="mm-el mm-cont" id="mm-continue" hidden style="${T.at(190, 222, 300, 46)}">Continue<small id="mm-continue-sub"></small></button>`,
+    `<button class="mm-el mm-ach" id="mm-ach" style="${T.at(28, 680, 250, 62)}" title="Achievements"><img src="assets/ui/ach/ach_first_win.webp" alt=""><span>Achievements<small id="mm-ach-sub"></small></span></button>`];
   for (const [id, label, icon, y] of MENU_PLATES) {
     h.push(`<button class="mm-el mm-plate" id="${id}" style="${T.at(1135, y + 18, 195, 50)}">${label}</button>`);
     h.push(`<span class="mm-el mm-emb" style="${T.at(1064, y + 14, 54, 54)}">${menuIcon(icon)}</span>`);
@@ -397,15 +402,17 @@ function setupMenu() {
   $('#mm-continue').onclick = () => { const id = latestSlot(); if (id && readSlot(id)) enterGame(); };
   $('#mm-new').onclick = async () => {
     const mode = await modal({ title: 'New Game', html: '<p class="muted">Multiplayer is played at this computer: players take their turns one after another, each seeing only what their own commanders have discovered.</p>',
-      buttons: [{ label: 'Single Player', value: 'sp', primary: true }, { label: 'Multiplayer', value: 'mp' }, { label: 'Custom map', value: 'custom' }, { label: 'Map Editor', value: 'editor' }, { label: 'Back', value: null, cancel: true }] });
+      buttons: [{ label: 'Single Player', value: 'sp', primary: true }, { label: 'Multiplayer', value: 'mp' }, { label: 'Tutorial', value: 'tutorial' }, { label: 'Custom map', value: 'custom' }, { label: 'Map Editor', value: 'editor' }, { label: 'Back', value: null, cancel: true }] });
     if (!mode) return;
     if (mode === 'editor') return Editor.start();
+    if (mode === 'tutorial') return startTutorial();
     if (mode === 'custom') return Editor.playSaved();
     setupTitle(mode); showScreen('title');
   };
   $('#mm-load').onclick = () => showSlots('load');
   $('#mm-options').onclick = () => showOptions();
   $('#mm-credits').onclick = () => showCredits();
+  $('#mm-ach').onclick = () => showAchievements();
   $('#mm-quit').onclick = async () => {
     const v = await modal({ title: 'Quit Ashen Oath?', html: '<p>Your last autosave is kept.</p>', buttons: [{ label: 'Stay', value: false, cancel: true }, { label: 'Quit', value: true, primary: true }] });
     if (!v) return;
@@ -451,6 +458,7 @@ function enterGame() {
   requestAnimationFrame(() => { centerOn(h || Gm.townsOf(VP())[0]); });
   updateUI();
   toast(`Day ${G.s.day}. Your commanders await orders.`);
+  if (G.s.tutorial) resumeTutorial();
   // a custom map tells its story and its conditions once, on the first day
   const sc = G.s.scenario;
   if (sc && G.s.day === 1 && !sc.shown) { sc.shown = true; setTimeout(() => modal({ title: esc(G.s.mapName || 'Custom map'), cls: 'metal', html: `${sc.desc ? `<p>${esc(sc.desc)}</p>` : ''}${sc.text ? `<p class="muted">${esc(sc.text)}</p>` : ''}` }), 400); }
@@ -598,6 +606,12 @@ function frame(t) {
     g.strokeStyle = 'rgba(240,207,114,0.9)'; g.lineWidth = 2; g.beginPath(); g.ellipse(cx, cy, TS * 0.38, TS * 0.13, 0, 0, Math.PI * 2); g.stroke();
   }
   drawPath(g);
+  if (ui.tutMark) {   // the advisor's marker: a pulsing gold ring with an arrow above the spot
+    const m = ui.tutMark, cx = m.x * TS + TS / 2, cy = m.y * TS + TS / 2, k = (performance.now() % 1200) / 1200;
+    g.save(); g.strokeStyle = `rgba(255,214,110,${1 - k})`; g.lineWidth = 3; g.beginPath(); g.ellipse(cx, cy + 10, 18 + 16 * k, 9 + 8 * k, 0, 0, Math.PI * 2); g.stroke();
+    const ay = cy - 44 - 6 * Math.sin(performance.now() / 200);
+    g.fillStyle = '#ffd66e'; g.strokeStyle = '#000'; g.lineWidth = 2; g.beginPath(); g.moveTo(cx, ay + 16); g.lineTo(cx - 11, ay); g.lineTo(cx - 4, ay); g.lineTo(cx - 4, ay - 12); g.lineTo(cx + 4, ay - 12); g.lineTo(cx + 4, ay); g.lineTo(cx + 11, ay); g.closePath(); g.fill(); g.stroke(); g.restore();
+  }
   // shimmering acid pools and rivers
   for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
     const T = s.tiles[y * s.W + x];
@@ -994,6 +1008,7 @@ async function endTurn() {
     const ok = await modal({ title: 'End turn?', html: '<p>Some of your commanders can still move.</p>', buttons: [{ label: 'Keep playing', value: false, cancel: true }, { label: 'End turn', value: true, primary: true }] });
     if (!ok) return;
   }
+  closeHerald();
   ui.busy = true; ui.path = null; ui.target = null; setBusy(true); Audio.sfx('turn');
   await Gm.endTurn();
   ui.busy = false; setBusy(false);
@@ -1973,10 +1988,13 @@ io.turnStart = async () => {
   ui.selId = h ? h.id : null; if (h) ui.focus = 'hero';
   if (h && h.dest) planPath(h, h.dest.x, h.dest.y, false);
   if (h) centerOn(h);
+  Ach.checkState(s, VP());
+  showHerald();
   toast(`Day ${s.day}. ${(s.day - 1) % 7 === 0 ? 'A new week: troops have mustered in your towns.' : hotSeat() ? `${esc(s.players[VP()].name)}'s turn.` : 'Your turn.'}`);
   updateUI();
 };
 io.gameOver = kind => {
+  Ach.onGameOver(G.s, kind);
   const s = G.s, win = kind === 'victory', me = VP(), q = (s.stats || {})[me] || { won: 0, lost: 0, slain: 0, fallen: 0 };
   const text = s.overReason ? esc(s.overReason) : win ? (hotSeat() || (s.winners || []).length > 1 ? `The war is over. Victory to ${esc((s.winners || []).join(' and '))}.` : 'The enemy is broken. The sector is yours.') : 'Your last stronghold has fallen and your commanders are dead.';
   const month = Math.floor((s.day - 1) / 28) + 1, week = Math.floor(((s.day - 1) % 28) / 7) + 1, day = ((s.day - 1) % 7) + 1;
@@ -1996,13 +2014,126 @@ io.gameOver = kind => {
   }, 300);
 };
 
+// ---------------- tutorial: the advisor walks a new player through the basics ----------------
+const TUT_STEPS = [
+  { pose: 'neutral', title: 'Welcome, commander', text: 'I am Castellan Ordo, and I will see you through your first day. This is the war map. Your commander stands beside your town. <b>Click a spot on the map</b> to plot a path, then <b>click it again</b> to march.',
+    done: t => { const h = Gm.heroesOf(0)[0]; return h && (h.x !== t.hx || h.y !== t.hy); } },
+  { pose: 'pointing', title: 'Supplies', text: 'Resources lie scattered across the land. <b>Walk onto the heap of auramite</b> I have marked to gather it. Auramite pays for buildings and troops.',
+    skipIf: t => !t.pile, focus: t => G.s.objects[t.pile], done: t => !G.s.objects[t.pile] },
+  { pose: 'warning', title: 'First blood', text: 'Wild creatures block the road ahead. <b>Walk into them to attack.</b> The colour of their badge tells you how dangerous they are.',
+    battle: 'In battle, <b>point at an enemy</b>: the panel beside the cursor shows the damage you deal, how many fall, and what they strike back with. Click to attack. <b>Quick (Q)</b> settles a fight instantly.',
+    skipIf: t => !t.monster, focus: t => G.s.objects[t.monster], done: t => !G.s.objects[t.monster] },
+  { pose: 'pointing', title: 'Your town', text: 'Well fought. Now <b>open your town</b>: click it on the map, or in the town list on the right.',
+    done: () => !!document.querySelector('.townv') },
+  { pose: 'neutral', title: 'Build', text: 'A town may raise <b>one building each day</b>. Open the <b>Town Hall</b> (or the construction button) and build something. Dwellings give new troops, the Hall gives income, the Fort gives walls.',
+    done: t => { const tw = G.s.objects[t.town]; return tw && Object.keys(tw.built).length > t.built; } },
+  { pose: 'pointing', title: 'Recruit', text: 'Troops muster in your dwellings every week. <b>Recruit some</b>: click a dwelling in the town, or use <b>Recruit all</b>. A commander in the town takes them along.',
+    start: t => { t.army = tutArmy(); }, done: t => tutArmy() > (t.army || 0) },
+  { pose: 'neutral', title: 'End the day', text: 'When your commanders have used their movement, <b>end the turn</b> with the button at the bottom right, or press <b>E</b>. The enemy acts, then a new day begins.',
+    done: () => G.s.day >= 2 },
+  { pose: 'pleased', title: 'Ready', text: 'You have the basics: march, gather, fight, build, recruit. The enemy stronghold lies somewhere on this map: <b>find it and take it</b>. Press <b>H</b> for help any time. Good hunting, commander.', final: true },
+];
+function tutArmy() { const t = G.s.tutorial, tw = t && G.s.objects[t.town]; let n = 0; for (const h of Gm.heroesOf(0)) for (const st of h.army) n += st ? st.count : 0; if (tw) for (const st of tw.garrison) n += st ? st.count : 0; return n; }
+function startTutorial() {
+  Gm.newGame({ seed: 20261, template: 'duel', size: 'S', aiLevel: 0, monsters: 1, treasure: 1, weekEvents: false,
+    players: [{ faction: 'concord', human: true, team: 0, name: 'You' }, { faction: 'hollow', human: false, team: 1 }] });
+  Gm.tutorialSetup(); enterGame(); writeSlot(autoSlot(), true);
+}
+let tutTimer = null;
+function tutorialTick() {
+  const t = G.s && G.s.tutorial, el = document.getElementById('advisor');
+  if (!t || $('#game').hidden) { if (el) el.remove(); return; }
+  let st = TUT_STEPS[t.step];
+  while (st && st.skipIf && st.skipIf(t)) { t.step++; st = TUT_STEPS[t.step]; }
+  if (!st) { endTutorial(); return; }
+  if (t.started !== t.step) { t.started = t.step; st.start?.(t); const f = st.focus?.(t); if (f) { centerOn(f); ui.tutMark = { x: f.x, y: f.y }; } else ui.tutMark = null; }
+  if (!st.final && st.done(t)) { t.step++; ui.tutMark = null; Audio.sfx('buff'); return tutorialTick(); }
+  const inBattle = !$('#combat').hidden, text = inBattle && st.battle ? st.battle : st.text;
+  const key = `${t.step}|${inBattle}`;
+  if (el && el.dataset.key === key) return;
+  const box = el || document.createElement('div'); box.id = 'advisor'; box.className = 'advisor' + (inBattle ? ' battle' : '') + (el ? ' in' : ''); box.dataset.key = key;
+  box.innerHTML = `<img class="adv-face" src="assets/ui/advisor/adv_${st.pose}.webp" alt=""><div class="adv-say"><small>Step ${Math.min(t.step + 1, TUT_STEPS.length)} of ${TUT_STEPS.length}</small><h4>${st.title}</h4><p>${text}</p>
+    <div class="adv-btns">${st.final ? '<button class="btn sm primary" data-a="end">Finish tutorial</button>' : '<button class="btn sm" data-a="next" title="Skip this step">Skip step</button><button class="btn sm" data-a="end">End tutorial</button>'}</div></div>`;
+  if (!el) { document.body.append(box); requestAnimationFrame(() => box.classList.add('in')); }
+  box.querySelectorAll('[data-a]').forEach(b => { b.onclick = () => { if (b.dataset.a === 'end') endTutorial(); else { t.step++; tutorialTick(); } }; });
+}
+function endTutorial() { if (G.s) G.s.tutorial = null; ui.tutMark = null; document.getElementById('advisor')?.remove(); }
+function resumeTutorial() { clearInterval(tutTimer); tutTimer = setInterval(tutorialTick, 400); tutorialTick(); }
+
+// ---------------- turn summary: the herald ----------------
+function heraldItems() {
+  const s = G.s, me = VP(), p = s.players[me], items = [];
+  const towns = Gm.townsOf(me);
+  // mines taken from us since our last turn
+  const mines = Object.values(s.objects).filter(o => o.type === 'mine');
+  const mine = new Set(mines.filter(o => o.owner === me).map(o => o.id));
+  const snap = (s.heraldMines || (s.heraldMines = {}));
+  for (const id of snap[me] || []) if (!mine.has(id)) { const o = s.objects[id]; if (o) items.push({ kind: 'bad', text: `${D.RES_INFO[o.res].name} mine lost${o.owner != null ? ` to ${s.players[o.owner].name}` : ''}`, at: o }); }
+  snap[me] = [...mine];
+  // enemy commanders seen near our towns
+  for (const t of towns) for (const e of Object.values(s.heroes)) {
+    if (!Gm.isEnemy(e.owner, me) || !p.explored[e.y * s.W + e.x]) continue;
+    const d = Math.max(Math.abs(e.x - t.x), Math.abs(e.y - t.y));
+    if (d <= 10) items.push({ kind: 'bad', text: `${e.name} is ${d} leagues from ${t.name}`, at: e });
+  }
+  // fresh troops at the start of a week
+  if ((s.day - 1) % 7 === 0 && s.day > 1) for (const t of towns) {
+    const n = Object.values(t.avail || {}).reduce((a, b) => a + b, 0);
+    if (n > 0) items.push({ kind: 'good', text: `${n} fresh troops muster in ${t.name}`, town: t });
+  }
+  // buildings that can be raised today
+  for (const t of towns) {
+    const can = D.BUILD_ORDER.filter(id => Gm.buildStatus(t, id, p.res) === 'ok');
+    if (can.length) items.push({ kind: 'info', text: `${t.name} can raise ${can.length === 1 ? D.buildingName(t.faction, can[0]) : `${can.length} buildings (${D.buildingName(t.faction, can[can.length - 1])}…)`}`, town: t });
+  }
+  // commanders still idle with an empty army slot and gold to spare are left to the player
+  return items.slice(0, 7);
+}
+function closeHerald() { const el = document.getElementById('herald'); if (el) { el.classList.remove('in'); setTimeout(() => el.remove(), 300); } }
+function showHerald() {
+  closeHerald();
+  if (!opt('herald') || G.s.tutorial) return;
+  const items = heraldItems(); if (!items.length) return;
+  const el = document.createElement('div'); el.id = 'herald'; el.className = 'herald';
+  el.innerHTML = `<img class="hr-face" src="assets/ui/advisor/herald.webp" alt=""><div class="hr-body"><h4>Dispatches · day ${G.s.day}</h4><ul>${items.map((it, i) => `<li class="${it.kind}" data-i="${i}">${esc(it.text)}</li>`).join('')}</ul></div><button class="hr-x" title="Close">✕</button>`;
+  document.body.append(el);
+  requestAnimationFrame(() => el.classList.add('in'));
+  el.querySelector('.hr-x').onclick = closeHerald;
+  el.querySelectorAll('li').forEach(li => { li.onclick = () => { const it = items[+li.dataset.i]; if (it.town) { closeHerald(); openTown(it.town); } else if (it.at) { centerOn(it.at); updateUI(); } }; });
+  setTimeout(() => { if (el.isConnected) closeHerald(); }, 20000);
+}
+
+// ---------------- achievements ----------------
+io.afterBattle = info => { Ach.onBattle(G.s, info); for (const o of info.owners) if (o != null && G.s.players[o]?.human) Ach.checkState(G.s, o); };
+io.event = (what, pid) => Ach.onEvent(G.s, pid, what);
+// a medal slides in at the top of the screen; several in a row wait their turn
+const achQueue = []; let achBusy = false;
+Ach.onUnlock(a => { achQueue.push(a); if (!achBusy) nextAchPop(); });
+function nextAchPop() {
+  const a = achQueue.shift(); if (!a) { achBusy = false; return; }
+  achBusy = true; Audio.sfx('levelup');
+  const el = document.createElement('div'); el.className = 'ach-pop';
+  el.innerHTML = `<img src="${Ach.medal(a.id)}" alt=""><div><small>Achievement unlocked</small><b>${esc(a.name)}</b><span>${esc(a.desc)}</span></div>`;
+  document.body.append(el);
+  requestAnimationFrame(() => el.classList.add('in'));
+  setTimeout(() => { el.classList.remove('in'); setTimeout(() => { el.remove(); nextAchPop(); }, 500); }, 4200);
+}
+function showAchievements() {
+  const pr = Ach.progress();
+  const cards = Ach.ACHIEVEMENTS.map(a => { const at = Ach.unlockedAt(a.id);
+    return `<div class="ach-card ${at ? 'got' : 'locked'}"><img src="${Ach.medal(a.id)}" alt=""><b>${esc(a.name)}</b><small>${esc(a.desc)}</small>${at ? `<em>${new Date(at).toLocaleDateString()}</em>` : '<em>Locked</em>'}</div>`; }).join('');
+  const fac = D.PLAYABLE_FACTIONS.map(f => `<span class="${pr.wins.includes(f) ? 'on' : ''}" title="${esc(D.FACTIONS[f].name)}">${esc(D.FACTIONS[f].name)}</span>`).join('');
+  return modal({ title: `Achievements · ${pr.got} / ${pr.total}`, cls: 'metal achwin', html: `<div class="ach-grid">${cards}</div><p class="ach-fac"><b>Victories by faction:</b> ${fac}</p>`,
+    buttons: [{ label: 'Close', value: null, primary: true }] });
+}
+
 // ---------------- week announcement & kingdom overview ----------------
 function showWeek() {
   const e = G.s.weekEvent; if (!e) return;
   const pic = e.type === 'unit' ? `<img src="${portrait(e.unit)}" alt="">` : '';
   const scene = `assets/ui/scenes/week_${e.type === 'unit' ? 'creature' : e.type}.webp`;
   const wares = e.type === 'merchant' && e.stock.length ? `<div class="wk-wares">${e.stock.map(id => `<button class="btn sm" data-buy="${id}" title="${esc(D.ARTIFACTS[id].desc || '')}">${esc(D.ARTIFACTS[id].name)} · ${Gm.merchantPrice(id).toLocaleString()}</button>`).join('')}</div>` : '';
-  return modal({ title: `Week ${e.week}`, cls: 'weekev', html: `<img class="wk-scene" src="${scene}" alt=""><div class="uinfo">${pic}<div><h3 class="wk">${esc(e.title)}</h3><p>${esc(e.desc)}</p>${wares}</div></div>`,
+  return modal({ title: `Week ${e.week}`, cls: 'weekev metal', html: `<img class="wk-scene" src="${scene}" alt=""><div class="uinfo">${pic}<div><h3 class="wk">${esc(e.title)}</h3><p>${esc(e.desc)}</p>${wares}</div></div>`,
     onMount: wrap => wrap.querySelectorAll('[data-buy]').forEach(b => { b.onclick = () => {
       const h = Gm.merchantBuy(VP(), b.dataset.buy);
       if (!h) { toast('Not enough auramite, or no commander to carry it.'); Audio.sfx('deny'); return; }

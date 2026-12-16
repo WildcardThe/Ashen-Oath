@@ -474,7 +474,7 @@ export async function moveHero(h, path) {
     setVesselDir(h, st.x - h.x, st.y - h.y);
     if (o || other) { h.mp -= c; await interact(h, st.x, st.y); return 'interact'; }
     if (h.boat && s.tiles[i].t !== 11) {   // stepping ashore: the vessel stays moored where it was, the day's march ends
-      addObj({ type: 'vessel', x: h.x, y: h.y }); h.boat = false;
+      addObj({ type: 'vessel', x: h.x, y: h.y }); h.boat = false; io.event?.('void', h.owner);
       h.x = st.x; h.y = st.y; h.mp = 0; h.safe = false;
       reveal(h.owner, h.x, h.y, heroSight(h)); await io.boardFx?.(h); await io.step?.(h);
       return 'done';
@@ -518,7 +518,7 @@ export function dig(h) {
   if (h.mp < maxMp(h)) return `${h.name} needs a full day's movement to dig.`;
   T.pit = true; h.mp = 0;
   if (s.grail && !s.grail.found && s.grail.x === h.x && s.grail.y === h.y) {
-    s.grail.found = true; s.grail.finder = h.owner; giveArtifact(h, 'ashenheart');
+    s.grail.found = true; s.grail.finder = h.owner; giveArtifact(h, 'ashenheart'); io.event?.('grail', h.owner);
     if (s.scenario) setTimeout(checkElimination, 0);
     return `${h.name}'s diggers strike something buried deep: THE ASHEN HEART! Bring it to one of your towns to raise a Grail monument.`;
   }
@@ -1215,6 +1215,10 @@ async function runBattle(att, def, opts = {}) {
       if (r.winner === i && r.retreated !== i) q.won++; else q.lost++;
       for (const x of b.stacks) { const n = x.start - Math.max(0, x.count); if (n > 0) { if (x.side === i) q.fallen += n; else q.slain += n; } }
     });
+    // achievements read the battle from here
+    const lost = [0, 0], str = [0, 0];
+    for (const x of b.stacks) { if (x.summoned) continue; lost[x.side] += Math.max(0, x.start - Math.max(0, x.count)); str[x.side] += x.start * unitValue(x.type); }
+    io.afterBattle?.({ owners: [att.owner, def.owner], winner: r.winner, retreated: r.retreated, lost, str, siege: !!opts.siege, enemyCount: b.stacks.length });
   }
   // war machines destroyed in the fight are gone
   [att, def].forEach((sd, i) => { if (sd.hero && r.machinesLost[i].length) { sd.hero.machines = (sd.hero.machines || []).filter(m => !r.machinesLost[i].includes(m)); message(`${sd.hero.name} lost ${r.machinesLost[i].map(m => UNITS[MACHINES[m]].name).join(' and ')} in the battle.`, sd.owner); } });
@@ -1401,6 +1405,29 @@ export function merchantBuy(pid, id) {
   if (!h) return null;
   p.res.auramite -= merchantPrice(id); e.stock.splice(e.stock.indexOf(id), 1); giveArtifact(h, id);
   return h;
+}
+
+// ---------- tutorial ----------
+// Puts a small resource heap and a weak band of creatures on the road near the first commander, both reachable
+// today, so the advisor can walk a new player through gathering and a first battle.
+export function tutorialSetup() {
+  const s = G.s, h = heroesOf(0)[0]; if (!h) return null;
+  const town = townsOf(0)[0];
+  const paths = computePaths(h);
+  const spots = [];
+  for (let y = 1; y < s.H - 1; y++) for (let x = 1; x < s.W - 1; x++) {
+    const i = y * s.W + x, d = paths.dist[i];
+    if (!isFinite(d) || !s.players[0].explored[i] || objAt(x, y) || heroAt(x, y) || isGuarded(i) || !passable(s.tiles[i])) continue;
+    if (!s.players[0].explored[i - 1] || !s.players[0].explored[i + 1] || !s.players[0].explored[i - s.W]) continue;   // well inside the seen land
+    if (town && Math.max(Math.abs(x - town.x), Math.abs(y - town.y)) < 3) continue;
+    spots.push({ x, y, d });
+  }
+  const near = (lo, hi, avoid) => spots.filter(p => p.d >= lo && p.d <= hi && !(avoid && Math.max(Math.abs(p.x - avoid.x), Math.abs(p.y - avoid.y)) < 3)).sort((a, b) => a.d - b.d)[0];
+  const pp = near(250, 600), mp = near(700, 1100, pp);
+  const pile = pp ? addObj({ type: 'pile', res: 'auramite', amount: 750, x: pp.x, y: pp.y }) : null;
+  const mon = mp ? addObj({ type: 'monster', unit: 'scuttler', count: 6, noJoin: true, x: mp.x, y: mp.y }) : null;
+  s.tutorial = { step: 0, pile: pile && pile.id, monster: mon && mon.id, hx: h.x, hy: h.y, town: town && town.id, built: town ? Object.keys(town.built).length : 0 };
+  return s.tutorial;
 }
 
 // ---------- kingdom ----------
