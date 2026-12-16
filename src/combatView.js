@@ -810,12 +810,14 @@ export function runCombatView(b, humanSideArg, opts) {
       else if (k === 'w') btn('#cb-wait').click();
       else if (k === 'd') btn('#cb-defend').click();
       else if (k === 'a') btn('#cb-auto').click();
+      else if (k === 'q') btn('#cb-quick').click();
       else if (k === 's') btn('#cb-spell').click();
     };
     document.addEventListener('keydown', onKey);
 
     btn('#cb-wait').onclick = () => { const a = b.stacks[b.active]; if (V.pending && a) { const ev = C.actWait(b, a); if (ev) submit(ev); } };
     btn('#cb-defend').onclick = () => { const a = b.stacks[b.active]; if (V.pending && a) { const ev = C.actDefend(b, a); if (ev) submit(ev); } };
+    btn('#cb-quick').onclick = () => { if (b.over || V.quick) return; V.quick = true; V.auto = true; if (V.pending) submit([]); hud(); };
     btn('#cb-auto').onclick = () => { V.auto = !V.auto; if (V.auto && V.pending) submit([]); hud(); };
     btn('#cb-retreat').onclick = () => {
       if (!V.pending || !b.sides[humanSide].hero) return;
@@ -874,6 +876,7 @@ export function runCombatView(b, humanSideArg, opts) {
       btn('#cb-retreat').disabled = !mine || !b.sides[humanSide].hero;
       btn('#cb-retreat').textContent = V.retreatArm ? 'Confirm retreat' : 'Retreat';
       btn('#cb-auto').classList.toggle('on', V.auto);
+      btn('#cb-quick').disabled = b.over || !!V.quick;
     }
     function showInfo(s) {
       const box = $('#cb-info');
@@ -890,12 +893,22 @@ export function runCombatView(b, humanSideArg, opts) {
     async function loop() {
       if (b.q.length) await play(b.q.splice(0));
       while (!b.over) {
+        if (V.quick) {
+          C.autoBattle(b); b.q = [];
+          // snap the field to the outcome: the fallen fade out, survivors stand where they ended
+          for (const st of b.stacks) {
+            if (!V.disp.has(st.id)) V.disp.set(st.id, { ...vis(st), count: st.count, alpha: st.count > 0 ? 1 : 0, flash: 0, lx: 0, ly: 0, rot: 0, dead: st.count <= 0 });
+            const d = V.disp.get(st.id), v = vis(st); d.nx = v.nx; d.ny = v.ny; d.count = st.count; d.lx = 0; d.ly = 0; d.dead = st.count <= 0;
+          }
+          break;
+        }
         const s = b.stacks[b.active]; if (!s) break;
         if (humanSides.includes(s.side)) humanSide = s.side;
         hud();
         if (s.side !== humanSide || V.auto) {
           await sleep((V.auto ? 120 : 340) * (opts.speed || 1));
           if (b.over) break;
+          if (V.quick) continue;
           const cast = C.aiCast(b, s.side);
           if (cast) { await play(cast); if (b.over) break; }
           if (b.stacks[b.active] !== s) continue;
@@ -939,6 +952,7 @@ export function runCombatView(b, humanSideArg, opts) {
         el.innerHTML = `<h2 class="${won ? 'win' : 'lose'}">${ret ? 'Retreat' : won ? 'Victory' : 'Defeat'}</h2>
           <p>${ret ? `${esc(h.name)} withdraws from the field. The army is lost.` : won ? 'The field is yours.' : 'Your forces have been destroyed.'}</p>
           <div class="cas"><div><h4>Your losses</h4>${lossList(humanSide)}</div><div><h4>Enemy losses</h4>${lossList(1 - humanSide)}</div></div>
+          ${V.quick ? '<p class="muted small">The rest of the battle was decided by quick combat.</p>' : ''}
           ${won && h ? `<p class="xp">${esc(h.name)} gains ${xp} experience.</p>` : ''}
           <button class="btn primary" id="cb-continue">Continue</button>`;
         el.hidden = false;
