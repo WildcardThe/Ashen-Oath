@@ -170,7 +170,7 @@ print('town', len(town_meta), 'pieces', len(manifest))
 mc = trim(img('Commander 1'))
 mc = mc.resize((820, round(mc.height * 820 / mc.width)), Image.LANCZOS)
 ma = np.asarray(mc).copy(); ma[..., 3] = np.where(ma[..., 3] < 40, 0, ma[..., 3])
-Image.fromarray(ma).save(os.path.join(ROOT, 'assets', 'menu_commander.webp'), quality=90)
+Image.fromarray(ma).save(os.path.join(ROOT, 'assets', 'source', 'menu_old', 'menu_commander.webp'), quality=90)
 
 # head-focused commander portraits (overrides the plain crops above)
 exec(open(os.path.join(ROOT, 'tools', 'commander_crops.py')).read())
