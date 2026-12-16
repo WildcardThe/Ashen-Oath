@@ -1,0 +1,180 @@
+ASHEN OATH — PROMPTS: NEW MAIN MENU PAINTING, RANDOM MENU BACKGROUNDS, NEW FRAMES, EXTRAS
+=========================================================================================
+
+Name every file with the code in [brackets] (for example menu_main.png). Make 2 versions of anything that comes out
+wrong and send the better one.
+
+WHY A NEW MENU PAINTING
+The current menu picture has a soldier in heavy power armour with shoulder pads and a gothic flying battleship. Both
+look too much like a famous tabletop sci-fi universe. I removed the winged emblem under the title plate already, but
+the figure and the ship are the whole picture, so it needs a new painting. Our own designs only: NO power armour with
+huge round shoulder pads, NO double-headed or winged eagles, NO winged skulls, NO gothic cathedral spaceships, NO
+chainswords, NO purity seals (wax seals with paper strips), NO letters or symbols from any existing game.
+
+OUR OWN LOOK (use this in every prompt so the art matches)
+ - Grimdark painted fantasy with rusted machines: heavy blackened steel, brass trim, rivets, chains, cloth banners,
+   embers, ash in the air.
+ - Our heraldry: a crown with a burning sword through it, and a pair of feathered (not mechanical) wings only behind
+   the crown. Colours: soot black, ember orange, tarnished brass, deep teal (the colour of our UI panels).
+ - Soldiers wear layered plate and chain with long tabards and hooded cloaks, not sci-fi armour. Helmets are closed
+   great helms or masks with a vertical slit.
+
+HOW THE PICTURES MUST LOOK
+ - SCENES (menu, loading, battle backdrops): fill the whole picture edge to edge, 16:9, at least 1920 x 1080, no
+   text, no letters, no logo, no watermark, no frame, no border, no buttons, no UI.
+ - FRAMES: see Part 3; they have their own rules.
+ - Negative prompt (if your tool has one): text, letters, logo, watermark, frame, border, user interface, buttons,
+   power armour, space marine, shoulder pads, eagle, aquila, winged skull, cathedral spaceship, chainsword.
+
+
+PART 1 — THE NEW MAIN MENU PAINTING  [menu_main]
+================================================
+I draw the title plate, the Continue button, the five menu plates and the Achievements button on top of the painting
+myself, so the picture must have NO plates or buttons in it. It only needs quiet, darker space where they go:
+ - TOP LEFT (left 40 percent, top 25 percent): dark smoky sky, nothing important there; the title sits on it.
+ - RIGHT THIRD (from about 72 percent of the width to the right edge, top to bottom): dark smoke, shadowed ruins or a
+   cliff face; the five menu plates sit there.
+ - BOTTOM LEFT corner: dark rubble; the Achievements button sits there.
+ - The main subject stands in the CENTRE-LEFT, between about 20 and 65 percent of the width.
+
+[menu_main]
+Epic grimdark fantasy painting, wide 16:9, cinematic. A lone armoured commander seen from behind and slightly to the
+side, standing on a ridge of shattered siege engines and broken rusted gears, looking down at a burning fortress-city
+in the valley below. The commander wears layered blackened steel plate over chain mail, a long torn tabard in ember
+orange and soot black, a hooded cloak blowing in the wind, a closed great helm with a vertical slit, a long
+two-handed sword resting point down at their feet, glowing faintly orange along the edge. Beside them a tall war
+banner on a pole: torn black cloth with a brass crown pierced by a burning sword. The city below: jagged towers of
+dark iron and stone, rusted smokestacks, chains between the towers, fires in every street, two armies clashing on the
+plain in front of the gates, tiny figures with torches and teal and green magical light. Sky: heavy black smoke
+lit orange from below, falling embers and ash, a pale sun barely visible through the smoke. The top-left quarter of the
+picture is dark smoky sky with nothing in it. The right third of the picture is in deep shadow: dark smoke drifting
+over a ruined stone wall. Bottom-left corner is dark rubble. Painted in rich detailed digital oil style, strong
+contrast, warm orange light against cold dark steel. No text, no logo, no frame, no buttons, no UI.
+Avoid: power armour, round shoulder pads, space marines, eagles, winged skulls, flying cathedral ships, chainswords.
+
+
+PART 2 — ALTERNATE MENU BACKGROUNDS (the game picks one at random each time it starts)
+=====================================================================================
+Same layout rules as Part 1 (dark empty top-left, dark right third, dark bottom-left, subject centre-left). Same
+painting style, same 16:9 size. One per mood, so the menu feels different each start. Send as many as you like; I
+use every one that keeps the layout.
+
+[menu_alt_siege] — the siege at night
+Epic grimdark fantasy painting, wide 16:9. Night siege: a huge rusted siege tower on iron wheels rolls toward a dark
+fortress wall, ladders against the wall, soldiers in hooded cloaks and layered plate climbing, burning arrows arcing
+across a black sky, a battering ram with a brass ram-head shaped like a crowned fist. Fires reflect in puddles of
+mud. The siege tower stands centre-left; the top-left is dark night sky with smoke; the right third is the black
+shadowed face of the fortress wall with only small torch lights; bottom-left is dark mud and broken shields. Rich
+digital oil painting, orange fire light against deep blue night. No text, no logo, no frame, no UI.
+
+[menu_alt_grave] — the Gravehorn dead march
+Epic grimdark fantasy painting, wide 16:9. A pale cold dawn over a graveyard plain. An army of the risen dead marches
+out of a fog bank: skeletal soldiers in rusted helmets, tattered banners, a huge horned bone-beast carrying a
+lantern-shrine on its back. In the centre-left, a tall robed necromancer-priest with an antlered iron crown raises a
+staff topped with a green flame. Leaning gravestones, dead trees, crows. Top-left: grey fog and sky; right third:
+dark fog and the black silhouette of a crypt; bottom-left: dark grass and broken gravestones. Cold teal and grey
+palette with sickly green glows. Rich digital oil painting. No text, no logo, no frame, no UI.
+
+[menu_alt_scrap] — the scrap horde camp
+Epic grimdark fantasy painting, wide 16:9. Dusk over a vast junkyard camp of brutish green-skinned raiders: towers
+made of welded scrap, a giant rusted war-wagon with spiked wheels, smoke from forges, raiders around bonfires
+hammering crude weapons, a warlord in mismatched scrap armour standing on the war-wagon in the centre-left, raising a
+huge cleaver. Top-left: dusty orange sky and smoke; right third: dark scrap piles in shadow; bottom-left: dark
+mud and wrecked wheels. Rust, orange and olive palette. Rich digital oil painting. No text, no logo, no frame, no UI.
+Avoid: anything that looks like a known orc faction from a game (no checkered patterns, no "glyph" signs, no letters).
+
+[menu_alt_void] — the void gate
+Epic grimdark fantasy painting, wide 16:9. A cracked black stone plain under a starless purple sky. A colossal
+broken ring of dark iron stands upright in the centre-left, and inside it a swirling violet-teal rift tears open,
+lightning crawling along the ring. A small band of cloaked knights in layered plate with torches stand before it,
+tiny against its size, banners with a crown and burning sword. Floating rocks drift near the rift. Top-left: dark
+purple sky; right third: deep black shadow and jagged rocks; bottom-left: dark cracked ground. Cold violet and teal
+glow against black. Rich digital oil painting. No text, no logo, no frame, no UI.
+
+[menu_alt_winter] — the frozen pass
+Epic grimdark fantasy painting, wide 16:9. A mountain pass in a snowstorm. A column of soldiers in fur-lined cloaks
+over layered plate drags a rusted siege engine up a narrow road; a huge stone gatehouse carved into the cliff, its
+gate shaped like a crown, with braziers burning. Centre-left: a mounted commander on an armoured warhorse, banner
+snapping in the wind. Top-left: grey storm sky; right third: dark cliff face in shadow; bottom-left: dark rocks and
+snow. Cold blue-white palette with warm brazier light. Rich digital oil painting. No text, no logo, no frame, no UI.
+
+
+PART 3 — A NEW FRAME TYPE (for message windows, week events, victory and defeat, achievements)
+==============================================================================================
+Right now every window uses the one dark metal frame. A second frame lets me give important windows (victory,
+defeat, achievements, the herald) their own look. A frame is stretched to any size by its edges, so it has strict
+rules:
+ - Square, 1:1, 1024 x 1024.
+ - The frame border is the SAME width on all four sides, about 8 percent of the picture (around 80 px).
+ - The four corners are ornate and may be a little bigger than the border; the four straight edges in between are a
+   plain repeating pattern (rivets, a moulding, a rope pattern), so they can stretch without looking odd.
+ - Do NOT put anything in the middle of an edge (no plate, no skull, no gem in the middle of the top edge).
+ - The centre inside the frame is one plain flat colour: medium grey (#808080). I fill it with my own background.
+ - The outside around the frame is also plain flat medium grey (#808080), so I can cut the frame out.
+ - Lit from the upper left, front view, perfectly straight and symmetrical, no perspective, no text.
+
+[frame_brass] — the victory / honours frame
+Game UI asset, front view: a square ornamental picture frame of polished but worn brass with darker bronze inlay,
+a raised moulding running along all four edges, small rivets evenly spaced along the edges, and in each of the four
+corners an ornate brass corner piece shaped like a small crown with a short burning sword behind it. The frame border
+is the same thin width on all four sides. Perfectly symmetrical, straight, no perspective. The centre inside the
+frame is plain flat medium grey (#808080) and the area outside the frame is also plain flat medium grey (#808080).
+Painted grimdark game art, crisp edges, no text, no glow haze.
+
+[frame_iron] — the defeat / warning frame
+Game UI asset, front view: a square frame of black wrought iron with red-hot glowing seams, chains running along all
+four edges held by iron rings, each corner an iron bracket with a hanging spike. Same thin width on all four sides,
+perfectly symmetrical, straight, no perspective. Centre and outside both plain flat medium grey (#808080). Painted
+grimdark game art, crisp edges, no text, no glow spreading onto the grey.
+
+[frame_bone] — the Gravehorn / dark events frame (optional)
+Game UI asset, front view: a square frame made of pale carved bone and old ivory, a braided bone moulding along all
+four edges, each corner a small horned skull (no wings). Same thin width on all four sides, perfectly symmetrical,
+straight, no perspective. Centre and outside both plain flat medium grey (#808080). Painted grimdark game art, crisp
+edges, no text.
+
+[title_plate_brass] — a heading plate to go with frame_brass
+Game UI asset, front view: one wide horizontal brass nameplate, 4:1 shape, raised rim, small crown ornament at each
+end, a plain flat dark-bronze centre with nothing written on it. Alone on a plain flat medium grey (#808080)
+background. No text.
+
+
+PART 4 — NEW SETUP SCREEN TOP ORNAMENT (optional)
+================================================
+I removed the winged-skull plate from the top of the new-game setup screen and filled it with plain riveted bar. If
+you want something there again, this piece sits in the middle of the top bar.
+
+[setup_crest]
+Game UI asset, front view: one wide horizontal brass and black-steel crest plate, about 4:1, with our emblem in the
+centre: a small brass crown pierced by a burning sword, a feathered wing on each side (feathers, not metal plates),
+rivets along the edges. NO skull. Alone on a plain flat medium grey (#808080) background, crisp edges, no text, no
+glow haze.
+
+
+PART 5 — MORE LOADING SCREENS (picked at random, like load_1 to load_3)
+======================================================================
+Full scenes, 16:9, edge to edge. The loading bar sits along the bottom 15 percent, so keep the bottom calm and dark.
+
+[load_4] Grimdark fantasy painting, 16:9: a war council in a candle-lit stone hall, a heavy table with a painted
+campaign map, little brass army figures, commanders in layered plate and hooded cloaks leaning over it, banners with
+a crown and burning sword on the walls. Dark bottom edge. No text, no letters on the map.
+
+[load_5] Grimdark fantasy painting, 16:9: a convoy of rusted war-wagons crossing a burnt plain at sunset, outriders
+with banners, distant volcano smoke. Dark bottom edge. No text.
+
+[load_6] Grimdark fantasy painting, 16:9: a dungeon mine entrance glowing with blue crystal light, miners and guards,
+mine carts full of glowing auramite crystals, chains and lanterns. Dark bottom edge. No text.
+
+
+PART 6 — SOUND (missing)
+=======================
+[sting_levelup] — plays when a commander gains a level. 2 to 3 seconds: a short rising brass fanfare with a single
+deep drum hit and a bright metallic shimmer at the end. Triumphant but short, no voice, ends cleanly (no long reverb
+tail). MP3 or WAV.
+
+[sting_achievement] — plays when an achievement unlocks. 1.5 to 2 seconds: a heavy anvil strike followed by a soft
+rising choir "ah" chord, no words. Ends cleanly. MP3 or WAV.
+
+[menu_theme_alt] (optional) — a second main menu track, 2 to 3 minutes, loopable: slow dark orchestral theme,
+low strings and deep drums, a lonely horn melody, distant choir, mood of a ruined kingdom before a war. No vocals
+with words.
