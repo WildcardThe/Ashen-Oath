@@ -861,6 +861,13 @@ button.link { background: none; border: 0; padding: 0; color: var(--brass-hi); c
 #setup-stage { background-image: url(assets/ui/setup_bg.webp); }
 #menu-embers { inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .mico { display: block; width: 100%; height: 100%; background-image: url(assets/ui/menu_icons.webp); background-repeat: no-repeat; }
+.boot-load { position: fixed; inset: 0; z-index: 45; display: grid; place-items: center; align-content: center; gap: 22px;
+  background: radial-gradient(ellipse at 50% 40%, rgba(60,40,24,.55), rgba(8,6,5,.96) 70%), #080605; transition: opacity .45s ease; }
+.boot-load.done { opacity: 0; pointer-events: none; }
+.boot-load img { width: min(520px, 70vw); height: auto; filter: drop-shadow(0 6px 24px rgba(0,0,0,.8)); }
+.boot-load .bl-bar { width: min(460px, 72vw); height: 10px; border: 1px solid rgba(201,162,92,.55); border-radius: 6px; background: rgba(0,0,0,.6); overflow: hidden; box-shadow: 0 0 18px rgba(0,0,0,.7) inset; }
+.boot-load .bl-fill { height: 100%; width: 0; background: linear-gradient(90deg, #7a4a1c, #c9a25c 60%, #f1d79a); box-shadow: 0 0 10px rgba(241,215,154,.6); transition: width .25s ease; }
+.boot-load .bl-text { font: 600 14px var(--f-ui); letter-spacing: .14em; text-transform: uppercase; color: rgba(232,223,207,.7); min-height: 1.4em; text-align: center; }
 .intro { position: fixed; inset: 0; z-index: 50; background: #000; display: grid; place-items: center; cursor: pointer; }
 .intro video { width: 100%; height: 100%; object-fit: contain; background: #000; }
 .intro-skip { position: absolute; bottom: 18px; right: 24px; color: rgba(232,223,207,.55); font: 500 14px var(--f-ui); letter-spacing: .08em; text-transform: uppercase; pointer-events: none; }
@@ -1188,6 +1195,11 @@ html.mobile .btn { min-height: 34px; }
 </style>
 
 <div id="app">
+  <div id="boot-load" class="boot-load" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <img src="assets/ui/logo.webp" alt="Ashen Oath">
+    <div class="bl-bar"><div class="bl-fill" id="bl-fill"></div></div>
+    <div class="bl-text" id="bl-text">Kindling the forges</div>
+  </div>
   <section id="intro" class="intro" hidden>
     <video id="intro-video" playsinline preload="auto" src="assets/intro/intro.mp4"></video>
     <div class="intro-skip">Click or press any key to skip</div>

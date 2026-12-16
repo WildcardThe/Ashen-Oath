@@ -53,11 +53,11 @@ export const PLAYER_COLORS = ['#d23b30', '#3f86e0', '#4fae4a', '#d8a830', '#9a52
 // enemy AI levels: names shown on the new game screen; income, starting wealth and army size of AI lords,
 // and how early and how boldly they attack
 export const AI_LEVELS = [
-  { name: 'Imperial Guard', diff: 'Easy', income: 0.8, start: 0.8, army: 0.8, attackDay: 14, ratio: 1.6 },
-  { name: 'Adeptus Astartes', diff: 'Medium', income: 1, start: 1, army: 1, attackDay: 9, ratio: 1.35 },
-  { name: 'Primaris', diff: 'Hard', income: 1.25, start: 1.3, army: 1.2, attackDay: 7, ratio: 1.25 },
-  { name: 'Chapter Master', diff: 'Expert', income: 1.5, start: 1.6, army: 1.4, attackDay: 5, ratio: 1.15 },
-  { name: 'Primarch', diff: 'Impossible', income: 2, start: 2.2, army: 1.7, attackDay: 4, ratio: 1.05 },
+  { name: 'Conscript', diff: 'Easy', income: 0.8, start: 0.8, army: 0.8, attackDay: 14, ratio: 1.6 },
+  { name: 'Oathsworn', diff: 'Medium', income: 1, start: 1, army: 1, attackDay: 9, ratio: 1.35 },
+  { name: 'Ascendant', diff: 'Hard', income: 1.25, start: 1.3, army: 1.2, attackDay: 7, ratio: 1.25 },
+  { name: 'Grand Castellan', diff: 'Expert', income: 1.5, start: 1.6, army: 1.4, attackDay: 5, ratio: 1.15 },
+  { name: 'Undying Sovereign', diff: 'Impossible', income: 2, start: 2.2, army: 1.7, attackDay: 4, ratio: 1.05 },
 ];
 export const NEUTRAL_COLOR = '#8d8478';
 
@@ -364,7 +364,7 @@ export const FACTIONS = {
     dwell: ['Levy Barracks', 'Bladehall', 'Wolf Kennels', 'Walker Bay', 'Stormhammer Keep'],
     dwellU: ['Veterans\' Lodge', 'Hunters\' Bladehall', 'Rimehowl Lodge', 'Dreadwalker Forge', 'Hall of Jarls'],
     heroes: ['Jarl Hrodmar Ironmane', 'Rune-Priest Skaldi Frostweaver', 'Huntmistress Ylva Greyfang', 'Lord-Ascendant Valerian Kord', 'Canoness Seraphine Vale', 'Arch-Magos Teyl Orrin'],
-    townNames: ['Fort Ardent', 'Bastion Primaris', 'Iron Vigil'],
+    townNames: ['Fort Ardent', 'Bastion Halvard', 'Iron Vigil'],
     lore: 'Born on an ice world where winter never ends, raised among wolves and storms, and remade into giants of steel-blue plate to keep an oath older than their empire.',
     style: 'Tough and proud. Fur-cloaked riflemen, fierce blade-warriors, giant wolf riders, rune-carved walkers and shield-wall hammer veterans.',
   },
@@ -844,8 +844,8 @@ export const ARTIFACTS = {
   scope: { name: 'Servo-Skull Scope', slot: 'misc', r: 'm', sight: 2, archery: 0.1 },
   orb: { name: 'Spellbinder Orb', slot: 'misc', r: 'M', spellDmg: 0.25, mana: 20 },
   // ---- loyalist crusade relics ----
-  primarchsword: { name: 'Sword of the Sainted Primarch', slot: 'weapon', r: 'R', atk: 8, morale: 2, set: 'warden' },
-  inqpistol: { name: 'Bolt Pistol of the Inquisition', slot: 'weapon', r: 'M', atk: 4, archery: 0.2 },
+  primarchsword: { name: 'Sword of the Sainted Founder', slot: 'weapon', r: 'R', atk: 8, morale: 2, set: 'warden' },
+  inqpistol: { name: 'Hand-Cannon of the Inquisition', slot: 'weapon', r: 'M', atk: 4, archery: 0.2 },
   ironhalo: { name: 'Iron Halo', slot: 'head', r: 'M', def: 4, morale: 1, set: 'warden' },
   rosary: { name: 'Rosary of the Martyred Saint', slot: 'neck', r: 'm', pow: 2, morale: 1 },
   pauldron: { name: 'Pauldron of Honour', slot: 'armor', r: 'M', def: 6 },
@@ -854,7 +854,7 @@ export const ARTIFACTS = {
   highsignet: { name: 'Signet of the High Lords', slot: 'ring', r: 'M', atk: 1, def: 1, pow: 1, know: 1 },
   ledger: { name: 'Tithe Ledger', slot: 'misc', r: 'm', income: 250 },
   censer: { name: 'Censer of Purifying Flame', slot: 'misc', r: 'm', morale: 1, enemyMorale: 1 },
-  bloodvial: { name: "Vial of the Primarch's Blood", slot: 'misc', r: 'R', raise: 0.25 },
+  bloodvial: { name: "Vial of the Founder's Blood", slot: 'misc', r: 'R', raise: 0.25 },
   // ---- traitor relics of the ruinous powers ----
   daemonaxe: { name: 'Daemon-Bound Axe', slot: 'weapon', r: 'M', atk: 7, morale: -1 },
   eightblade: { name: 'Blade of the Eightfold Star', slot: 'weapon', r: 'R', atk: 6, pow: 3, enemyLuck: 1, set: 'ruin' },

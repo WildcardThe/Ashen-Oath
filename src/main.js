@@ -82,6 +82,21 @@ const costHtml = (cost, n = 1) => Object.entries(cost).filter(([, v]) => v > 0).
 
 // ---------------- assets ----------------
 const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)');   // checked every frame: one query object
+// start-up loading screen (#boot-load in index.html): counts what has finished, shows a bar, fades out when ready
+const LOAD = { done: 0, total: 0 };
+const LOAD_LINES = ['Kindling the forges', 'Mustering the legions', 'Unfurling the war maps', 'Whetting the blades', 'Swearing the oath'];
+function tickLoad() {
+  const f = LOAD.total ? LOAD.done / LOAD.total : 0, pct = Math.round(f * 100);
+  const fill = document.getElementById('bl-fill'), txt = document.getElementById('bl-text'), box = document.getElementById('boot-load');
+  if (!fill) return;
+  fill.style.width = pct + '%'; box.setAttribute('aria-valuenow', pct);
+  txt.textContent = `${LOAD_LINES[Math.min(LOAD_LINES.length - 1, Math.floor(f * LOAD_LINES.length))]} · ${pct}%`;
+}
+const track = pr => { LOAD.total++; return Promise.resolve(pr).finally(() => { LOAD.done++; tickLoad(); }); };
+function endLoad() {
+  const box = document.getElementById('boot-load'); if (!box) return;
+  LOAD.done = LOAD.total; tickLoad(); box.classList.add('done'); setTimeout(() => box.remove(), 500);
+}
 const loadImage = src => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error('Could not load ' + src)); im.src = src; });
 async function loadAssets() {
   const manifest = await (await fetch('assets/sprites.json')).json();
@@ -109,9 +124,13 @@ async function loadAssets() {
       const c = document.createElement('canvas'); c.width = m.w; c.height = m.h; c.getContext('2d').drawImage(im, m.x, m.y, m.w, m.h, 0, 0, m.w, m.h); settle(n, c); }));
   };
   // a page is decoded once into a bitmap; cutting from that is a cheap copy (cutting from the <img> decoded it again each time)
-  const loadAtlas = a => loading['@' + a] || (loading['@' + a] = loadImage(`assets/sprites/${a}.${atlasExt[a] || 'png'}`).then(async im => {
-    try { atl[a] = await createImageBitmap(im); } catch { atl[a] = im; } }).catch(() => {}));
-  const loadOne = n => loading[n] || (loading[n] = loadImage(`assets/sprites/${n}.${manifest[n]?.ext || 'png'}`).then(async im => { let b = im; try { b = await createImageBitmap(im); } catch { /* drawn as it is */ } settle(n, b); }).catch(() => {}));
+  // decoded from the file's bytes: the browser does that off the main thread (from an <img> it decodes on it, freezing the page)
+  const decode = async url => {
+    try { const r = await fetch(url); if (!r.ok) throw 0; return await createImageBitmap(await r.blob()); }
+    catch { const im = await loadImage(url); try { return await createImageBitmap(im); } catch { return im; } }
+  };
+  const loadAtlas = a => loading['@' + a] || (loading['@' + a] = decode(`assets/sprites/${a}.${atlasExt[a] || 'png'}`).then(b => { atl[a] = b; }).catch(() => {}));
+  const loadOne = n => loading[n] || (loading[n] = decode(`assets/sprites/${n}.${manifest[n]?.ext || 'png'}`).then(b => settle(n, b)).catch(() => {}));
   // ready to draw: loaded, and cut out of its page when it lives in one
   const want = n => { const m = manifest[n]; if (!m || cache[n]) return null; if (!m.atlas) return loadOne(n);
     return cutting[n] || (atl[m.atlas] ? bitmap(atl[m.atlas], n) : loadAtlas(m.atlas).then(() => atl[m.atlas] && (cutting[n] || bitmap(atl[m.atlas], n)))); };
@@ -123,13 +142,16 @@ async function loadAssets() {
   } });
   A.setPreload(names => Promise.all(names.map(want).filter(Boolean)));
   const eager = Object.keys(manifest).filter(n => !LAZY(n));
-  await Promise.all([...eager.map(want).filter(Boolean), ...D.RES.map(r => loadImage(`assets/sprites/icon_${r}.png`).then(im => { cache['icon_' + r] = im; }))]);
-  // pages whose sprites are all cut are let go (the lazy animation pages stay for the battles still to come)
-  for (const a of Object.keys(atl)) if (!Object.entries(manifest).some(([n, m]) => m.atlas === a && !cache[n])) { atl[a].close?.(); delete atl[a]; }
-  const ground = await loadImage('assets/ground.png');
+  // terrain loads alongside the sprites, so the loading bar counts everything from the start
   const texNames = [...new Set([...D.TERRAIN_TEX, ...['snow', 'scrap', 'shale', 'glass', 'ash', 'rust', 'thorn', 'silver', 'brood', 'grave'].map(b => 'road_' + b)])];
   const tex = {};
-  await Promise.all(texNames.map(async n => { tex[n] = await loadImage(`assets/terrain/${n}.webp`); }));
+  const texP = Promise.all(texNames.map(n => track(loadImage(`assets/terrain/${n}.webp`).then(im => { tex[n] = im; }))));
+  const groundP = track(loadImage('assets/ground.png'));
+  await Promise.all([...eager.map(want).filter(Boolean).map(track), ...D.RES.map(r => track(loadImage(`assets/sprites/icon_${r}.png`).then(im => { cache['icon_' + r] = im; })))]);
+  // pages whose sprites are all cut are let go (the lazy animation pages stay for the battles still to come)
+  for (const a of Object.keys(atl)) if (!Object.entries(manifest).some(([n, m]) => m.atlas === a && !cache[n])) { atl[a].close?.(); delete atl[a]; }
+  const ground = await groundP;
+  await texP;
   let riverStrip = null;
   if (spr.river_strip) {
     const im = spr.river_strip; riverStrip = document.createElement('canvas'); riverStrip.width = im.width; riverStrip.height = im.height * 2;
@@ -2116,6 +2138,7 @@ async function boot(data) {
   const assets = loadAssets().catch(e => toast(e.message, 'bad'));
   const intro = data && data.save ? Promise.resolve() : playIntro();
   await Promise.all([assets, menuIconsReady]);
+  endLoad();
   migrateOldSave();
   setupMenu();
   await intro;
