@@ -617,7 +617,8 @@ function frame(t) {
     const T = s.tiles[y * s.W + x];
     if ((T.t === 5 || T.river) && explored(x, y)) A.drawLiquidShimmer(g, x, y, TS, t, T.v, T.t === 5 ? 'acid' : 'river');
   }
-  for (const it of items) drawItem(g, it, t);
+  // one broken object must not stop the rest of the map (commanders included) from being drawn
+  for (const it of items) { try { drawItem(g, it, t); } catch (e) { if (!ui.drawErr) { ui.drawErr = 1; console.error('map item', it.type, it.unit || it.kind || '', e); } } }
   if (ui.gateFx) { const f = (t - ui.gateFx.t0) / 700; if (f < 1) A.drawGateFx(g, ui.gateFx.x * TS + TS / 2, ui.gateFx.y * TS + TS / 2, TS, f); else ui.gateFx = null; }
   if (ui.boardFx) { const f = (t - ui.boardFx.t0) / 700; if (f < 1) A.drawBoardFx(g, ui.boardFx.x * TS + TS / 2, ui.boardFx.y * TS + TS / 2, TS, f); else ui.boardFx = null; }
   // commanders stay visible behind tall mountains and buildings: a faint ghost is drawn over whatever covers them

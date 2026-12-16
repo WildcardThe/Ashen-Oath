@@ -1,5 +1,5 @@
 // Procedural map generation and shared grid helpers.
-import { TERRAIN, ARTIFACTS, artifactsByRarity, unitValue, SKILLS, SPELLS } from './data.js';
+import { TERRAIN, ARTIFACTS, artifactsByRarity, unitValue, SKILLS, SPELLS, UNITS } from './data.js';
 
 export function mulberry32(a) {
   return function () {
@@ -616,7 +616,10 @@ function generateLevel(seed, opts = {}) {
     if (foot.some(([fx, fy]) => !free(fx, fy, false) || (opt.zone != null && tiles[idx(fx, fy)].z !== opt.zone))) return false;
     for (const [fx, fy] of foot) tiles[idx(fx, fy)].blk = true;
     if (opt.solid) tiles[i].blk = true;
-    if ((opt.blocking || opt.solid || foot.length) && !connectedOK(opt.solid ? null : i, [...foot.map(([fx, fy]) => idx(fx, fy)), i])) {
+    // chests, piles and relics are walked onto, not through: like structures they must never plug a passage
+    // (a one-tile corridor in the Undervoid caves sealed whole areas, and roads seemed to lead nowhere)
+    const pickup = o.type === 'chest' || o.type === 'pile' || o.type === 'relic';
+    if ((opt.blocking || opt.solid || foot.length || pickup) && !connectedOK(opt.solid ? null : i, [...foot.map(([fx, fy]) => idx(fx, fy)), i])) {
       for (const [fx, fy] of foot) tiles[idx(fx, fy)].blk = false;
       if (opt.solid) tiles[i].blk = false;
       return false;
@@ -654,7 +657,7 @@ function generateLevel(seed, opts = {}) {
   }
   const monster = (o, lvl, mult = 1) => {
     const L = Math.min(3, lvl); const [u, a, b] = UNDER && rnd() < 0.45 ? pick(UNDER_MON[L]) : pick(MON[L]);
-    const elite = rnd() < ELITE_CHANCE[L];
+    const elite = rnd() < ELITE_CHANCE[L] && !!UNITS[u + '_e'];   // the Undervoid's own beasts have no elite kin
     o.unit = elite ? u + '_e' : u; o.count = Math.max(1, Math.round(ri(a, b) * mult * (opts.monsters || 1) * (elite ? 0.75 : 1))); return o;
   };
   // Wandering monsters always guard something: a treasure, mine or structure, else a narrow road.
@@ -1018,7 +1021,7 @@ function generateLevel(seed, opts = {}) {
     for (const z of zones) {
       // every coast of a sea map has a dock (homelands with a vessel moored); otherwise homelands and the centre
       if (SEA ? z.type === 'sea' : z.type !== 'start' && z.type !== 'center') continue;
-      let best = null, bd = Infinity;
+      const cands = [];
       for (const i of z.tiles) {
         const x = i % W, y = (i / W) | 0, T = tiles[i];
         if (!TERRAIN[T.t].pass || T.blk || used.has(i) || taken[i]) continue;
@@ -1026,8 +1029,11 @@ function generateLevel(seed, opts = {}) {
         // the moored vessel must touch open shore other than the dock itself, so it can be boarded from land
         const shoreOK = (X, Y) => DIRS8.some(([a, b]) => { const qx = X + a, qy = Y + b; if (!inb(qx, qy) || (qx === x && qy === y)) return false; const q = tiles[idx(qx, qy)]; return TERRAIN[q.t].pass && !q.blk && !used.has(idx(qx, qy)); });
         const v = DIRS4.map(([dx, dy]) => [x + dx, y + dy]).find(([X, Y]) => isV(X, Y) && DIRS8.filter(([a, b]) => isV(X + a, Y + b)).length >= 4 && free(X, Y) && shoreOK(X, Y));
-        if (v && d < bd) { bd = d; best = { x, y, v }; }
+        if (v) cands.push({ x, y, v, d });
       }
+      // the nearest spot whose dock does not cut the land in two (it is visited, not walked through)
+      cands.sort((a, b) => a.d - b.d);
+      const best = cands.find(c => connectedOK(idx(c.x, c.y), [idx(c.x, c.y)]));
       if (!best) continue;
       objects.push({ type: 'dock', x: best.x, y: best.y }); used.add(idx(best.x, best.y));
       if (!SEA || z.type === 'start' || rnd() < 0.35) { objects.push({ type: 'vessel', x: best.v[0], y: best.v[1] }); used.add(idx(best.v[0], best.v[1])); }

@@ -141,7 +141,11 @@ export function newGame(cfg) {
   G.s.weekEvent = { type: 'plain', title: 'Week of the First Oath', desc: 'The campaign begins.', week: 1, seen: true };
 }
 
-export function loadState(state) { G.s = state; rebuildIndex(); }
+export function loadState(state) {
+  // older Undervoid maps could hold elite kin of creatures that have none (crystalhorror_e, tunnelwyrm_e): use the base creature
+  for (const o of Object.values(state.objects || {})) if (o.type === 'monster' && !UNITS[o.unit] && UNITS[String(o.unit).replace(/_e$/, '')]) o.unit = o.unit.replace(/_e$/, '');
+  G.s = state; rebuildIndex();
+}
 
 // Each town's psy-sanctum offers a random selection of spells per level.
 const GUILD_SLOTS = [0, 3, 3, 2, 2, 1];
@@ -408,7 +412,7 @@ function gateExit(o) {
   return twin ? freeTileNear(twin.x, twin.y) : null;
 }
 export function computePaths(hero, explored = null, plan = false) {
-  const s = G.s, N = s.W * s.H;
+  const s = G.s, N = s.W * s.H, LHp = s.LH || s.H;
   const dist = new Float64Array(N).fill(Infinity), prev = new Int32Array(N).fill(-1), done = new Uint8Array(N);
   const start = hero.y * s.W + hero.x;
   dist[start] = 0;
@@ -428,10 +432,11 @@ export function computePaths(hero, explored = null, plan = false) {
     if (u !== start && objIndex.has(u) && !(plan && oU && oU.type === 'vessel')) continue;
     if (u !== start && hero.boat && s.tiles[u].t !== 11 && !plan) continue;   // landing ends the voyage
     const guardedU = u !== start && isGuarded(u);
-    const ux = u % s.W, uy = (u / s.W) | 0;
+    const ux = u % s.W, uy = (u / s.W) | 0, lvU = Math.floor(uy / LHp);
     for (const [dx, dy] of DIRS8) {
       const x = ux + dx, y = uy + dy;
       if (x < 0 || y < 0 || x >= s.W || y >= s.H) continue;
+      if (Math.floor(y / LHp) !== lvU) continue;   // the surface and the Undervoid meet only through gates
       const v = y * s.W + x;
       const ov = objIndex.get(v), Tv = s.tiles[v];
       let ok = sailing ? (Tv.t === 11 && !Tv.blk && !Tv.ast) : passableFor(hero.boat ? null : hero, Tv);
