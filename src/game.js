@@ -1201,10 +1201,21 @@ async function runBattle(att, def, opts = {}) {
   for (const sd of [att, def]) { sd.machines = sd.hero ? (sd.hero.machines || []).slice() : []; sd.grails = grailsOf(sd.owner); }
   const b = createBattle(att, def, { ...opts, terrain: Tg ? Tg.t : 0 });
   if (Tg) b.terrain = Tg.t;
+  if (G.s.weekEvent && G.s.weekEvent.type === 'bloodmoon') b.bloodmoon = true;
   const before = [att, def].map(sd => sd.hero ? sd.hero.army.map(st => st && { ...st }) : null);
   if (hs >= 0 && G.quickNext) { G.quickNext = false; autoBattle(b); await io.quickResult?.(b, hs); }
   else if (hs >= 0) await io.battle(b, hsAll.length > 1 ? hsAll : hs); else autoBattle(b);
   const r = finishBattle(b);
+  // statistics for the end screen
+  {
+    const st = G.s.stats || (G.s.stats = {});
+    [att, def].forEach((sd, i) => {
+      if (sd.owner == null) return;
+      const q = st[sd.owner] || (st[sd.owner] = { won: 0, lost: 0, slain: 0, fallen: 0 });
+      if (r.winner === i && r.retreated !== i) q.won++; else q.lost++;
+      for (const x of b.stacks) { const n = x.start - Math.max(0, x.count); if (n > 0) { if (x.side === i) q.fallen += n; else q.slain += n; } }
+    });
+  }
   // war machines destroyed in the fight are gone
   [att, def].forEach((sd, i) => { if (sd.hero && r.machinesLost[i].length) { sd.hero.machines = (sd.hero.machines || []).filter(m => !r.machinesLost[i].includes(m)); message(`${sd.hero.name} lost ${r.machinesLost[i].map(m => UNITS[MACHINES[m]].name).join(' and ')} in the battle.`, sd.owner); } });
   // artifacts that bring back part of the fallen troops of the winning commander
@@ -1214,7 +1225,7 @@ async function runBattle(att, def, opts = {}) {
     const sv = skillLevel(wh, 'salvage'); if (sv && wp) { wp.res.adamantium += sv; message(`${wh.name}'s salvage crews strip ${sv} adamantium from the wreckage.`, wh.owner); }
     const rv = skillValue(wh, 'reanimation');
     if (rv && lostHp > 0) { const n = Math.floor(lostHp * rv / UNITS.husk.hp); if (n > 0 && addToArmy(wh.army, 'husk', n)) message(`${n} of the fallen rise as Tomb Husks to serve ${wh.name}.`, wh.owner); }
-    if (wp && grailsOf(wh.owner).includes('scrapjaw') && lostHp > 0) { const g = Math.min(5000, Math.round(lostHp * 0.5)); wp.res.auramite += g; message(`The Junk-Totem's boyz loot ${g} auramite from the battlefield.`, wh.owner); }
+    if (wp && grailsOf(wh.owner).includes('scrapjaw') && lostHp > 0) { const g = Math.min(5000, Math.round(lostHp * 0.5)); wp.res.auramite += g; message(`The Junk-Totem's raiders loot ${g} auramite from the battlefield.`, wh.owner); }
   }
   if (wh && r.retreated !== ws) {
     const k = hstat(wh, 'raise');
@@ -1352,13 +1363,44 @@ const PLAIN_WEEKS = ['Week of the Ash Moth', 'Week of Embers', 'Week of the Long
 export function rollWeekEvent() {
   const s = G.s, r = s.weekEvents === false ? 0.99 : Math.random();
   const units = [...new Set(s.players.flatMap(p => FACTIONS[p.faction].units))];
-  if (r < 0.45) { const u = units[Math.floor(Math.random() * units.length)]; s.weekEvent = { type: 'unit', unit: u, title: `Week of the ${UNITS[u].name}`, desc: `${UNITS[u].name} muster in greater numbers this week (+${UNITS[u].tier >= 4 ? 2 : 5} growth).` }; }
-  else if (r < 0.6) { s.weekEvent = { type: 'plenty', title: 'Week of Plenty', desc: 'Supply convoys arrive: every lord receives 3 of each rare material.' }; for (const p of s.players) if (p.alive) for (const k of ['plasteel', 'blackstone', 'wraithbone', 'psycrystal']) p.res[k] += 3; }
-  else if (r < 0.7) { s.weekEvent = { type: 'tithe', title: 'Week of the Tithe', desc: 'Every lord receives 2,500 auramite from the sector tithes.' }; for (const p of s.players) if (p.alive) p.res.auramite += 2500; }
-  else if (r < 0.77) { s.weekEvent = { type: 'famine', title: 'Week of Famine', desc: 'Blight strikes the hive-farms: troop growth is halved this week.' }; }
-  else if (r < 0.85) { s.weekEvent = { type: 'swarm', title: 'Week of the Swarm', desc: 'Wild creatures breed fast: every wandering group grows by a quarter.' }; for (const o of Object.values(s.objects)) if (o.type === 'monster') o.count = Math.ceil(o.count * 1.25); }
+  if (r < 0.40) { const u = units[Math.floor(Math.random() * units.length)]; s.weekEvent = { type: 'unit', unit: u, title: `Week of the ${UNITS[u].name}`, desc: `${UNITS[u].name} muster in greater numbers this week (+${UNITS[u].tier >= 4 ? 2 : 5} growth).` }; }
+  else if (r < 0.52) { s.weekEvent = { type: 'plenty', title: 'Week of Plenty', desc: 'Supply convoys arrive: every lord receives 3 of each rare material.' }; for (const p of s.players) if (p.alive) for (const k of ['plasteel', 'blackstone', 'wraithbone', 'psycrystal']) p.res[k] += 3; }
+  else if (r < 0.61) { s.weekEvent = { type: 'tithe', title: 'Week of the Tithe', desc: 'Every lord receives 2,500 auramite from the sector tithes.' }; for (const p of s.players) if (p.alive) p.res.auramite += 2500; }
+  else if (r < 0.67) { s.weekEvent = { type: 'famine', title: 'Week of Famine', desc: 'Blight strikes the hive-farms: troop growth is halved this week.' }; }
+  else if (r < 0.74) { s.weekEvent = { type: 'swarm', title: 'Week of the Swarm', desc: 'Wild creatures breed fast: every wandering group grows by a quarter.' }; for (const o of Object.values(s.objects)) if (o.type === 'monster') o.count = Math.ceil(o.count * 1.25); }
+  else if (r < 0.79) { s.weekEvent = { type: 'plague', title: 'Week of the Plague', desc: 'Sickness spreads through the camps: every army loses a fifth of its weakest troops.' }; plague(); }
+  else if (r < 0.86) {
+    const pick = rr => { const l = artifactsByRarity(rr).filter(a => !Object.values(s.heroes).some(h => Object.values(h.equip).includes(a))); return l[Math.floor(Math.random() * l.length)]; };
+    const stock = [...new Set([pick('m'), pick('m'), pick('M')].filter(Boolean))];
+    s.weekEvent = { type: 'merchant', title: 'Week of the Wandering Merchant', desc: 'A merchant caravan tours the sector: each lord may buy its wares this week, first come, first served.', stock };
+  }
+  else if (r < 0.92) { s.weekEvent = { type: 'bloodmoon', title: 'Week of the Blood Moon', desc: 'A red moon rises: every creature in every battle fights with +1 Attack this week.' }; }
   else s.weekEvent = { type: 'plain', title: PLAIN_WEEKS[Math.floor(Math.random() * PLAIN_WEEKS.length)], desc: 'Fresh troops are ready to muster.' };
   s.weekEvent.week = Math.floor((s.day - 1) / 7) + 1; s.weekEvent.seen = false;
+}
+
+// Week of the Plague: in every army and garrison, the weakest kind of creature loses a fifth of its number
+function plague() {
+  const hit = (army, keepOne) => {
+    let wi = -1;
+    army.forEach((st, i) => { if (st && (wi < 0 || unitValue(st.type) < unitValue(army[wi].type))) wi = i; });
+    if (wi < 0) return;
+    const st = army[wi], loss = Math.ceil(st.count * 0.2), alive = army.filter(Boolean).length;
+    st.count -= loss;
+    if (st.count <= 0) { if (keepOne && alive === 1) st.count = 1; else army[wi] = null; }
+  };
+  for (const h of Object.values(G.s.heroes)) hit(h.army, true);
+  for (const o of Object.values(G.s.objects)) if (o.type === 'town') hit(o.garrison, false);
+}
+// Week of the Wandering Merchant: buy an artifact for the strongest commander of a lord
+export const merchantPrice = id => ARTI_PRICE[ARTIFACTS[id].r];
+export function merchantBuy(pid, id) {
+  const e = G.s.weekEvent, p = G.s.players[pid];
+  if (!e || e.type !== 'merchant' || !e.stock.includes(id) || p.res.auramite < merchantPrice(id)) return null;
+  const h = heroesOf(pid).sort((a, b) => armyStrength(b.army, b) - armyStrength(a.army, a))[0];
+  if (!h) return null;
+  p.res.auramite -= merchantPrice(id); e.stock.splice(e.stock.indexOf(id), 1); giveArtifact(h, id);
+  return h;
 }
 
 // ---------- kingdom ----------

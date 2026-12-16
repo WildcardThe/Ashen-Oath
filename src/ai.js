@@ -2,7 +2,7 @@
 import { AI_LEVELS, FACTIONS, RES_INFO, SITES, MAX_HEROES, unitValue, HIRE_COST, siteSpent, maxMana, maxSpellLevel, MAX_SKILLS, UNITS, maxMp } from './data.js';
 import {
   G, isEnemy, computePaths, pathTo, moveHero, townsOf, heroesOf, armyStrength, objAt, heroAt,
-  buildStatus, build, maxRecruit, recruit, hireHero, mergeGarrison, upgradeArmies, forgeSells, buyMachine, canCastAdventure, castAdventure, addToArmy,
+  buildStatus, build, maxRecruit, recruit, hireHero, mergeGarrison, upgradeArmies, forgeSells, buyMachine, canCastAdventure, castAdventure, addToArmy, merchantBuy, merchantPrice,
 } from './game.js';
 
 const BUILD_PRIORITY = ['dw2', 'hall2', 'mg1', 'dw3', 'forge', 'fort', 'dw1u', 'depot', 'dw2u', 'citadel', 'dw4', 'mg2', 'dw3u', 'hall3', 'castle', 'dw5', 'dw4u', 'mg3', 'dw5u', 'market', 'mg4', 'mg5'];
@@ -15,6 +15,9 @@ export async function aiTurn(pid) {
     if (t) hireHero(t);
   }
   for (const t of townsOf(pid)) aiTown(t);
+  // the wandering merchant: buy what the treasury can spare
+  const we = s.weekEvent;
+  if (we && we.type === 'merchant') for (const id of we.stock.slice()) if (p.res.auramite >= merchantPrice(id) + 6000) merchantBuy(pid, id);
   // strongest first: the main army moves, then the lesser commanders can bring it their troops
   const order = heroesOf(pid).slice().sort((a, b) => armyStrength(b.army, b) - armyStrength(a.army, a));
   for (const h of order) {

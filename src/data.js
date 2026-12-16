@@ -156,7 +156,7 @@ const NEW_UNITS = [
     'Scrawny little greenskins in rags and dented helmets, brave only in a crowd and quick to loot the fallen.', 'Scraplings in looted armour scraps and goggles, with jagged cleavers and hubcap shields.'],
   ['blastgob', 'scrapjaw', 2, 'Blastgob Gunners', 'Blastgob Lootas', [18, 7, 3, 2, 6, 4, 10], [22, 8, 4, 3, 7, 4, 14], { auramite: 210 }, { auramite: 280 }, 9, [], [], false, 1.25,
     'Hulking greenskins with clunky scrap machine guns. They rarely hit what they aim at, but they fire a great deal.', 'Gunners who looted bigger guns: multi-barrel scrap cannons fed by hissing power packs.'],
-  ['choppa', 'scrapjaw', 3, 'Choppa Brutes', 'Ironjaw Brutes', [55, 14, 6, 8, 14, 5, 0], [66, 15, 10, 9, 16, 5, 0], { auramite: 560 }, { auramite: 780 }, 5, [], ['doubleStrike'], false, 1.4,
+  ['choppa', 'scrapjaw', 3, 'Cleaver Brutes', 'Ironjaw Brutes', [55, 14, 6, 8, 14, 5, 0], [66, 15, 10, 9, 16, 5, 0], { auramite: 560 }, { auramite: 780 }, 5, [], ['doubleStrike'], false, 1.4,
     'Massive brutes swinging cleaver-axes of sharpened scrap. All muscle, very little armour.', 'Brutes bolted into thick iron plate with roaring chain-cleavers and hydraulic claws. They strike twice.'],
   ['rokkit', 'scrapjaw', 4, 'Rokkit Wagons', 'Boomkrak Wagons', [95, 15, 8, 12, 22, 7, 8], [115, 17, 10, 14, 25, 8, 12], { auramite: 1500, blackstone: 1 }, { auramite: 1950, blackstone: 2 }, 2, [], [], true, 1.3,
     'Ramshackle war buggies with a rack of crude rockets on the back and a cackling gunner to fire them.', 'Armoured half-tracks with a spiked ram and an eight-rocket launcher, plated with everything that was lying around.'],
@@ -396,7 +396,7 @@ export const FACTIONS = {
     rares: ['blackstone', 'plasteel'],
     dwell: ['Scrap Huts', 'Gun Shack', 'Brute Pits', 'Rokkit Yard', 'Junkgod Altar'],
     dwellU: ['Looter Huts', 'Big Gun Shack', 'Ironjaw Pits', 'Boomkrak Works', 'Junkgod Temple-Forge'],
-    heroes: ['Warboss Grotskar Ironguts', 'Skargul da Brainboila'],
+    heroes: ['Scrap-Tyrant Skarrok Ironguts', 'Skargul the Brainboiler'],
     townNames: ['Krumpholt', 'Gutbash Yard', 'Da Big Heap'],
     lore: 'Green-skinned brutes who grow from spores in the battlefield mud. The biggest one is in charge, and everything they own was looted and bolted together.',
     style: 'Loud, cheap and hard to stop. Huge mobs, wild gunfire, rocket wagons and a scrap-god walker.',
@@ -542,15 +542,18 @@ export const HERO_DEFS = {
     bio: 'Kalgarax is not a commander so much as the hunger of a swarm given a body. It arrived with the spore-rains that fell on the Rust Wastes and has been feeding ever since. Every creature in its army moves as one; every world it leaves behind is stripped to bare rock.' },
   'Commander Vel\'Aun': { cls: 'might', look: 'velaun', spec: { type: 'unit', unit: 'raider' }, skill: 'archery', spell: 'precision',
     bio: 'Vel\'Aun came to the Rust Wastes as an envoy from a young star-empire and stayed as a mercenary general. The scrap-kings pay her in salvage; she pays them back in victories won at long range, with precision they had never imagined. She believes every war ends in an agreement. She simply prefers to dictate it.' },
-  'Warboss Grotskar Ironguts': { cls: 'might', look: 'grotskar', spec: { type: 'unit', unit: 'choppa' }, skill: 'offense', spell: 'fury',
-    bio: 'Grotskar started as the smallest of his mob and ate his way to the top. He is now so big that his mob built him a war-truck just to carry him to the fighting. He has one rule of strategy: find the biggest enemy and hit it until it stops moving.' },
-  'Skargul da Brainboila': { cls: 'magic', look: 'skargul', spec: { type: 'spell', spell: 'chainstorm' }, skill: 'air', spell: 'arc',
+  'Scrap-Tyrant Skarrok Ironguts': { cls: 'might', look: 'grotskar', spec: { type: 'unit', unit: 'choppa' }, skill: 'offense', spell: 'fury',
+    bio: 'Skarrok started as the smallest of his mob and ate his way to the top. He is now so big that his mob built him a war-truck just to carry him to the fighting. He has one rule of strategy: find the biggest enemy and hit it until it stops moving.' },
+  'Skargul the Brainboiler': { cls: 'magic', look: 'skargul', spec: { type: 'spell', spell: 'chainstorm' }, skill: 'air', spell: 'arc',
     bio: "The horde's shamans soak up the war-fury of every brute around them until it pours out as green lightning. Skargul soaks up more than most, and his head sometimes smokes. The brutes keep a careful distance and cheer very loudly." },
   'Phaeron Ahzrel the Unending': { cls: 'might', look: 'ahzrel', spec: { type: 'unit', unit: 'dwarrior' }, skill: 'armorer', spell: 'stoneskin',
     bio: 'Ahzrel ruled forty worlds before the long sleep and has woken to find that nobody remembers his name. He intends to fix that. He speaks of the living the way a gardener speaks of weeds, and he has never once retreated, because he has never needed to.' },
   'Cryptek Orumesh': { cls: 'magic', look: 'orumesh', spec: { type: 'spell', spell: 'haste' }, skill: 'wisdom', spell: 'haste',
     bio: "Orumesh was the Dynasty's master of time, and some say it was his engines that let the tomb-worlds sleep through sixty million years. He remembers every second of it. He bends the hours of a battle the way others bend steel, and finds the living's hurry rather sad." },
 };
+// names from older versions, so commanders in earlier saves still find their definitions
+HERO_DEFS['Warboss Grotskar Ironguts'] = HERO_DEFS['Scrap-Tyrant Skarrok Ironguts'];
+HERO_DEFS['Skargul da Brainboila'] = HERO_DEFS['Skargul the Brainboiler'];
 export function specText(name) {
   const d = HERO_DEFS[name]; if (!d) return '';
   const sp = d.spec;
@@ -623,7 +626,7 @@ export function skillValue(h, id) {
 export const MACHINES = { bombard: 'wm_bombard', earthshaker: 'wm_earthshaker', medicae: 'wm_medicae', hauler: 'wm_hauler' };
 export const FORGE_SELLS = { concord: ['bombard', 'medicae'], hollow: ['earthshaker', 'hauler'], rustbound: ['hauler', 'medicae'], scrapjaw: ['bombard', 'hauler'],
   deathless: ['earthshaker', 'medicae'], palefang: ['bombard', 'hauler'], thorn: ['bombard', 'medicae'], silver: ['earthshaker', 'medicae'], grave: ['bombard', 'hauler'], brood: ['hauler', 'bombard'] };
-export const FORGE_NAMES = { concord: 'Rune Forge', hollow: 'Hellforge Foundry', rustbound: 'Scrap Smelter', scrapjaw: 'Mek Shack', deathless: 'Reconstruction Vault',
+export const FORGE_NAMES = { concord: 'Rune Forge', hollow: 'Hellforge Foundry', rustbound: 'Scrap Smelter', scrapjaw: 'Tinker Shack', deathless: 'Reconstruction Vault',
   palefang: 'Harpoon Foundry', thorn: "Bladesmith's Spire", silver: "Artificer's Chapel", grave: 'Bloodforge', brood: 'Cult Machine Shop' };
 // the Grail monument each faction raises when the Ashen Heart is brought home
 export const GRAILS = {
@@ -897,12 +900,12 @@ export const ARTIFACTS = {
   webwaykey: { name: 'Webway Key', slot: 'misc', r: 'R', move: 600, sight: 2 },
   hawkwings: { name: 'Wings of the Swooping Hawk', slot: 'cloak', r: 'M', move: 400, rough: 0.5 },
   // ---- greenskin warband loot ----
-  bigchoppa: { name: 'Big Choppa', slot: 'weapon', r: 'm', atk: 4 },
-  kustomshoota: { name: 'Kustom Shoota', slot: 'weapon', r: 'M', atk: 3, archery: 0.3 },
+  bigchoppa: { name: 'Big Cleaver', slot: 'weapon', r: 'm', atk: 4 },
+  kustomshoota: { name: 'Junk-Rigged Scattergun', slot: 'weapon', r: 'M', atk: 3, archery: 0.3 },
   teefsack: { name: 'Sack of Teef', slot: 'misc', r: 'T', income: 150 },
   ironjaw: { name: 'Warboss Iron Gob', slot: 'head', r: 'M', atk: 3, morale: 2 },
   megaplate: { name: 'Mega-Armour Plate', slot: 'armor', r: 'M', def: 7, move: -200 },
-  redpaint: { name: 'Red Wunz Paint Pot', slot: 'misc', r: 'm', move: 100, morale: 1 },
+  redpaint: { name: 'Pot of Hasty Red', slot: 'misc', r: 'm', move: 100, morale: 1 },
   // ---- hive-swarm trophies ----
   boneswords: { name: 'Bonesword Pair', slot: 'weapon', r: 'M', atk: 6, lifesteal: 0.1 },
   synapse: { name: 'Synapse Node', slot: 'head', r: 'M', pow: 3, noBadMorale: 1 },

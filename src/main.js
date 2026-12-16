@@ -1805,7 +1805,13 @@ function battleSprites(b) {
   for (const sd of b.sides) { const look = sd.hero && D.HERO_DEFS[sd.hero.name]?.look; if (look) { names.add(`cmd_${look}_cast`); names.add(`cmd_${look}_idle`); } }
   return [...names];
 }
-io.battle = async (b, side) => { Audio.music(b.siege ? 'siege' : 'battle'); await A.preload(battleSprites(b)); return runCombatView(b, side, {
+// the heavier theme plays when the other side is far stronger or brings a few top-tier creatures
+function bigBattle(b, side) {
+  const me = Array.isArray(side) ? side[0] : side, str = [0, 0];
+  for (const st of b.stacks) if (st.count > 0) str[st.side] += st.count * D.unitValue(st.type);
+  return str[1 - me] > str[me] * 1.8 || b.stacks.some(st => st.side !== me && st.u.tier >= 5 && st.count >= 3);
+}
+io.battle = async (b, side) => { Audio.music(b.siege ? 'siege' : bigBattle(b, side) ? 'battle_big' : 'battle'); await A.preload(battleSprites(b)); return runCombatView(b, side, {
   colors: b.sides.map(sd => (sd.owner == null ? D.NEUTRAL_COLOR : G.s.players[sd.owner].color)),
   names: b.sides.map(sd => (sd.hero ? sd.hero.name : sd.owner == null ? 'Wild creatures' : 'Garrison')),
   portrait, speed: BATTLE_SPEED[opt('battleSpeed')], shake: opt('shake'),
@@ -1813,14 +1819,14 @@ io.battle = async (b, side) => { Audio.music(b.siege ? 'siege' : 'battle'); awai
 io.confirmMonster = (h, o) => modal({
   title: o.site ? `${D.SITES[o.site].name}: ${D.qtyWord(o.count).toLowerCase()} ${esc(D.UNITS[o.unit].name)}` : `${D.qtyWord(o.count)} ${esc(D.UNITS[o.unit].name)}`,
   html: `<div class="uinfo"><img src="${portrait(o.unit)}" alt=""><div><p>${esc(D.UNITS[o.unit].desc)}</p><p>Threat to ${esc(h.name)}: ${threat(h, o)}</p></div></div>`,
-  buttons: [{ label: 'Withdraw', value: false, cancel: true }, { label: 'Quick battle', value: 'quick' }, { label: 'Attack', value: true, primary: true }],
+  buttons: [{ label: 'Withdraw', value: false, cancel: true }, { label: '<img class="btn-ic" src="assets/ui/qc_icon.webp" alt="">Quick battle', value: 'quick' }, { label: 'Attack', value: true, primary: true }],
 });
 io.quickResult = (b, side) => {
-  const won = b.winner === side;
+  const won = b.winner === side; Audio.sfx(won ? 'victory' : 'defeat');
   const list = sd => { const m = new Map(); for (const st of b.stacks) if (st.side === sd && st.start > st.count) m.set(st.type, (m.get(st.type) || 0) + st.start - st.count);
     return m.size ? [...m].map(([t, n]) => `<li><img src="${portrait(t)}" alt=""><span>${n}</span><small>${esc(D.UNITS[t].name)}</small></li>`).join('') : '<li class="muted">None</li>'; };
   return modal({ title: won ? 'Victory' : 'Defeat', cls: 'quickres',
-    html: `<p>${won ? 'The battle was decided quickly in your favour.' : 'Your forces were overwhelmed.'}</p><div class="cas"><div><h4>Your losses</h4><ul class="losses">${list(side)}</ul></div><div><h4>Enemy losses</h4><ul class="losses">${list(1 - side)}</ul></div></div>${won ? `<p class="xp">${b.kills[1 - side]} experience gained.</p>` : ''}` });
+    html: `<img class="qc-banner" src="assets/ui/scenes/qc_report.webp" alt=""><p>${won ? 'The battle was decided quickly in your favour.' : 'Your forces were overwhelmed.'}</p><div class="cas"><div><h4>Your losses</h4><ul class="losses">${list(side)}</ul></div><div><h4>Enemy losses</h4><ul class="losses">${list(1 - side)}</ul></div></div>${won ? `<p class="xp">${b.kills[1 - side]} experience gained.</p>` : ''}` });
 };
 io.chest = h => modal({
   title: '', cls: 'choicebox', buttons: [],
@@ -1971,18 +1977,37 @@ io.turnStart = async () => {
   updateUI();
 };
 io.gameOver = kind => {
-  setTimeout(() => modal({
-    title: kind === 'victory' ? 'Victory' : 'Defeat',
-    html: G.s.overReason ? `<p>${esc(G.s.overReason)}</p>` : kind === 'victory' ? (hotSeat() || (G.s.winners || []).length > 1 ? `<p>The war is over. Victory to ${esc((G.s.winners || []).join(' and '))}.</p>` : '<p>The enemy is broken. The sector is yours.</p>') : '<p>Your last stronghold has fallen and your commanders are dead.</p>',
-    buttons: [{ label: 'Main menu', value: 'new', primary: true }],
-  }).then(() => showScreen('menu')), 300);
+  const s = G.s, win = kind === 'victory', me = VP(), q = (s.stats || {})[me] || { won: 0, lost: 0, slain: 0, fallen: 0 };
+  const text = s.overReason ? esc(s.overReason) : win ? (hotSeat() || (s.winners || []).length > 1 ? `The war is over. Victory to ${esc((s.winners || []).join(' and '))}.` : 'The enemy is broken. The sector is yours.') : 'Your last stronghold has fallen and your commanders are dead.';
+  const month = Math.floor((s.day - 1) / 28) + 1, week = Math.floor(((s.day - 1) % 28) / 7) + 1, day = ((s.day - 1) % 7) + 1;
+  const towns = Gm.townsOf(me).length, heroes = Gm.heroesOf(me).length;
+  const score = Math.max(0, Math.round((win ? 5000 : 0) + q.won * 300 + q.slain * 2 - q.fallen + towns * 500 + Math.max(0, 200 - s.day) * (win ? 25 : 0)));
+  setTimeout(() => {
+    Audio.sfx(win ? 'victory' : 'defeat');
+    const el = document.createElement('div'); el.className = `endscreen ${win ? 'win' : 'lose'}`;
+    el.innerHTML = `<div class="es-card"><h1>${win ? 'Victory' : 'Defeat'}</h1><p>${text}</p>
+      <dl><dt>Days played</dt><dd>${s.day} <small>(month ${month}, week ${week}, day ${day})</small></dd><dt>Battles won</dt><dd>${q.won}</dd><dt>Battles lost</dt><dd>${q.lost}</dd>
+      <dt>Enemies slain</dt><dd>${q.slain.toLocaleString()}</dd><dt>Troops fallen</dt><dd>${q.fallen.toLocaleString()}</dd><dt>Towns held</dt><dd>${towns}</dd><dt>Commanders</dt><dd>${heroes}</dd>
+      <dt class="es-score">Score</dt><dd class="es-score">${score.toLocaleString()}</dd></dl>
+      <button class="btn primary" id="es-menu">Main menu</button></div>`;
+    document.body.append(el);
+    requestAnimationFrame(() => el.classList.add('in'));
+    el.querySelector('#es-menu').onclick = () => { el.remove(); showScreen('menu'); };
+  }, 300);
 };
 
 // ---------------- week announcement & kingdom overview ----------------
 function showWeek() {
   const e = G.s.weekEvent; if (!e) return;
   const pic = e.type === 'unit' ? `<img src="${portrait(e.unit)}" alt="">` : '';
-  return modal({ title: `Week ${e.week}`, cls: 'weekev', html: `<div class="uinfo">${pic}<div><h3 class="wk">${esc(e.title)}</h3><p>${esc(e.desc)}</p></div></div>` });
+  const scene = `assets/ui/scenes/week_${e.type === 'unit' ? 'creature' : e.type}.webp`;
+  const wares = e.type === 'merchant' && e.stock.length ? `<div class="wk-wares">${e.stock.map(id => `<button class="btn sm" data-buy="${id}" title="${esc(D.ARTIFACTS[id].desc || '')}">${esc(D.ARTIFACTS[id].name)} · ${Gm.merchantPrice(id).toLocaleString()}</button>`).join('')}</div>` : '';
+  return modal({ title: `Week ${e.week}`, cls: 'weekev', html: `<img class="wk-scene" src="${scene}" alt=""><div class="uinfo">${pic}<div><h3 class="wk">${esc(e.title)}</h3><p>${esc(e.desc)}</p>${wares}</div></div>`,
+    onMount: wrap => wrap.querySelectorAll('[data-buy]').forEach(b => { b.onclick = () => {
+      const h = Gm.merchantBuy(VP(), b.dataset.buy);
+      if (!h) { toast('Not enough auramite, or no commander to carry it.'); Audio.sfx('deny'); return; }
+      Audio.sfx('gold'); toast(`${h.name} receives the ${D.ARTIFACTS[b.dataset.buy].name}.`); b.disabled = true; updateUI();
+    }; }) });
 }
 function showKingdom() {
   const s = G.s, p = s.players[VP()], inc = Gm.dailyIncome(VP());

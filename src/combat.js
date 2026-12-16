@@ -135,6 +135,7 @@ export function atkOf(b, s) {
   const h = heroOf(b, s);
   let a = s.u.atk + (h ? hstat(h, 'atk') + specBonus(h, s) : 0) + buffSum(s, 'atk');
   if (b.grails && b.grails[s.side].has('hollow') && s.u.faction === 'hollow') a += 2;
+  if (b.bloodmoon) a += 1;   // Week of the Blood Moon
   if (h && s.count >= 20) a += skillLevel(h, 'mob');
   if (h && s.fed) a += skillLevel(h, 'daemonbinding');   // Daemonbinding: stacks that have killed this battle
   return a;
@@ -298,7 +299,7 @@ export function adjacentEnemy(b, s) { return b.stacks.some(t => t.count > 0 && t
 export function canShoot(b, s) { return s.shots > 0 && !adjacentEnemy(b, s); }
 export function totalHp(s) { return s.count > 0 ? (s.count - 1) * s.u.hp + s.top : 0; }
 
-const behindWalls = (b, a, t) => !!(b.siege && t.side === 1 && a.side === 0 && t.c > WALL_COL && a.c <= WALL_COL);
+export const behindWalls = (b, a, t) => !!(b.siege && t.side === 1 && a.side === 0 && t.c > WALL_COL && a.c <= WALL_COL);
 export function dmgMult(b, a, d, ranged) {
   const ha0 = heroOf(b, a), hd0 = heroOf(b, d);
   const A = atkOf(b, a), D = defOf(b, d) * (1 - Math.min(0.8, ha0 ? hstat(ha0, 'pierce') : 0));

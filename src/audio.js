@@ -175,7 +175,7 @@ function tick() {
 }
 // Switch music with a crossfade. Names: menu, concord, hollow, battle, siege.
 // Recorded loops (assets/audio/<name>.mp3) replace the synthesised theme of the same name when present.
-const FILE_TRACKS = new Set(['adventure', 'menu', 'concord', 'hollow', 'rustbound', 'scrapjaw', 'deathless', 'palefang', 'thorn', 'silver', 'brood', 'grave']);
+const FILE_TRACKS = new Set(['battle', 'battle_big', 'siege', 'adventure', 'menu', 'concord', 'hollow', 'rustbound', 'scrapjaw', 'deathless', 'palefang', 'thorn', 'silver', 'brood', 'grave']);
 const MUSIC_ALIAS = {};
 const FILE_GAIN = 0.55, buffers = {};
 function loadTrack(name) {
@@ -254,9 +254,23 @@ function loadSamples(name) {
     .then(r => (r.ok ? r.arrayBuffer() : null)).then(b => b && ctx.decodeAudioData(b)).catch(() => null))).then(l => (samples[name].list = l.filter(Boolean)));
   return samples[name];
 }
+// recorded stings (assets/audio/sting_<name>.mp3): the music ducks under them; the synth version plays if the file is missing
+const STINGS = { victory: 'sting_victory', defeat: 'sting_defeat' }, stingBufs = {};
+function playSting(name) {
+  const f = STINGS[name];
+  if (!stingBufs[f]) stingBufs[f] = fetch(`assets/audio/${f}.mp3`).then(r => (r.ok ? r.arrayBuffer() : null)).then(b => b && ctx.decodeAudioData(b)).catch(() => null);
+  stingBufs[f].then(buf => {
+    if (!buf) { FX[name](ctx.currentTime + 0.01); return; }
+    const t = ctx.currentTime, src = ctx.createBufferSource(); src.buffer = buf;
+    const gn = ctx.createGain(); gn.gain.value = 0.9; src.connect(gn); gn.connect(sfxBus); src.start(t + 0.01);
+    musicBus.gain.cancelScheduledValues(t); musicBus.gain.setTargetAtTime(musicVol * 0.15, t, 0.15);
+    musicBus.gain.setTargetAtTime(musicVol, t + buf.duration - 0.5, 0.8);
+  });
+}
 A.sfx = (name, delayMs = 0) => {
   if (!ctx || sfxVol <= 0) return;
   const now = performance.now(); if (last[name] && now - last[name] < 40) return; last[name] = now;
+  if (STINGS[name]) { playSting(name); return; }
   if (SAMPLE_TAKES[name]) {
     const p = loadSamples(name), list = p.list;
     if (list && list.length) {

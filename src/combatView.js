@@ -738,7 +738,7 @@ export function runCombatView(b, humanSideArg, opts) {
         return C.validSpellTarget(b, humanSide, V.spell, tgt) ? { type: 'spell', target: tgt } : { type: 'none', target: tgt };
       }
       if (tgt && tgt.side !== act.side) {
-        if (C.canShoot(b, act)) return { type: 'shoot', target: tgt, range: C.damageRange(b, act, tgt, true), half: C.stackDist(act, tgt) > 10 };
+        if (C.canShoot(b, act)) return { type: 'shoot', target: tgt, range: C.damageRange(b, act, tgt, true), half: C.stackDist(act, tgt) > 10 || C.behindWalls(b, act, tgt), walls: C.behindWalls(b, act, tgt) };
         const spot = nearestSpot(act, C.meleeSpots(b, act, tgt, V.reach), mx, my);
         if (spot) return { type: 'melee', target: tgt, c: spot.c, r: spot.r, range: C.damageRange(b, act, tgt, false) };
         return { type: 'none', target: tgt, msg: 'Out of reach' };
@@ -753,7 +753,26 @@ export function runCombatView(b, humanSideArg, opts) {
     function local(e) { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
     function onMove(e) { V.mouse = local(e); V.intent = computeIntent(); hud(); showInfo(e.buttons & 2 ? stackUnder() : null); }
     // floating damage preview beside the cursor while aiming at an enemy
+    // battle cursors (assets/ui/cursors): the weapon tip is the hotspot, the others point from their centre
+    const CUR_HOT = { melee: [2, 2], shoot: [2, 2], shoot_half: [2, 2], rite: [3, 2], move: [24, 24], fly: [24, 24], no: [24, 24] };
+    const hiDpi = (window.devicePixelRatio || 1) >= 1.5;
+    function curCss(k) { const [x, y] = CUR_HOT[k], m = hiDpi ? 2 : 1; return `url(assets/ui/cursors/cur_${k}${hiDpi ? '@2x' : ''}.png) ${x * m} ${y * m}, pointer`; }
+    function setCursor() {
+      const it = V.intent, act = b.stacks[b.active];
+      let k = null;
+      if (it && act && act.side === humanSide && !V.auto && !b.over) {
+        if (it.type === 'melee') k = 'melee';
+        else if (it.type === 'shoot') k = it.half ? 'shoot_half' : 'shoot';
+        else if (it.type === 'move') k = act.u.ab.includes('flyer') ? 'fly' : 'move';
+        else if (it.type === 'spell') k = 'rite';
+        else if (it.type === 'batter') k = 'melee';
+        else if (it.type === 'none' && (it.target || it.msg || V.spell)) k = 'no';
+      }
+      const css = k ? curCss(k) : '';
+      if (cv.style.cursor !== css) cv.style.cursor = css;
+    }
     function tip() {
+      setCursor();
       const box = $('#cb-tip'); if (!box) return;
       const it = V.intent, act = b.stacks[b.active];
       if (!it || !act || !V.mouse || !(it.type === 'melee' || it.type === 'shoot') || act.side !== humanSide || V.auto || b.over) { box.hidden = true; return; }
@@ -764,7 +783,7 @@ export function runCombatView(b, humanSideArg, opts) {
       if (it.type === 'shoot') back = '<div class="muted">No retaliation</div>';
       else if (!P.retal) back = `<div class="muted">${P.sure ? 'No one left to answer' : 'No retaliation'}</div>`;
       else back = `<div class="bad">Retaliation ${rng(P.retal.range)} · ${rng(P.retal.kills)} of your ${act.count} fall${P.retal.maybe ? ' <span class="muted">(if they survive)</span>' : ''}</div>`;
-      const notes = [it.half && 'long range, half damage', it.type === 'melee' && act.u.shots && !act.u.ab.includes('brawler') && 'melee penalty', P.twice && 'strikes twice', P.luck > 0 && 'lucky blows possible'].filter(Boolean);
+      const notes = [it.half && (it.walls ? 'behind walls, half damage' : 'long range, half damage'), it.type === 'melee' && act.u.shots && !act.u.ab.includes('brawler') && 'melee penalty', P.twice && 'strikes twice', P.luck > 0 && 'lucky blows possible'].filter(Boolean);
       box.innerHTML = `<div class="tt-h"><b>${it.type === 'shoot' ? 'Shoot' : 'Attack'}</b> ${esc(t.u.name)}</div>
         <div>Damage <b>${rng(P.range)}</b></div><div>${slain}</div>${back}${notes.length ? `<div class="muted small">${notes.join(' · ')}</div>` : ''}`;
       box.hidden = false;
@@ -863,7 +882,7 @@ export function runCombatView(b, humanSideArg, opts) {
       else if (it && it.type === 'batter') status = `Batter the gate with ${esc(act.u.name)}.`;
       else if (it && (it.type === 'melee' || it.type === 'shoot')) {
         const [lo, hi] = it.range; const k1 = C.killsFor(it.target, lo), k2 = C.killsFor(it.target, hi);
-        status = `${it.type === 'shoot' ? 'Shoot' : 'Attack'} ${esc(it.target.u.name)} · ${lo}–${hi} damage · ${k1 === k2 ? k1 : `${k1}–${k2}`} slain${it.half ? ' · long range, half damage' : ''}${it.type === 'melee' && act.u.shots ? ' · melee penalty' : ''}`;
+        status = `${it.type === 'shoot' ? 'Shoot' : 'Attack'} ${esc(it.target.u.name)} · ${lo}–${hi} damage · ${k1 === k2 ? k1 : `${k1}–${k2}`} slain${it.half ? (it.walls ? ' · behind walls, half damage' : ' · long range, half damage') : ''}${it.type === 'melee' && act.u.shots ? ' · melee penalty' : ''}`;
       } else if (it && it.msg) status = it.msg;
       else status = `Your <b>${esc(act.u.name)}</b> (${act.count}) await orders. Click a lit hex to move or an enemy to attack.${b.siege ? ' Click the gate to batter it.' : ''}`;
       $('#cb-status').innerHTML = status;
@@ -949,7 +968,7 @@ export function runCombatView(b, humanSideArg, opts) {
         Audio.sfx(won ? 'victory' : 'defeat');
         const h = b.sides[humanSide].hero;
         const xp = b.kills[1 - humanSide];
-        el.innerHTML = `<h2 class="${won ? 'win' : 'lose'}">${ret ? 'Retreat' : won ? 'Victory' : 'Defeat'}</h2>
+        el.innerHTML = `${V.quick ? '<img class="qc-banner" src="assets/ui/scenes/qc_report.webp" alt="">' : ''}<h2 class="${won ? 'win' : 'lose'}">${ret ? 'Retreat' : won ? 'Victory' : 'Defeat'}</h2>
           <p>${ret ? `${esc(h.name)} withdraws from the field. The army is lost.` : won ? 'The field is yours.' : 'Your forces have been destroyed.'}</p>
           <div class="cas"><div><h4>Your losses</h4>${lossList(humanSide)}</div><div><h4>Enemy losses</h4>${lossList(1 - humanSide)}</div></div>
           ${V.quick ? '<p class="muted small">The rest of the battle was decided by quick combat.</p>' : ''}

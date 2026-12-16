@@ -237,6 +237,22 @@ img { image-rendering: auto; }
 .spell-row:disabled { opacity: .45; }
 .spell-row small { grid-column: 1 / -1; color: var(--ash); }
 .spell-row span { color: #c8c0ff; }
+.weekev .uinfo > div:only-child { grid-column: 1 / -1; }
+.weekev .modal, .modal.weekev { width: min(560px, calc(100vw - 32px)); }
+.weekev .wk-scene { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border: 1px solid var(--line); border-radius: 3px; margin: 0 0 10px; }
+.wk-wares { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.endscreen { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; opacity: 0; transition: opacity .8s ease; background: #080605 center / cover no-repeat; padding: 16px; }
+.endscreen.win { background-image: radial-gradient(ellipse at 50% 50%, rgba(8,6,5,.65), rgba(8,6,5,.15) 70%), url(assets/ui/scenes/end_victory.webp); }
+.endscreen.lose { background-image: radial-gradient(ellipse at 50% 50%, rgba(8,6,5,.65), rgba(8,6,5,.15) 70%), url(assets/ui/scenes/end_defeat.webp); }
+.endscreen.in { opacity: 1; }
+.es-card { width: min(460px, 100%); text-align: center; background: rgba(10,8,7,.72); border: 1px solid rgba(201,162,92,.5); border-radius: 4px; padding: 22px 26px; box-shadow: 0 10px 40px rgba(0,0,0,.7); backdrop-filter: blur(2px); }
+.es-card h1 { font-family: var(--f-display); font-size: clamp(40px, 7vw, 64px); letter-spacing: .14em; margin: 0 0 6px; color: var(--brass-hi); text-shadow: 0 2px 12px #000; }
+.endscreen.lose .es-card h1 { color: #e0574a; }
+.es-card dl { display: grid; grid-template-columns: 1fr auto; gap: 4px 18px; margin: 16px 0 18px; text-align: left; font-variant-numeric: tabular-nums; }
+.es-card dt { color: var(--ash); } .es-card dd { margin: 0; text-align: right; } .es-card small { color: var(--ash); }
+.es-card .es-score { border-top: 1px solid var(--line); padding-top: 6px; font-weight: 700; color: var(--brass-hi); }
+.btn-ic { height: 1.5em; width: auto; vertical-align: middle; margin: -6px 4px -5px -3px; }
+.qc-banner { display: block; width: 100%; aspect-ratio: 3 / 1; object-fit: cover; border-radius: 3px; margin: 0 0 10px; border: 1px solid var(--line); }
 #cb-result {
   position: absolute; inset: 0; margin: auto; width: min(520px, calc(100% - 24px)); height: fit-content; max-height: calc(100% - 24px); overflow: auto;
   background: linear-gradient(180deg, var(--iron-2), var(--iron)); border: 1px solid var(--brass); border-radius: 4px; padding: 20px; text-align: center;
@@ -865,7 +881,7 @@ button.link { background: none; border: 0; padding: 0; color: var(--brass-hi); c
 #menu-embers { inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .mico { display: block; width: 100%; height: 100%; background-image: url(assets/ui/menu_icons.webp); background-repeat: no-repeat; }
 .boot-load { position: fixed; inset: 0; z-index: 45; display: grid; place-items: center; align-content: center; gap: 22px;
-  background: radial-gradient(ellipse at 50% 40%, rgba(60,40,24,.55), rgba(8,6,5,.96) 70%), #080605; transition: opacity .45s ease; }
+  background: radial-gradient(ellipse at 50% 45%, rgba(8,6,5,.92) 0, rgba(8,6,5,.55) 45%, rgba(8,6,5,.2) 100%), var(--bl-bg, none) center / cover no-repeat, #080605; transition: opacity .45s ease; }
 .boot-load.done { opacity: 0; pointer-events: none; }
 .boot-load img { width: min(520px, 70vw); height: auto; filter: drop-shadow(0 6px 24px rgba(0,0,0,.8)); }
 .boot-load .bl-bar { width: min(460px, 72vw); height: 10px; border: 1px solid rgba(201,162,92,.55); border-radius: 6px; background: rgba(0,0,0,.6); overflow: hidden; box-shadow: 0 0 18px rgba(0,0,0,.7) inset; }
@@ -1203,6 +1219,7 @@ html.mobile .btn { min-height: 34px; }
     <div class="bl-bar"><div class="bl-fill" id="bl-fill"></div></div>
     <div class="bl-text" id="bl-text">Kindling the forges</div>
   </div>
+  <script>document.getElementById('boot-load').style.setProperty('--bl-bg', 'url(assets/ui/scenes/load_' + (1 + Math.floor(Math.random() * 3)) + '.webp)');</script>
   <section id="intro" class="intro" hidden>
     <video id="intro-video" playsinline preload="auto" src="assets/intro/intro.mp4"></video>
     <div class="intro-skip">Click or press any key to skip</div>
@@ -1268,7 +1285,7 @@ html.mobile .btn { min-height: 34px; }
         <button class="btn sm" id="cb-defend">Defend (D)</button>
         <button class="btn sm" id="cb-spell">Rites (S)</button>
         <button class="btn sm" id="cb-auto">Auto (A)</button>
-        <button class="btn sm" id="cb-quick" title="Resolve the rest of the battle instantly">Quick (Q)</button>
+        <button class="btn sm" id="cb-quick" title="Resolve the rest of the battle instantly"><img class="btn-ic" src="assets/ui/qc_icon.webp" alt="">Quick (Q)</button>
         <button class="btn sm" id="cb-retreat">Retreat</button>
       </div>
     </div>
