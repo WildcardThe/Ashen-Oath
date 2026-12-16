@@ -48,7 +48,8 @@ def main(folder):
     for d in ('cursors', 'ach', 'advisor', 'scenes'): os.makedirs(os.path.join(UI, d), exist_ok=True)
     for code, h in ITEMS.items():
         rgb = np.array(Image.open(find(folder, h)).convert('RGB'))
-        rgba = clean_cut(rgb)
+        # portraits: grey hair and beards are close to the grey backdrop, so no haze or pocket guessing there
+        rgba = clean_cut(rgb, glows=False, pockets=False) if code == 'herald' or code.startswith('adv_') else clean_cut(rgb)
         if code.startswith('cur_'):
             im = trim(rgba, 0.02)
             for px in (48, 96): im.resize((px, px), Image.LANCZOS).save(os.path.join(UI, 'cursors', f'{code}{"" if px == 48 else "@2x"}.png'))
