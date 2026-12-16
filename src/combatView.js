@@ -752,6 +752,28 @@ export function runCombatView(b, humanSideArg, opts) {
     }
     function local(e) { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
     function onMove(e) { V.mouse = local(e); V.intent = computeIntent(); hud(); showInfo(e.buttons & 2 ? stackUnder() : null); }
+    // floating damage preview beside the cursor while aiming at an enemy
+    function tip() {
+      const box = $('#cb-tip'); if (!box) return;
+      const it = V.intent, act = b.stacks[b.active];
+      if (!it || !act || !V.mouse || !(it.type === 'melee' || it.type === 'shoot') || act.side !== humanSide || V.auto || b.over) { box.hidden = true; return; }
+      const t = it.target, P = C.attackPreview(b, act, t, it.type === 'shoot');
+      const rng = ([a, c]) => (a === c ? `${a}` : `${a}–${c}`);
+      const slain = P.sure ? '<span class="good">Destroys the stack</span>' : `<span class="good">${rng(P.kills)}</span> of ${t.count} slain${P.kills[1] >= t.count ? ' <span class="good">(may destroy)</span>' : ''}`;
+      let back = '';
+      if (it.type === 'shoot') back = '<div class="muted">No retaliation</div>';
+      else if (!P.retal) back = `<div class="muted">${P.sure ? 'No one left to answer' : 'No retaliation'}</div>`;
+      else back = `<div class="bad">Retaliation ${rng(P.retal.range)} · ${rng(P.retal.kills)} of your ${act.count} fall${P.retal.maybe ? ' <span class="muted">(if they survive)</span>' : ''}</div>`;
+      const notes = [it.half && 'long range, half damage', it.type === 'melee' && act.u.shots && !act.u.ab.includes('brawler') && 'melee penalty', P.twice && 'strikes twice', P.luck > 0 && 'lucky blows possible'].filter(Boolean);
+      box.innerHTML = `<div class="tt-h"><b>${it.type === 'shoot' ? 'Shoot' : 'Attack'}</b> ${esc(t.u.name)}</div>
+        <div>Damage <b>${rng(P.range)}</b></div><div>${slain}</div>${back}${notes.length ? `<div class="muted small">${notes.join(' · ')}</div>` : ''}`;
+      box.hidden = false;
+      const st = box.parentElement.getBoundingClientRect(), w = box.offsetWidth, h = box.offsetHeight;
+      let x = V.mouse.x + 18, y = V.mouse.y + 18;
+      if (x + w > st.width - 4) x = V.mouse.x - w - 14;
+      if (y + h > st.height - 4) y = V.mouse.y - h - 14;
+      box.style.left = Math.max(4, x) + 'px'; box.style.top = Math.max(4, y) + 'px';
+    }
     // right mouse button held over a creature shows its card; it never acts
     function stackUnder() { const hx = V.mouse && hexAt(V.mouse.x, V.mouse.y); return hx ? C.stackAt(b, hx.c, hx.r) : null; }
     function onClick(e) {
@@ -843,6 +865,7 @@ export function runCombatView(b, humanSideArg, opts) {
       } else if (it && it.msg) status = it.msg;
       else status = `Your <b>${esc(act.u.name)}</b> (${act.count}) await orders. Click a lit hex to move or an enemy to attack.${b.siege ? ' Click the gate to batter it.' : ''}`;
       $('#cb-status').innerHTML = status;
+      tip();
       $('#cb-log').innerHTML = b.log.slice(-3).map(l => `<div>${esc(l)}</div>`).join('');
       const mine = act && act.side === humanSide && !V.auto && V.pending;
       btn('#cb-wait').disabled = !mine || act.waited;
@@ -892,7 +915,7 @@ export function runCombatView(b, humanSideArg, opts) {
       document.removeEventListener('keydown', onKey);
       window.removeEventListener('resize', layout);
       cv.removeEventListener('pointermove', onMove); cv.removeEventListener('click', onClick);
-      $('#cb-info').hidden = true; $('#cb-spells').hidden = true;
+      $('#cb-info').hidden = true; $('#cb-tip').hidden = true; $('#cb-spells').hidden = true;
       root.hidden = true;
       resolve();
     }

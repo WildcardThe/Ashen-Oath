@@ -319,6 +319,21 @@ export function damageRange(b, a, d, ranged) {
   const m = dmgMult(b, a, d, ranged);
   return [Math.max(1, Math.floor(a.u.min * a.count * m)), Math.max(1, Math.floor(a.u.max * a.count * m))];
 }
+// what an attack would do, for the hover preview: damage and kills, and the expected answer blow
+// (the retaliation is largest when our blow rolls low, smallest when it rolls high)
+export function attackPreview(b, a, t, ranged) {
+  const range = damageRange(b, a, t, ranged), kills = [killsFor(t, range[0]), killsFor(t, range[1])];
+  const out = { range, kills, all: kills[0] >= t.count, sure: kills[1] >= t.count && kills[0] >= t.count, retal: null, luck: luckOf(a) };
+  const answers = !ranged && !a.u.ab.includes('noRetal') && (!t.retaliated || t.u.ab.includes('shieldwall') || hasBuff(t, 'retal'));
+  if (answers && kills[0] < t.count) {
+    const left = dmg => { const tot = totalHp(t) - dmg; return tot <= 0 ? null : { ...t, count: Math.ceil(tot / t.u.hp), top: tot - (Math.ceil(tot / t.u.hp) - 1) * t.u.hp }; };
+    const most = left(range[0]), least = left(range[1]);
+    const hi = damageRange(b, most, a, false)[1], lo = least ? damageRange(b, least, a, false)[0] : 0;
+    out.retal = { range: [lo, hi], kills: [killsFor(a, lo), killsFor(a, hi)], maybe: !least };
+  }
+  out.twice = !ranged && a.u.ab.includes('doubleStrike');
+  return out;
+}
 export function killsFor(t, dmg) { const tot = totalHp(t) - dmg; return t.count - (tot <= 0 ? 0 : Math.ceil(tot / t.u.hp)); }
 
 function rollBase(s) {
