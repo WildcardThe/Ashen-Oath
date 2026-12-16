@@ -1,0 +1,373 @@
+ASHEN OATH — PROMPTS FOR THE NEXT ROUND (battle cursors, quick combat, turn summary, victory and defeat,
+achievements, tutorial advisor, week events, battle music, loading screens)
+=====================================================================================================
+
+Name every file with the code in [brackets] (for example wm_cursor_melee.png). Make 2 versions of anything that
+comes out wrong and send the better one. Our own designs only: no existing emblems, eagles, skulls-with-wings
+logos, faction names or characters from other games.
+
+HOW THE PICTURES MUST LOOK (so I can cut them out cleanly)
+ - SINGLE ITEMS (icons, cursors, portraits, medals): ONE object alone on a plain flat medium grey background (#808080)
+   that reaches every edge. Crisp outline; NO glow haze, smoke, mist, sparks or light rays spreading onto the grey (a
+   glow may shine ON the object but must stop at its outline). No text, no frame, no other objects.
+ - FULL SCENES (victory, defeat, week events, loading screens): fill the whole picture edge to edge, 16:9, no text,
+   no frame, no border, no logo, no watermark.
+ - If the generator keeps painting a scene behind an item, start the prompt with "Game asset, one isolated object,
+   product shot on a plain grey studio background." Negative prompt (if your tool has one): landscape, scenery,
+   environment, sky, horizon, floor, multiple objects, frame, border, text, letters, numbers, watermark, glow haze,
+   fog, particles.
+
+PRIORITY (what I can use soonest): Part 1 and Part 2 go into the features I am building now. Part 3 to Part 8 are for
+the next round, so do them whenever you like.
+
+
+PART 1 — BATTLE CURSORS (used by the damage preview)
+====================================================
+When you point at an enemy in battle, the cursor changes and a small panel shows the damage and kills you can expect.
+Each cursor is a small, bold, readable symbol. I shrink them to 32-48 px, so simple shapes and strong outlines matter
+more than detail. All seven share one style: blackened steel with brass edges, a thin dark outline, lit from the upper
+left. Square 1:1, 512 x 512, the symbol filling about 80 percent of the picture.
+
+[cur_melee] — attack in close combat
+Isolated single game cursor icon: ONE short broad gothic combat sword pointing diagonally to the upper left, blackened
+steel blade with a bright brass edge and a small brass cross-guard, thick dark outline, simple bold readable shape,
+lit from the upper left, painted grimdark game art, alone in the centre of a plain flat medium grey (#808080)
+background, nothing else. Square, 512 x 512. Avoid: text, glow haze, background scenery, hands.
+
+[cur_shoot] — shoot at full strength
+Isolated single game cursor icon: ONE gothic arrow-shaped bolt round pointing diagonally to the upper left, blackened
+steel tip, brass casing with two small fins, a thin brass targeting ring around the tip, thick dark outline, simple
+bold readable shape, lit from the upper left, painted grimdark game art, alone on a plain flat medium grey (#808080)
+background. Square, 512 x 512. Avoid: text, smoke, muzzle flash, background scenery.
+
+[cur_shoot_half] — shoot at half strength (target too far or behind walls)
+Isolated single game cursor icon: the same gothic arrow-shaped bolt round pointing to the upper left, but SNAPPED in
+the middle into two pieces with a small gap between them, blackened steel tip, brass casing, thick dark outline,
+simple bold readable shape, lit from the upper left, painted grimdark game art, alone on a plain flat medium grey
+(#808080) background. Square, 512 x 512. Avoid: text, smoke, background scenery.
+
+[cur_move] — walk here
+Isolated single game cursor icon: ONE heavy armoured boot seen from the side, blackened steel plates with brass
+rivets, thick dark outline, simple bold readable shape, lit from the upper left, painted grimdark game art, alone on a
+plain flat medium grey (#808080) background. Square, 512 x 512. Avoid: text, legs, dust, background scenery.
+
+[cur_fly] — fly here
+Isolated single game cursor icon: ONE single feathered wing made of blackened steel feathers with brass edges, spread
+upward, thick dark outline, simple bold readable shape, lit from the upper left, painted grimdark game art, alone on a
+plain flat medium grey (#808080) background. Square, 512 x 512. Avoid: text, body, glow, background scenery.
+
+[cur_rite] — cast a rite on this target
+Isolated single game cursor icon: ONE small gothic brass reliquary-wand with a glowing pale blue crystal at its tip,
+pointing to the upper left, thick dark outline, the glow staying inside the crystal, simple bold readable shape, lit
+from the upper left, painted grimdark game art, alone on a plain flat medium grey (#808080) background. Square,
+512 x 512. Avoid: text, sparks, light rays, background scenery.
+
+[cur_no] — cannot act here
+Isolated single game cursor icon: ONE round blackened steel plate with a brass rim and a thick red diagonal bar
+across it (a "forbidden" sign in gothic metal), thick dark outline, simple bold readable shape, lit from the upper
+left, painted grimdark game art, alone on a plain flat medium grey (#808080) background. Square, 512 x 512. Avoid:
+text, letters, glow, background scenery.
+
+
+PART 2 — QUICK COMBAT
+=====================
+A "Quick combat" button fights a battle instantly and shows a short report: who won, what each side lost, the
+experience gained.
+
+[qc_icon] — the Quick combat button icon
+Isolated single game icon: ONE gothic brass hourglass whose sand is falling past two small crossed swords mounted
+on its frame, blackened steel stand, thick dark outline, simple bold readable shape, lit from the upper left, painted
+grimdark game art, alone on a plain flat medium grey (#808080) background. Square 1:1, 512 x 512, filling about
+80 percent. Avoid: text, glow haze, background scenery.
+
+[qc_report] — the battle report header picture (shown above the losses)
+Wide painted illustration for a grimdark sci-fi fantasy strategy game, 3:1 panorama: a smoking battlefield at dusk
+seen from a low hill, broken banners and wrecked war machines in the foreground, distant silhouettes of soldiers
+walking away through the smoke, a red-orange sky streaked with ash, muted desaturated colours, painterly digital art,
+no text, no frame, no logo, no people in close-up. Make it 3000 x 1000 (or the widest 3:1 your tool allows).
+
+
+PART 3 — TURN SUMMARY HERALD
+============================
+At the start of your turn a small panel lists what changed: buildings you can build, new creatures to recruit,
+enemies seen near your towns. A herald figure sits at its left edge.
+
+[herald] — portrait, head and shoulders
+Isolated single game character portrait: ONE hooded scribe-herald of a grimdark sci-fi fantasy army, head and
+shoulders, three-quarter view facing right, a deep dark-red hood over a pale lined face, one augmetic brass eye-lens,
+a brass quill-arm mounted on his shoulder, parchment seals hanging from his collar, calm and watchful, lit from the
+upper left, painted digital art, alone on a plain flat medium grey (#808080) background. Square 1:1, 1024 x 1024,
+the figure filling about 85 percent of the height. Avoid: text, scroll writing, background scenery, glow haze.
+
+
+PART 4 — VICTORY AND DEFEAT SCREENS
+===================================
+Shown full screen at the end of a game, behind the result and the statistics (days played, battles won, score).
+Keep the centre a little calmer and darker so white text stays readable on top.
+
+[end_victory]
+Wide cinematic painting for the victory screen of a grimdark sci-fi fantasy strategy game, 16:9: a lone armoured
+commander standing on the broken wall of a conquered gothic fortress at dawn, a tattered banner raised high, the sun
+breaking through clouds of smoke behind them, ash and embers drifting, the army below as small dark silhouettes,
+golden morning light, triumphant but weary, the middle of the picture slightly darker and calmer, painterly digital
+art, no text, no frame, no logo. 1920 x 1080 or larger.
+
+[end_defeat]
+Wide cinematic painting for the defeat screen of a grimdark sci-fi fantasy strategy game, 16:9: a fallen banner half
+buried in ash on a ruined battlefield at night, a broken sword and a cracked helmet beside it, a burning gothic city
+far in the background, cold blue moonlight mixed with dying orange fire, heavy falling ash, sombre and quiet, the
+middle of the picture slightly darker and calmer, painterly digital art, no text, no frame, no logo, no bodies.
+1920 x 1080 or larger.
+
+
+PART 5 — ACHIEVEMENTS (16 medals)
+=================================
+Earned across all your games and shown in a gallery from the main menu. All medals share one style: a round medal of
+blackened steel with a raised brass rim, a symbol in the middle, lit from the upper left, painted grimdark game art.
+Every prompt below is complete. Square 1:1, 512 x 512, the medal filling about 85 percent, plain flat medium grey
+(#808080) background, no text, no letters, no ribbon. I add a grey "locked" version myself.
+
+Shared sentence (already included in each prompt): "Isolated single game achievement medal: ONE round medal of
+blackened steel with a raised brass rim, lit from the upper left, painted grimdark game art, thick dark outline, alone
+on a plain flat medium grey (#808080) background, square 512 x 512, no text, no letters, no ribbon."
+
+[ach_first_win] First Oath Kept — win any game
+Isolated single game achievement medal: ONE round medal of blackened steel with a raised brass rim, in the middle a
+raised brass sword standing point down inside a laurel of iron leaves, lit from the upper left, painted grimdark game
+art, thick dark outline, alone on a plain flat medium grey (#808080) background, square 512 x 512, no text, no
+letters, no ribbon.
+
+[ach_all_factions] Every Banner — win once with each faction
+Isolated single game achievement medal: ONE round medal of blackened steel with a raised brass rim, in the middle
+nine tiny brass banners fanned out in a half circle, lit from the upper left, painted grimdark game art, thick dark
+outline, alone on a plain flat medium grey (#808080) background, square 512 x 512, no text, no letters, no ribbon.
+
+[ach_flawless] Not One Lost — win a battle without losing a single creature
+Isolated single game achievement medal: ONE round medal of blackened steel with a raised brass rim, in the middle a
+raised brass shield without a single scratch, gleaming, lit from the upper left, painted grimdark game art, thick dark
+outline, alone on a plain flat medium grey (#808080) background, square 512 x 512, no text, no letters, no ribbon.
+
+[ach_underdog] Against All Odds — win a battle against an army at least three times stronger
+Isolated single game achievement medal: ONE round medal of blackened steel with a raised brass rim, in the middle a
+small brass figure with a raised sword facing a huge shadowy claw, lit from the upper left, painted grimdark game
+art, thick dark outline, alone on a plain flat medium grey (#808080) background, square 512 x 512, no text, no
+letters, no ribbon.
+
+[ach_siege] Walls Fall — capture an enemy town by siege
+Isolated single game achievement medal: ONE round medal of blackened steel with a raised brass rim, in the middle a
+raised brass fortress gate broken open, a crack running down the wall, lit from the upper left, painted grimdark game
+art, thick dark outline, alone on a plain flat medium grey (#808080) background, square 512 x 512, no text, no
+letters, no ribbon.
+
+[ach_capital] Grand Citadel — build every building in one town
+Isolated single game achievement medal: ONE round medal of blackened steel with a raised brass rim, in the middle a
+raised brass gothic cathedral-fortress with many spires, lit from the upper left, painted grimdark game art, thick
+dark outline, alone on a plain flat medium grey (#808080) background, square 512 x 512, no text, no letters, no
+ribbon.
+
+[ach_level10] Veteran Commander — raise a commander to level 10
+Isolated single game achievement medal: ONE round medal of blackened steel with a raised brass rim, in the middle a
+raised brass helmet with a crest and ten small studs around it, lit from the upper left, painted grimdark game art,
+thick dark outline, alone on a plain flat medium grey (#808080) background, square 512 x 512, no text, no letters, no
+ribbon.
+
+[ach_relic_set] Reliquary Complete — wear a full artifact set
+Isolated single game achievement medal: ONE round medal of blackened steel with a raised brass rim, in the middle a
+small open brass reliquary box with three glowing pale gems inside, the glow staying inside the box, lit from the
+upper left, painted grimdark game art, thick dark outline, alone on a plain flat medium grey (#808080) background,
+square 512 x 512, no text, no letters, no ribbon.
+
+[ach_grail] The Grail Found — dig up your faction's grail
+Isolated single game achievement medal: ONE round medal of blackened steel with a raised brass rim, in the middle a
+raised brass chalice standing on a small mound of earth with a crossed shovel, lit from the upper left, painted
+grimdark game art, thick dark outline, alone on a plain flat medium grey (#808080) background, square 512 x 512, no
+text, no letters, no ribbon.
+
+[ach_speed] Lightning Campaign — win a game before day 1 of month 2
+Isolated single game achievement medal: ONE round medal of blackened steel with a raised brass rim, in the middle a
+raised brass lightning bolt crossing a small hourglass, lit from the upper left, painted grimdark game art, thick dark
+outline, alone on a plain flat medium grey (#808080) background, square 512 x 512, no text, no letters, no ribbon.
+
+[ach_hard] Undying — win on the hardest difficulty
+Isolated single game achievement medal: ONE round medal of blackened steel with a raised brass rim, in the middle a
+raised brass crown resting on top of a cracked knight's helmet, lit from the upper left, painted grimdark game art, thick
+dark outline, alone on a plain flat medium grey (#808080) background, square 512 x 512, no text, no letters, no
+ribbon.
+
+[ach_rich] War Chest — hold 100,000 auramite at once
+Isolated single game achievement medal: ONE round medal of blackened steel with a raised brass rim, in the middle a
+raised brass treasure chest overflowing with small gold ingots, lit from the upper left, painted grimdark game art,
+thick dark outline, alone on a plain flat medium grey (#808080) background, square 512 x 512, no text, no letters, no
+ribbon.
+
+[ach_explorer] Cartographer — reveal the whole map
+Isolated single game achievement medal: ONE round medal of blackened steel with a raised brass rim, in the middle a
+raised brass compass rose over a tiny unrolled map, lit from the upper left, painted grimdark game art, thick dark
+outline, alone on a plain flat medium grey (#808080) background, square 512 x 512, no text, no letters, no ribbon.
+
+[ach_ritemaster] Master of Rites — learn a level 5 rite
+Isolated single game achievement medal: ONE round medal of blackened steel with a raised brass rim, in the middle a
+raised open brass tome with a small pale blue flame above its pages, the flame staying close to the book, lit from
+the upper left, painted grimdark game art, thick dark outline, alone on a plain flat medium grey (#808080) background,
+square 512 x 512, no text, no letters, no ribbon.
+
+[ach_horde] The Great Host — lead an army of 1,000 creatures
+Isolated single game achievement medal: ONE round medal of blackened steel with a raised brass rim, in the middle
+rows of tiny brass spear tips massed together like a phalanx, lit from the upper left, painted grimdark game art,
+thick dark outline, alone on a plain flat medium grey (#808080) background, square 512 x 512, no text, no letters, no
+ribbon.
+
+[ach_void] Beyond the Edge — sail a void vessel across the void
+Isolated single game achievement medal: ONE round medal of blackened steel with a raised brass rim, in the middle a
+small raised brass gothic void ship sailing over a few tiny stars, lit from the upper left, painted grimdark game art,
+thick dark outline, alone on a plain flat medium grey (#808080) background, square 512 x 512, no text, no letters, no
+ribbon.
+
+
+PART 6 — TUTORIAL ADVISOR
+=========================
+A short first scenario walks a new player through moving, a first fight, building and recruiting. An old officer
+gives the advice in small speech panels. Same figure in all four pictures: attach [adv_neutral] as the reference for
+the other three.
+
+[adv_neutral] — advisor, calm (the reference picture)
+Isolated single game character portrait: ONE grizzled old veteran officer of a grimdark sci-fi fantasy army, waist up,
+three-quarter view facing right, short white beard, a long scar across one cheek, a worn dark-green greatcoat over
+battered steel shoulder plates, a brass monocle-lens over one eye, one hand resting on a sword hilt, calm and
+patient, lit from the upper left, painted digital art, alone on a plain flat medium grey (#808080) background. Square
+1:1, 1024 x 1024, the figure filling about 90 percent of the height. Avoid: text, background scenery, glow haze.
+
+[adv_pointing] — pointing to the right (attach [adv_neutral])
+The same veteran officer as in the reference picture, same clothes, same size and position, now pointing firmly to
+the right with his free hand as if showing something on a map, encouraging expression, lit from the upper left,
+painted digital art, alone on a plain flat medium grey (#808080) background, square 1024 x 1024. Avoid: text,
+background scenery, glow haze.
+
+[adv_warning] — warning (attach [adv_neutral])
+The same veteran officer as in the reference picture, same clothes, same size and position, now raising one hand
+palm out in warning, stern frown, lit from the upper left, painted digital art, alone on a plain flat medium grey
+(#808080) background, square 1024 x 1024. Avoid: text, background scenery, glow haze.
+
+[adv_pleased] — pleased (attach [adv_neutral])
+The same veteran officer as in the reference picture, same clothes, same size and position, now with a small proud
+smile and a slight nod, arms folded, lit from the upper left, painted digital art, alone on a plain flat medium grey
+(#808080) background, square 1024 x 1024. Avoid: text, background scenery, glow haze.
+
+
+PART 7 — WEEK EVENT PICTURES
+============================
+Shown in the "a new week begins" message. The first five are events the game already has; the last three are new
+events I will add with them. Wide 2:1 painted scenes, 1600 x 800 or larger, no text, no frame, no logo.
+
+[week_plain] — an ordinary week (Week of Embers, of Iron Rain and so on)
+Wide painted illustration for a grimdark sci-fi fantasy strategy game, 2:1: a quiet gothic hive-city skyline at dusk
+under a heavy ash-grey sky, embers drifting on the wind, a single bell tower in silhouette, calm and melancholy,
+muted colours, painterly digital art, no text, no frame, no logo.
+
+[week_creature] — a week of one creature (its growth is boosted)
+Wide painted illustration for a grimdark sci-fi fantasy strategy game, 2:1: torch-lit barracks courtyard at night
+crowded with fresh recruits lining up in rows, banners hanging from the walls, a quartermaster handing out armour
+from a cart, busy and hopeful, warm orange torchlight against cold blue shadows, painterly digital art, no text, no
+frame, no logo.
+
+[week_plenty] — Week of Plenty (rare materials for everyone)
+Wide painted illustration for a grimdark sci-fi fantasy strategy game, 2:1: a long armoured supply convoy of heavy
+tracked haulers rolling through a canyon at dawn, crates of glowing crystals and stacked ore strapped on top, dust
+lit gold by the low sun, painterly digital art, no text, no frame, no logo.
+
+[week_tithe] — Week of the Tithe (gold for everyone)
+Wide painted illustration for a grimdark sci-fi fantasy strategy game, 2:1: a vaulted gothic treasury hall, hooded
+scribes counting heaps of gold ingots on long tables, brass scales and ledgers, candlelight and shafts of light from
+high windows, painterly digital art, no text, no frame, no logo.
+
+[week_famine] — Week of Famine (growth halved)
+Wide painted illustration for a grimdark sci-fi fantasy strategy game, 2:1: blighted grey fields of dead crops
+beneath a sickly yellow sky, an empty broken grain silo, crows on a fence, a few gaunt figures far away, bleak and
+desolate, painterly digital art, no text, no frame, no logo.
+
+[week_swarm] — Week of the Swarm (wild creatures grow)
+Wide painted illustration for a grimdark sci-fi fantasy strategy game, 2:1: a dark wasteland at twilight with many
+glowing eyes in the shadows of rocks and ruins, dark shapes of beasts gathering in packs, menacing and tense,
+painterly digital art, no text, no frame, no logo, no close-up monsters.
+
+[week_plague] — NEW: Week of the Plague (every army loses a few weakest creatures)
+Wide painted illustration for a grimdark sci-fi fantasy strategy game, 2:1: a fog-filled gothic street with doors
+marked by painted warning sigils, a cart of covered bundles, masked plague-doctors with lanterns, sickly green haze,
+grim and oppressive, painterly digital art, no text, no letters, no frame, no logo.
+
+[week_merchant] — NEW: Week of the Wandering Merchant (a trader appears on the map)
+Wide painted illustration for a grimdark sci-fi fantasy strategy game, 2:1: a hulking mechanical walker-caravan
+hung with lanterns, rugs and cages of goods, crossing a dusty plain at sunset, a cloaked merchant on its deck, warm
+and intriguing, painterly digital art, no text, no frame, no logo.
+
+[week_bloodmoon] — NEW: Week of the Blood Moon (all creatures +1 attack this week)
+Wide painted illustration for a grimdark sci-fi fantasy strategy game, 2:1: a huge red moon rising over a battlefield
+of jagged rocks, warriors in silhouette raising weapons toward it, red light on everything, ominous and fierce,
+painterly digital art, no text, no frame, no logo.
+
+
+PART 8 — BATTLE MUSIC AND END STINGS (audio)
+============================================
+Today the battle music is a simple drum loop made in code. Recorded tracks would sound much better. Send mp3.
+Battle tracks loop, so they should not build to a final ending; 2 to 3 minutes each. I trim and fade the loop point.
+
+[music_battle] — ordinary battle
+Prompt: Loopable epic dark orchestral battle music for a grimdark fantasy strategy game, 130 bpm, pounding war drums
+and taiko, driving low strings ostinato, heavy brass stabs, a distant male choir chanting wordless syllables, tense
+and relentless, no vocals with words, no fade-out ending, about 2 minutes 30 seconds.
+
+[music_battle_big] — battle against a much stronger army or a big boss creature
+Prompt: Loopable massive dark orchestral boss battle music for a grimdark fantasy strategy game, 120 bpm, enormous
+percussion, pipe organ chords, full brass, a large choir chanting wordless syllables, dissonant strings, dread and
+grandeur, no vocals with words, no fade-out ending, about 2 minutes 30 seconds.
+
+[music_siege] — siege of a town
+Prompt: Loopable dark orchestral siege music for a grimdark fantasy strategy game, 110 bpm, slow heavy war drums like
+cannon fire, marching low brass, tolling bells, tense string tremolo, a sense of walls about to break, no vocals with
+words, no fade-out ending, about 2 minutes 30 seconds.
+
+[sting_victory] — 6 to 10 seconds, plays once
+Prompt: Short triumphant orchestral victory fanfare for a dark fantasy strategy game, 8 seconds, bright brass
+fanfare over a big drum hit and a choir swell, ends on a strong resolved major chord with a short ring-out, no
+vocals with words.
+
+[sting_defeat] — 6 to 10 seconds, plays once
+Prompt: Short sombre orchestral defeat sting for a dark fantasy strategy game, 8 seconds, a slow low brass phrase
+falling in minor, a single deep drum hit, a soft fading choir, ends quietly, no vocals with words.
+
+[sting_levelup] — 2 to 3 seconds, plays when a commander gains a level
+Prompt: Very short heroic orchestral level-up flourish for a fantasy game, 2 seconds, a rising brass phrase and a
+bright cymbal swell ending on a major chord, no vocals.
+
+
+PART 9 — LOADING SCREEN BACKGROUNDS (optional)
+==============================================
+The new loading screen shows the logo and a progress bar on a dark background. A few paintings behind it, picked at
+random, would make it nicer. Keep the middle dark and quiet (the logo and bar sit there); the interest at the edges.
+16:9, 1920 x 1080 or larger, no text, no frame, no logo.
+
+[load_1]
+Wide cinematic painting for a grimdark sci-fi fantasy strategy game loading screen, 16:9: two armies facing each
+other across a dark ash plain at night, only their torch lights and banners visible as tiny points at the far left
+and far right edges, the centre an empty dark plain under a starless sky, painterly digital art, no text, no logo.
+
+[load_2]
+Wide cinematic painting for a grimdark sci-fi fantasy strategy game loading screen, 16:9: the interior of a vast
+dark gothic war-council chamber, huge pillars and hanging banners at the left and right edges lit by candles, a long
+map table fading into darkness in the centre, painterly digital art, no text, no logo.
+
+[load_3]
+Wide cinematic painting for a grimdark sci-fi fantasy strategy game loading screen, 16:9: a forge-city at night,
+giant smelting towers glowing orange at the left and right edges, sparks drifting up into black smoke that fills the
+centre of the picture, painterly digital art, no text, no logo.
+
+
+NOT NEEDED FROM YOU (I can do these without new art)
+====================================================
+ - Smarter AI, the damage numbers in battle, the end-of-game statistics, autosave slots, map templates, the test
+   that runs before each installer.
+ - War machines and the Graftsworn faction: their prompts are already in prompts_next_features.txt and
+   graftsworn_faction_prompts.txt.
+ - Sharper battle animations: the strips in the game were scaled down to 240 px tall. If you still have the
+   original generated sprite sheets (the big 5 x 5 pictures), send them and I will rebuild the animations from them
+   at a higher resolution, with no new generation needed.
