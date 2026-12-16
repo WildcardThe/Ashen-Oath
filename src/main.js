@@ -2003,7 +2003,7 @@ io.gameOver = kind => {
   setTimeout(() => {
     Audio.sfx(win ? 'victory' : 'defeat');
     const el = document.createElement('div'); el.className = `endscreen ${win ? 'win' : 'lose'}`;
-    el.innerHTML = `<div class="es-card"><h1>${win ? 'Victory' : 'Defeat'}</h1><p>${text}</p>
+    el.innerHTML = `<div class="es-card ${win ? 'fr-brass' : 'fr-iron'}"><h1>${win ? 'Victory' : 'Defeat'}</h1><p>${text}</p>
       <dl><dt>Days played</dt><dd>${s.day} <small>(month ${month}, week ${week}, day ${day})</small></dd><dt>Battles won</dt><dd>${q.won}</dd><dt>Battles lost</dt><dd>${q.lost}</dd>
       <dt>Enemies slain</dt><dd>${q.slain.toLocaleString()}</dd><dt>Troops fallen</dt><dd>${q.fallen.toLocaleString()}</dd><dt>Towns held</dt><dd>${towns}</dd><dt>Commanders</dt><dd>${heroes}</dd>
       <dt class="es-score">Score</dt><dd class="es-score">${score.toLocaleString()}</dd></dl>
@@ -2112,7 +2112,7 @@ Ach.onUnlock(a => { achQueue.push(a); if (!achBusy) nextAchPop(); });
 function nextAchPop() {
   const a = achQueue.shift(); if (!a) { achBusy = false; return; }
   achBusy = true; Audio.sfx('levelup');
-  const el = document.createElement('div'); el.className = 'ach-pop';
+  const el = document.createElement('div'); el.className = 'ach-pop fr-brass';
   el.innerHTML = `<img src="${Ach.medal(a.id)}" alt=""><div><small>Achievement unlocked</small><b>${esc(a.name)}</b><span>${esc(a.desc)}</span></div>`;
   document.body.append(el);
   requestAnimationFrame(() => el.classList.add('in'));
@@ -2123,7 +2123,7 @@ function showAchievements() {
   const cards = Ach.ACHIEVEMENTS.map(a => { const at = Ach.unlockedAt(a.id);
     return `<div class="ach-card ${at ? 'got' : 'locked'}"><img src="${Ach.medal(a.id)}" alt=""><b>${esc(a.name)}</b><small>${esc(a.desc)}</small>${at ? `<em>${new Date(at).toLocaleDateString()}</em>` : '<em>Locked</em>'}</div>`; }).join('');
   const fac = D.PLAYABLE_FACTIONS.map(f => `<span class="${pr.wins.includes(f) ? 'on' : ''}" title="${esc(D.FACTIONS[f].name)}">${esc(D.FACTIONS[f].name)}</span>`).join('');
-  return modal({ title: `Achievements · ${pr.got} / ${pr.total}`, cls: 'metal achwin', html: `<div class="ach-grid">${cards}</div><p class="ach-fac"><b>Victories by faction:</b> ${fac}</p>`,
+  return modal({ title: `Achievements · ${pr.got} / ${pr.total}`, cls: 'metal fr-brass achwin', html: `<div class="ach-grid">${cards}</div><p class="ach-fac"><b>Victories by faction:</b> ${fac}</p>`,
     buttons: [{ label: 'Close', value: null, primary: true }] });
 }
 
@@ -2132,8 +2132,10 @@ function showWeek() {
   const e = G.s.weekEvent; if (!e) return;
   const pic = e.type === 'unit' ? `<img src="${portrait(e.unit)}" alt="">` : '';
   const scene = `assets/ui/scenes/week_${e.type === 'unit' ? 'creature' : e.type}.webp`;
+  // the frame tells the mood: bone for the dead weeks, iron for hard ones, brass for good fortune
+  const frame = { plague: 'fr-bone', bloodmoon: 'fr-bone', famine: 'fr-iron', swarm: 'fr-iron', tithe: 'fr-iron' }[e.type] || 'fr-brass';
   const wares = e.type === 'merchant' && e.stock.length ? `<div class="wk-wares">${e.stock.map(id => `<button class="btn sm" data-buy="${id}" title="${esc(D.ARTIFACTS[id].desc || '')}">${esc(D.ARTIFACTS[id].name)} · ${Gm.merchantPrice(id).toLocaleString()}</button>`).join('')}</div>` : '';
-  return modal({ title: `Week ${e.week}`, cls: 'weekev metal', html: `<img class="wk-scene" src="${scene}" alt=""><div class="uinfo">${pic}<div><h3 class="wk">${esc(e.title)}</h3><p>${esc(e.desc)}</p>${wares}</div></div>`,
+  return modal({ title: `Week ${e.week}`, cls: `weekev metal ${frame}`, html: `<img class="wk-scene" src="${scene}" alt=""><div class="uinfo">${pic}<div><h3 class="wk">${esc(e.title)}</h3><p>${esc(e.desc)}</p>${wares}</div></div>`,
     onMount: wrap => wrap.querySelectorAll('[data-buy]').forEach(b => { b.onclick = () => {
       const h = Gm.merchantBuy(VP(), b.dataset.buy);
       if (!h) { toast('Not enough auramite, or no commander to carry it.'); Audio.sfx('deny'); return; }
