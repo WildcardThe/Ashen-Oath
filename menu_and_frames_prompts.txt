@@ -178,3 +178,17 @@ rising choir "ah" chord, no words. Ends cleanly. MP3 or WAV.
 [menu_theme_alt] (optional) — a second main menu track, 2 to 3 minutes, loopable: slow dark orchestral theme,
 low strings and deep drums, a lonely horn melody, distant choir, mood of a ruined kingdom before a war. No vocals
 with words.
+
+
+PART 7 — REPLACEMENT HERALD PORTRAIT (the turn-summary scribe)
+=============================================================
+The current herald wears red wax seals with paper strips on the chest and a brass servo-arm with a quill. Those two
+details are signature looks of the same sci-fi universe, so I would like a cleaner version.
+
+[herald]
+Isolated single character portrait, head and shoulders, three-quarter view facing slightly left: an old gaunt court
+scribe in a deep red hooded robe over a worn leather and steel shoulder mantle, a brass monocle lens over one eye,
+ink-stained fingers holding a rolled parchment scroll and a long feather quill, a small brass chain with a key around
+the neck. Calm, watchful expression. NO wax seals, NO paper strips, NO mechanical arms, NO cables or tubes. Painted
+grimdark fantasy game art, crisp outline, alone on a plain flat medium grey (#808080) background that reaches every
+edge. No text, no frame, no glow haze. Square, 1024 x 1024, the figure filling about 85 percent of the height.
