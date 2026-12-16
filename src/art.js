@@ -1217,11 +1217,14 @@ function tintedStrip(look, color) {
   const grid = (cx, src) => { for (let i = 0; i < m.n; i++) { const [sx, sy] = frameAt(src, m, i); cx.drawImage(src, sx, sy, m.fw, m.fh, (i % cols) * fw, Math.floor(i / cols) * fh, fw, fh); } };
   grid(x, im);
   if (mk) {
+    // the untinted grid, kept to cut the tint back to the figure in ONE draw: 'destination-in' clears everything
+    // outside what is being drawn, so drawing it frame by frame left only the last frame
+    const base = document.createElement('canvas'); base.width = c.width; base.height = c.height; base.getContext('2d').drawImage(c, 0, 0);
     const l = document.createElement('canvas'); l.width = c.width; l.height = c.height; const lx = l.getContext('2d');
     grid(lx, mk);
     lx.globalCompositeOperation = 'source-in'; lx.fillStyle = color; lx.fillRect(0, 0, l.width, l.height);
     x.globalCompositeOperation = 'multiply'; x.drawImage(l, 0, 0);
-    x.globalCompositeOperation = 'destination-in'; grid(x, im);
+    x.globalCompositeOperation = 'destination-in'; x.drawImage(base, 0, 0);
   }
   c.fw = fw; c.fh = fh; c.cols = cols; tintCache[key] = c;
   // then swapped for a bitmap, which draws straight from the graphics card
